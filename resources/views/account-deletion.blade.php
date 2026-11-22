@@ -9,9 +9,17 @@
     <!-- Meta Tags SEO & Transparansi Google Play -->
     <meta name="description" content="Halaman resmi permohonan penghapusan akun dan data pribadi pengguna aplikasi TB Care Universitas Muhammadiyah Tasikmalaya (UMTAS).">
     <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{{ url('/account-deletion') }}">
+
+    <!-- Open Graph Metadata -->
+    <meta property="og:title" content="Permohonan Penghapusan Akun & Data | TB Care">
+    <meta property="og:description" content="Layanan resmi pengajuan permohonan penghapusan akun dan data pribadi pengguna platform TB Care.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ url('/account-deletion') }}">
+    <meta property="og:image" content="{{ asset('assets/img/tbcare.png') }}">
 
     <!-- Favicon & Tipografi -->
-    <link rel="icon" type="image/x-icon" href="{{ asset('assets/img/favicon.ico') }}" />
+    <link rel="icon" type="image/png" href="{{ asset('assets/img/tbcare.png') }}" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -22,8 +30,8 @@
             --text-main: #1f2937;
             --text-muted: #4b5563;
             --border-color: #e5e7eb;
-            --primary: #3360B4;
-            --primary-dark: #274C91;
+            --primary: #2955ae;
+            --primary-dark: #1e3f85;
             --danger: #DC2626;
             --success: #16A34A;
         }

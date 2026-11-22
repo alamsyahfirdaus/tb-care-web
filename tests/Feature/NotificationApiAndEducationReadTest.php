@@ -21,12 +21,12 @@ class NotificationApiAndEducationReadTest extends TestCase
 {
     private function createKaderUser(int $villageId, int $subdistrictId, int $puskesmasId): User
     {
-        $rand = rand(10000, 99999);
+        $rand = uniqid();
         $user = User::create([
             'name'         => 'Kader Test ' . $rand,
             'username'     => 'kader_' . $rand,
             'email'        => 'kader_' . $rand . '@tbcare.id',
-            'phone'        => '0852' . $rand . rand(100, 999),
+            'phone'        => '0852' . rand(10000000, 99999999),
             'password'     => bcrypt('password123'),
             'user_type_id' => 3, // Officer
             'fcm_token'    => 'fcm_kader_' . $rand,
@@ -50,12 +50,12 @@ class NotificationApiAndEducationReadTest extends TestCase
 
     private function createPetugasUser(int $puskesmasId): User
     {
-        $rand = rand(10000, 99999);
+        $rand = uniqid();
         $user = User::create([
             'name'         => 'Petugas PJTB ' . $rand,
             'username'     => 'pjtb_' . $rand,
             'email'        => 'pjtb_' . $rand . '@tbcare.id',
-            'phone'        => '0853' . $rand . rand(100, 999),
+            'phone'        => '0853' . rand(10000000, 99999999),
             'password'     => bcrypt('password123'),
             'user_type_id' => 3, // Officer
             'is_active'    => true,
@@ -72,12 +72,12 @@ class NotificationApiAndEducationReadTest extends TestCase
 
     private function createPatientUser(int $villageId, int $puskesmasId): array
     {
-        $rand = rand(10000, 99999);
+        $rand = uniqid();
         $user = User::create([
             'name'         => 'Pasien Test ' . $rand,
             'username'     => 'pasien_' . $rand,
             'email'        => 'pasien_' . $rand . '@tbcare.id',
-            'phone'        => '0812' . $rand . rand(100, 999),
+            'phone'        => '0812' . rand(10000000, 99999999),
             'password'     => bcrypt('password123'),
             'user_type_id' => 2, // Pasien
             'fcm_token'    => 'fcm_pasien_' . $rand,
@@ -86,7 +86,7 @@ class NotificationApiAndEducationReadTest extends TestCase
 
         $patient = Patient::create([
             'user_id'              => $user->id,
-            'nik'                  => '3278' . $rand . '0001',
+            'nik'                  => '3278' . rand(100000000000, 999999999999),
             'puskesmas_id'         => $puskesmasId,
             'village_id'           => $villageId,
             'treatment_start_date' => Carbon::today('Asia/Jakarta')->subDays(10)->toDateString(),

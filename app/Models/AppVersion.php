@@ -17,6 +17,7 @@ class AppVersion extends Model
         'version_name',
         'version_code',
         'min_supported_version_code',
+        'min_android_version',
         'title',
         'release_notes',
         'apk_path',
@@ -76,6 +77,35 @@ class AppVersion extends Model
         }
 
         return $bytes . ' B';
+    }
+
+    /**
+     * Cek apakah versi memiliki file APK fisik atau URL download yang siap diunduh
+     */
+    public function isAvailable(): bool
+    {
+        if (!$this->is_active) {
+            return false;
+        }
+
+        if ($this->apk_path && Storage::disk('public')->exists($this->apk_path)) {
+            return true;
+        }
+
+        if (!empty($this->download_url)) {
+            return true;
+        }
+
+        return false;
+    }
+
+    /**
+     * Format tanggal rilis dalam format bahasa Indonesia
+     */
+    public function getFormattedReleaseDateAttribute(): string
+    {
+        $date = $this->published_at ?? $this->created_at;
+        return $date ? $date->translatedFormat('d F Y') : '-';
     }
 
     /**

@@ -7,10 +7,11 @@
     <meta name="viewport"
         content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
 
-    <title>Sistem Pengobatan Tuberkulosis</title>
+    <title>Masuk | TB Care — Sistem Pengobatan Tuberkulosis UMTAS</title>
 
-    <meta name="description" content="" />
-    <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" />
+    <meta name="description" content="Halaman masuk portal web TB Care Universitas Muhammadiyah Tasikmalaya." />
+    <link rel="icon" type="image/png" href="{{ asset('assets/img/tbcare.png') }}" />
+    <link rel="canonical" href="{{ url('/login') }}" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
@@ -33,10 +34,10 @@
             <div class="authentication-inner">
                 <div class="card">
                     <div class="card-body">
-                        <div class="app-brand justify-content-center" style="font-size: 16px;">
-                            <a href="/" class="app-brand-link">
-                                <span class="app-brand-text demo" style="font-weight: bold; color: #000;">TB
-                                    Care</span>
+                        <div class="app-brand justify-content-center mb-3" style="font-size: 16px;">
+                            <a href="/" class="app-brand-link flex-column gap-2 text-center" style="display: flex; align-items: center; text-decoration: none;">
+                                <img src="{{ asset('assets/img/tbcare.png') }}" alt="Logo TB Care" width="54" height="54" style="object-fit: contain; margin-bottom: 6px;">
+                                <span class="app-brand-text demo" style="font-weight: 700; color: #2955ae; font-size: 1.35rem; letter-spacing: -0.02em;">TB Care</span>
                             </a>
                         </div>
                         <div id="alert-message">

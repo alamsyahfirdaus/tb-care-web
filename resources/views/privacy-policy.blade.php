@@ -11,6 +11,7 @@
     <meta name="keywords" content="TB Care, Kebijakan Privasi, Privacy Policy, Tuberkulosis, UMTAS, Rekam Medis, Pasien TB, Kader TB, Puskesmas">
     <meta name="author" content="Universitas Muhammadiyah Tasikmalaya (UMTAS)">
     <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{{ url('/privacy-policy') }}">
 
     <!-- Open Graph / Metadata Berbagi -->
     <meta property="og:title" content="Kebijakan Privasi TB Care">
@@ -18,9 +19,10 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ url('/privacy-policy') }}">
     <meta property="og:site_name" content="TB Care">
+    <meta property="og:image" content="{{ asset('assets/img/tbcare.png') }}">
 
     <!-- Favicon & Tipografi -->
-    <link rel="icon" type="image/x-icon" href="{{ asset('assets/img/favicon.ico') }}" />
+    <link rel="icon" type="image/png" href="{{ asset('assets/img/tbcare.png') }}" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -34,8 +36,8 @@
             --text-light: #6b7280;
             --border-color: #e5e7eb;
             --border-light: #f3f4f6;
-            --accent: #1b75bb;
-            --accent-hover: #12558a;
+            --accent: #2955ae;
+            --accent-hover: #1e3f85;
             --content-width: 760px;
         }
 

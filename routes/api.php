@@ -44,6 +44,9 @@ Route::middleware(['auth:sanctum', 'active'])->get('/image-bytes/{filename}', fu
     return response()->file($path);
 });
 
+// Konten Dinamis Landing Page (Publik)
+Route::get('/landing/content', [\App\Http\Controllers\HomeController::class, 'apiLandingContent']);
+
 // Autentikasi Awal
 Route::post('/login', [AuthController::class, 'login']);
 

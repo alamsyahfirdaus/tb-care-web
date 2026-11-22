@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $title ?? 'Admin' }} | {{ config('constants.APP_NAME', 'TB Care') }}</title>
-    <link rel="icon" type="image/x-icon" href="{{ asset('assets/img/favicon.ico') }}" />
+    <link rel="icon" type="image/x-icon" href="{{ asset('assets/img/tbcare.png') }}" />
 
     <!-- Google Font: Source Sans Pro -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
@@ -876,6 +876,96 @@
                                 <i class="nav-icon fab fa-android text-success"></i>
                                 <p>Versi TB Care Mobile</p>
                             </a>
+                        </li>
+
+                        <!-- 15C. CONTENT MANAGEMENT SYSTEM (CMS LANDING PAGE) -->
+                        <li class="nav-item {{ request()->is('cms*') ? 'menu-open' : '' }}">
+                            <a href="#" class="nav-link {{ request()->is('cms*') ? 'active' : '' }}">
+                                <i class="nav-icon fas fa-globe-americas text-teal"></i>
+                                <p>
+                                    Landing Page CMS
+                                    <i class="right fas fa-angle-left"></i>
+                                </p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                <li class="nav-item">
+                                    <a href="{{ route('cms.dashboard') }}"
+                                        class="nav-link {{ request()->routeIs('cms.dashboard') ? 'active' : '' }}">
+                                        <i class="fas fa-tachometer-alt nav-icon"></i>
+                                        <p>Ringkasan CMS</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="{{ route('cms.settings') }}"
+                                        class="nav-link {{ request()->routeIs('cms.settings') ? 'active' : '' }}">
+                                        <i class="fas fa-sliders-h nav-icon"></i>
+                                        <p>Identitas & Kontak</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="{{ route('cms.hero') }}"
+                                        class="nav-link {{ request()->routeIs('cms.hero') ? 'active' : '' }}">
+                                        <i class="fas fa-bullhorn nav-icon"></i>
+                                        <p>Hero Section</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="{{ route('cms.about') }}"
+                                        class="nav-link {{ request()->routeIs('cms.about') ? 'active' : '' }}">
+                                        <i class="fas fa-info-circle nav-icon"></i>
+                                        <p>Tentang TB Care</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="{{ route('cms.features.index') }}"
+                                        class="nav-link {{ request()->is('cms/features*') ? 'active' : '' }}">
+                                        <i class="fas fa-cubes nav-icon"></i>
+                                        <p>Fitur Unggulan</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="{{ route('cms.steps.index') }}"
+                                        class="nav-link {{ request()->is('cms/steps*') ? 'active' : '' }}">
+                                        <i class="fas fa-project-diagram nav-icon"></i>
+                                        <p>Alur Pengobatan</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="{{ route('cms.benefits.index') }}"
+                                        class="nav-link {{ request()->is('cms/benefits*') ? 'active' : '' }}">
+                                        <i class="fas fa-hand-holding-medical nav-icon"></i>
+                                        <p>Manfaat Pengguna</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="{{ route('cms.articles.index') }}"
+                                        class="nav-link {{ request()->is('cms/articles*') ? 'active' : '' }}">
+                                        <i class="fas fa-newspaper nav-icon"></i>
+                                        <p>Artikel Edukasi</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="{{ route('cms.faqs.index') }}"
+                                        class="nav-link {{ request()->is('cms/faqs*') ? 'active' : '' }}">
+                                        <i class="fas fa-question-circle nav-icon"></i>
+                                        <p>Tanya Jawab (FAQ)</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="{{ route('cms.nav_items.index') }}"
+                                        class="nav-link {{ request()->is('cms/nav-items*') ? 'active' : '' }}">
+                                        <i class="fas fa-bars nav-icon"></i>
+                                        <p>Menu Navigasi</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="{{ route('cms.cta_footer') }}"
+                                        class="nav-link {{ request()->routeIs('cms.cta_footer') ? 'active' : '' }}">
+                                        <i class="fas fa-shoe-prints nav-icon"></i>
+                                        <p>CTA & Unduhan</p>
+                                    </a>
+                                </li>
+                            </ul>
                         </li>
                         @endif
 

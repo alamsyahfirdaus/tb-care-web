@@ -1,2 +1,18 @@
 User-agent: *
-Disallow:
+Disallow: /admin/
+Disallow: /cms/
+Disallow: /dashboard/
+Disallow: /api/
+Disallow: /login
+Disallow: /register
+Disallow: /password/
+Allow: /
+Allow: /edukasi/
+Allow: /unduh-android
+Allow: /privacy-policy
+Allow: /account-deletion
+Allow: /assets/
+Allow: /images/
+Allow: /storage/
+
+Sitemap: https://tbcare.umtas.ac.id/sitemap.xml

@@ -48,14 +48,21 @@
 
                     <div class="row">
                         <!-- Min Supported Version Code -->
-                        <div class="col-md-6 form-group">
-                            <label class="font-weight-bold">Batas Minimum Version Code yang Didukung <span class="text-danger">*</span></label>
+                        <div class="col-md-4 form-group">
+                            <label class="font-weight-bold">Min. Version Code Didukung <span class="text-danger">*</span></label>
                             <input type="number" name="min_supported_version_code" class="form-control @error('min_supported_version_code') is-invalid @enderror"
                                    placeholder="Contoh: 1" value="{{ old('min_supported_version_code', $suggestedMinVersionCode) }}" min="1" required>
-                            <small class="text-muted">Jika version code ponsel di bawah angka ini, aplikasi akan <strong>mewajibkan update</strong>.</small>
+                            <small class="text-muted">Jika version code ponsel di bawah angka ini, aplikasi akan mewajibkan update.</small>
+                        </div>
+                        <!-- Min Android Version -->
+                        <div class="col-md-4 form-group">
+                            <label class="font-weight-bold">Versi OS Minimum Android</label>
+                            <input type="text" name="min_android_version" class="form-control @error('min_android_version') is-invalid @enderror"
+                                   placeholder="Contoh: Android 7.0+" value="{{ old('min_android_version', 'Android 7.0+') }}">
+                            <small class="text-muted">Keterangan kompatibilitas perangkat yang ditampilkan di Landing Page.</small>
                         </div>
                         <!-- Judul Pembaruan -->
-                        <div class="col-md-6 form-group">
+                        <div class="col-md-4 form-group">
                             <label class="font-weight-bold">Judul Pembaruan (Opsional)</label>
                             <input type="text" name="title" class="form-control"
                                    placeholder="Contoh: Pembaruan Stabilitas TB Care v1.0.1" value="{{ old('title') }}">

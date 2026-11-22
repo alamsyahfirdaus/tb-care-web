@@ -46,13 +46,19 @@
 
                     <div class="row">
                         <!-- Min Supported Version Code -->
-                        <div class="col-md-6 form-group">
-                            <label class="font-weight-bold">Batas Minimum Version Code yang Didukung <span class="text-danger">*</span></label>
+                        <div class="col-md-4 form-group">
+                            <label class="font-weight-bold">Batas Minimum Version Code <span class="text-danger">*</span></label>
                             <input type="number" name="min_supported_version_code" class="form-control"
                                    value="{{ old('min_supported_version_code', $version->min_supported_version_code) }}" min="1" required>
                         </div>
+                        <!-- Min Android Version -->
+                        <div class="col-md-4 form-group">
+                            <label class="font-weight-bold">Versi OS Minimum Android</label>
+                            <input type="text" name="min_android_version" class="form-control"
+                                   value="{{ old('min_android_version', $version->min_android_version ?? 'Android 7.0+') }}" placeholder="Contoh: Android 7.0+">
+                        </div>
                         <!-- Judul Pembaruan -->
-                        <div class="col-md-6 form-group">
+                        <div class="col-md-4 form-group">
                             <label class="font-weight-bold">Judul Pembaruan</label>
                             <input type="text" name="title" class="form-control"
                                    value="{{ old('title', $version->title) }}">

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\ActivityLog;
 use App\Models\AppVersion;
+use App\Services\LandingPageService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -55,6 +56,7 @@ class AppVersionController extends Controller
             'version_name'               => 'required|string|max:50',
             'version_code'               => 'required|integer|min:1',
             'min_supported_version_code' => 'required|integer|min:1',
+            'min_android_version'        => 'nullable|string|max:50',
             'title'                      => 'nullable|string|max:150',
             'release_notes'              => 'nullable|string',
             'apk_file'                   => 'nullable|file|max:102400', // max 100MB
@@ -104,6 +106,7 @@ class AppVersionController extends Controller
             'version_name'               => trim($validated['version_name']),
             'version_code'               => (int) $validated['version_code'],
             'min_supported_version_code' => (int) $validated['min_supported_version_code'],
+            'min_android_version'        => $validated['min_android_version'] ?? 'Android 7.0+',
             'title'                      => $validated['title'] ?? ('Pembaruan TB Care v' . $validated['version_name']),
             'release_notes'              => $validated['release_notes'],
             'apk_path'                   => $apkPath,
@@ -115,6 +118,8 @@ class AppVersionController extends Controller
             'published_at'               => now(),
             'created_by'                 => Auth::id(),
         ]);
+
+        LandingPageService::clearCache();
 
         ActivityLog::log(
             'Rilis Versi Aplikasi',
@@ -149,6 +154,7 @@ class AppVersionController extends Controller
         $validated = $request->validate([
             'version_name'               => 'required|string|max:50',
             'min_supported_version_code' => 'required|integer|min:1',
+            'min_android_version'        => 'nullable|string|max:50',
             'title'                      => 'nullable|string|max:150',
             'release_notes'              => 'nullable|string',
             'download_url'               => 'nullable|url|max:500',
@@ -176,6 +182,9 @@ class AppVersionController extends Controller
 
         $version->version_name = trim($validated['version_name']);
         $version->min_supported_version_code = (int) $validated['min_supported_version_code'];
+        if ($request->filled('min_android_version')) {
+            $version->min_android_version = $request->input('min_android_version');
+        }
         $version->title = $validated['title'];
         $version->release_notes = $validated['release_notes'];
         if (!empty($validated['download_url'])) {
@@ -187,6 +196,8 @@ class AppVersionController extends Controller
         $version->is_force_update = $request->boolean('is_force_update');
         $version->is_active = $request->boolean('is_active');
         $version->save();
+
+        LandingPageService::clearCache();
 
         ActivityLog::log(
             'Perbarui Versi Aplikasi',
@@ -205,6 +216,8 @@ class AppVersionController extends Controller
         $version = AppVersion::findOrFail($id);
         $version->is_active = !$version->is_active;
         $version->save();
+
+        LandingPageService::clearCache();
 
         $statusStr = $version->is_active ? 'diaktifkan' : 'dinonaktifkan';
 
@@ -231,6 +244,8 @@ class AppVersionController extends Controller
         $name = $version->version_name;
         $code = $version->version_code;
         $version->delete();
+
+        LandingPageService::clearCache();
 
         ActivityLog::log(
             'Hapus Versi Aplikasi',

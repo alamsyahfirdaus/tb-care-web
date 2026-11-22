@@ -22,6 +22,14 @@ use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\KaderAreaController;
 use App\Http\Controllers\Admin\KaderController;
 use App\Http\Controllers\Admin\AppVersionController;
+use App\Http\Controllers\Admin\Cms\CmsDashboardController;
+use App\Http\Controllers\Admin\Cms\CmsSettingController;
+use App\Http\Controllers\Admin\Cms\CmsFeatureController;
+use App\Http\Controllers\Admin\Cms\CmsStepController;
+use App\Http\Controllers\Admin\Cms\CmsBenefitController;
+use App\Http\Controllers\Admin\Cms\CmsArticleController;
+use App\Http\Controllers\Admin\Cms\CmsFaqController;
+use App\Http\Controllers\Admin\Cms\CmsNavItemController;
 
 /*
 |--------------------------------------------------------------------------
@@ -45,8 +53,14 @@ Route::get('/image/{filename}', function ($filename) {
     return response()->file($path);
 })->name('public.image');
 
-// Portal Beranda Publik
-Route::get('/', [HomeController::class, 'portal'])->name('portal')->middleware('guest');
+// Portal Beranda Publik (Landing Page)
+Route::get('/', [HomeController::class, 'portal'])->name('portal');
+
+// Unduh Aplikasi Android Publik
+Route::get('/unduh-android', [HomeController::class, 'downloadAndroid'])->name('landing.download_android');
+
+// Detail Artikel Edukasi Publik
+Route::get('/edukasi/{slug}', [HomeController::class, 'showArticle'])->name('landing.article.show');
 
 // Halaman Kebijakan Privasi (Privacy Policy) Publik
 Route::get('/privacy-policy', [HomeController::class, 'privacyPolicy'])->name('privacy-policy');
@@ -54,6 +68,10 @@ Route::get('/privacy-policy', [HomeController::class, 'privacyPolicy'])->name('p
 // Halaman Permohonan Penghapusan Akun Publik (Google Play Account Deletion Policy Compliance)
 Route::get('/account-deletion', [HomeController::class, 'accountDeletion'])->name('account-deletion');
 Route::post('/account-deletion', [HomeController::class, 'submitAccountDeletionRequest'])->name('account-deletion.submit');
+
+// Technical SEO: Sitemap XML & Robots.txt
+Route::get('/sitemap.xml', [HomeController::class, 'sitemap'])->name('sitemap');
+Route::get('/robots.txt', [HomeController::class, 'robots'])->name('robots');
 
 /*
 |--------------------------------------------------------------------------
@@ -233,6 +251,53 @@ Route::middleware(['auth', 'web.admin', 'checkrole:1'])->group(function () {
     // Manajemen Versi Aplikasi Mobile
     Route::post('app-versions/{id}/toggle-active', [AppVersionController::class, 'toggleActive'])->name('app-versions.toggle_active');
     Route::resource('app-versions', AppVersionController::class);
+
+    // =========================================================================
+    // CONTENT MANAGEMENT SYSTEM (CMS) WEBSITE & LANDING PAGE
+    // =========================================================================
+    Route::prefix('cms')->name('cms.')->group(function () {
+        // Dashboard CMS & Invalidate Cache
+        Route::get('/', [CmsDashboardController::class, 'index'])->name('dashboard');
+        Route::post('clear-cache', [CmsDashboardController::class, 'clearCache'])->name('clear_cache');
+
+        // Pengaturan Konten Section (Settings)
+        Route::get('settings', [CmsSettingController::class, 'general'])->name('settings');
+        Route::put('settings', [CmsSettingController::class, 'updateGeneral'])->name('settings.update');
+
+        Route::get('hero', [CmsSettingController::class, 'hero'])->name('hero');
+        Route::put('hero', [CmsSettingController::class, 'updateHero'])->name('hero.update');
+
+        Route::get('about', [CmsSettingController::class, 'about'])->name('about');
+        Route::put('about', [CmsSettingController::class, 'updateAbout'])->name('about.update');
+
+        Route::get('cta-footer', [CmsSettingController::class, 'ctaFooter'])->name('cta_footer');
+        Route::put('cta-footer', [CmsSettingController::class, 'updateCtaFooter'])->name('cta_footer.update');
+
+        // Fitur Unggulan (Landing Features)
+        Route::patch('features/{id}/toggle-active', [CmsFeatureController::class, 'toggleActive'])->name('features.toggle_active');
+        Route::resource('features', CmsFeatureController::class)->except(['show']);
+
+        // Alur Kerja & Langkah Pengobatan (Landing Steps)
+        Route::patch('steps/{id}/toggle-active', [CmsStepController::class, 'toggleActive'])->name('steps.toggle_active');
+        Route::resource('steps', CmsStepController::class)->except(['show']);
+
+        // Manfaat Pengguna (Landing Benefits)
+        Route::patch('benefits/{id}/toggle-active', [CmsBenefitController::class, 'toggleActive'])->name('benefits.toggle_active');
+        Route::resource('benefits', CmsBenefitController::class)->except(['show']);
+
+        // Artikel Edukasi TB (Landing Articles)
+        Route::get('articles/{id}/preview', [CmsArticleController::class, 'preview'])->name('articles.preview');
+        Route::patch('articles/{id}/toggle-publish', [CmsArticleController::class, 'togglePublish'])->name('articles.toggle_publish');
+        Route::resource('articles', CmsArticleController::class);
+
+        // Pertanyaan yang Sering Diajukan (Landing FAQs)
+        Route::patch('faqs/{id}/toggle-active', [CmsFaqController::class, 'toggleActive'])->name('faqs.toggle_active');
+        Route::resource('faqs', CmsFaqController::class)->except(['show']);
+
+        // Menu Navigasi (Landing Nav Items)
+        Route::patch('nav-items/{id}/toggle-active', [CmsNavItemController::class, 'toggleActive'])->name('nav_items.toggle_active');
+        Route::resource('nav-items', CmsNavItemController::class, ['names' => 'nav_items'])->except(['show']);
+    });
 });
 
 /*

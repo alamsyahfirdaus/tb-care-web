@@ -62,6 +62,9 @@
             <i class="fas fa-mobile-alt mr-2 text-primary"></i>Daftar Versi Rilis APK Mobile
         </h3>
         <div class="card-tools ml-auto">
+            <a href="{{ route('landing.download_android') }}" target="_blank" class="btn btn-outline-info btn-sm font-weight-bold mr-2" title="Tes Tautan Unduh Publik">
+                <i class="fas fa-download mr-1"></i> Tes Unduh APK
+            </a>
             <a href="{{ route('app-versions.create') }}" class="btn btn-primary btn-sm font-weight-bold">
                 <i class="fas fa-plus-circle mr-1"></i> Rilis Versi Baru
             </a>
@@ -92,7 +95,7 @@
                                 <span class="badge badge-primary ml-1">Terkini</span>
                             @endif
                         </div>
-                        <small class="text-muted"><i class="fas fa-hashtag mr-1"></i>Version Code: {{ $item->version_code }}</small>
+                        <small class="text-muted"><i class="fas fa-hashtag mr-1"></i>Build: {{ $item->version_code }} &bull; <i class="fab fa-android text-success mr-1"></i>{{ $item->min_android_version ?? 'Android 7.0+' }}</small>
                     </td>
                     <td>
                         <span class="badge badge-light border font-weight-bold">Build {{ $item->min_supported_version_code }}</span>
