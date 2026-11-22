@@ -621,10 +621,12 @@ class ConversationController extends Controller
             ], 200);
         } catch (\Exception $e) {
             DB::rollBack();
-            Log::error('Gagal melakukan bulk hide percakapan: ' . $e->getMessage());
+            Log::error('Gagal melakukan bulk hide percakapan: ' . $e->getMessage(), [
+                'exception' => $e,
+            ]);
             return response()->json([
                 'success' => false,
-                'message' => 'Gagal menghapus percakapan: ' . $e->getMessage(),
+                'message' => config('app.debug') ? 'Gagal menghapus percakapan: ' . $e->getMessage() : 'Gagal menghapus percakapan. Terjadi kesalahan pada server.',
             ], 500);
         }
     }

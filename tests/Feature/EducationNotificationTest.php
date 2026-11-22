@@ -169,4 +169,18 @@ class EducationNotificationTest extends TestCase
             }
         }
     }
+
+    public function test_api_image_blocks_path_traversal_attempts()
+    {
+        // Traversal attempts with backslashes or double dots
+        $response1 = $this->get('/api/image/..%5C..%5C.env');
+        $this->assertTrue(in_array($response1->getStatusCode(), [404, 400]));
+
+        $patient = $this->createPatientWithFcm();
+        $response2 = $this->actingAs($patient, 'sanctum')->get('/api/image-bytes/..%5C..%5C.env');
+        $this->assertTrue(in_array($response2->getStatusCode(), [404, 400]));
+
+        $response3 = $this->get('/image/..%5C..%5C.env');
+        $this->assertTrue(in_array($response3->getStatusCode(), [404, 400]));
+    }
 }

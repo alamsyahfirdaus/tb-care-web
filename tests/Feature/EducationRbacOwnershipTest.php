@@ -11,12 +11,12 @@ class EducationRbacOwnershipTest extends TestCase
 {
     private function createAdmin(): User
     {
-        $rand = rand(10000, 99999);
+        $rand = rand(100000000, 999999999);
         return User::create([
             'name'         => 'Admin ' . $rand,
             'username'     => 'admin_' . $rand,
             'email'        => 'admin_' . $rand . '@tbcare.id',
-            'phone'        => '0811' . $rand . rand(100, 999),
+            'phone'        => '0811' . rand(10000000, 99999999),
             'password'     => bcrypt('password123'),
             'user_type_id' => 1,
             'is_active'    => true,
@@ -25,12 +25,12 @@ class EducationRbacOwnershipTest extends TestCase
 
     private function createPetugas(): User
     {
-        $rand = rand(10000, 99999);
+        $rand = rand(100000000, 999999999);
         $user = User::create([
             'name'         => 'Petugas ' . $rand,
             'username'     => 'petugas_' . $rand,
             'email'        => 'petugas_' . $rand . '@tbcare.id',
-            'phone'        => '0812' . $rand . rand(100, 999),
+            'phone'        => '0812' . rand(10000000, 99999999),
             'password'     => bcrypt('password123'),
             'user_type_id' => 3,
             'is_active'    => true,
@@ -51,12 +51,12 @@ class EducationRbacOwnershipTest extends TestCase
 
     private function createKader(): User
     {
-        $rand = rand(10000, 99999);
+        $rand = rand(100000000, 999999999);
         $user = User::create([
             'name'         => 'Kader ' . $rand,
             'username'     => 'kader_' . $rand,
             'email'        => 'kader_' . $rand . '@tbcare.id',
-            'phone'        => '0813' . $rand . rand(100, 999),
+            'phone'        => '0813' . rand(10000000, 99999999),
             'password'     => bcrypt('password123'),
             'user_type_id' => 3,
             'is_active'    => true,
@@ -77,12 +77,12 @@ class EducationRbacOwnershipTest extends TestCase
 
     private function createPasien(): User
     {
-        $rand = rand(10000, 99999);
+        $rand = rand(100000000, 999999999);
         return User::create([
             'name'         => 'Pasien ' . $rand,
             'username'     => 'pasien_' . $rand,
             'email'        => 'pasien_' . $rand . '@tbcare.id',
-            'phone'        => '0814' . $rand . rand(100, 999),
+            'phone'        => '0814' . rand(10000000, 99999999),
             'password'     => bcrypt('password123'),
             'user_type_id' => 2, // Pasien
             'is_active'    => true,

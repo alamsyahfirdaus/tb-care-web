@@ -581,6 +581,7 @@ class RbacDataScopeTest extends TestCase
             'id'                   => $visitB->id,
             'patient_treatment_id' => $treatmentB->id,
             'visit_date'           => now()->addDays(5)->toDateString(),
+            'visit_time'           => '10:00',
             'visit_status'         => 'Hadir',
         ]);
         $resVisitUpdate->assertStatus(403);

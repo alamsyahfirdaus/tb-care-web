@@ -31,6 +31,10 @@ use App\Http\Controllers\Api\NotificationController;
 */
 
 Route::middleware(['auth:sanctum', 'active'])->get('/image-bytes/{filename}', function ($filename) {
+    if (basename($filename) !== $filename || preg_match('/[\/\\\\]|\.\./', $filename)) {
+        abort(404);
+    }
+
     $path = public_path('images/' . $filename);
 
     if (!file_exists($path)) {
@@ -84,6 +88,9 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
 
     // Logout
     Route::post('/logout', [AuthController::class, 'logout']);
+
+    // Hapus Akun Mandiri (Google Play Policy Compliance)
+    Route::delete('/account', [AuthController::class, 'deleteAccount']);
 
     // Profil Pengguna
     Route::prefix('profile')->group(function () {
@@ -220,6 +227,10 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
 
 // Endpoint akses gambar publik (dapat diakses dengan atau tanpa auth sanctum)
 Route::get('/image/{filename}', function ($filename) {
+    if (basename($filename) !== $filename || preg_match('/[\/\\\\]|\.\./', $filename)) {
+        abort(404);
+    }
+
     // 1. Cek di public/images (lokasi utama upload bukti minum obat & edukasi)
     $path = public_path('images/' . $filename);
     if (file_exists($path)) {

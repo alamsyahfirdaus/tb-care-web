@@ -412,9 +412,12 @@ class ProfileController extends Controller
             \Illuminate\Support\Facades\DB::commit();
         } catch (\Throwable $e) {
             \Illuminate\Support\Facades\DB::rollBack();
+            \Illuminate\Support\Facades\Log::error('ProfileController@update Error: ' . $e->getMessage());
             return response()->json([
                 'success' => false,
-                'message' => 'Terjadi kesalahan saat menyimpan perubahan profil: ' . $e->getMessage(),
+                'message' => config('app.debug')
+                    ? 'Terjadi kesalahan saat menyimpan perubahan profil: ' . $e->getMessage()
+                    : 'Terjadi kesalahan internal saat menyimpan perubahan profil. Silakan coba beberapa saat lagi.',
             ], 500);
         }
 

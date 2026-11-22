@@ -166,6 +166,17 @@ class User extends Authenticatable
     }
 
     /**
+     * The "booted" method of the model.
+     * Automatically cascade delete polymorphic Sanctum tokens when a user is deleted.
+     */
+    protected static function booted()
+    {
+        static::deleting(function ($user) {
+            $user->tokens()->delete();
+        });
+    }
+
+    /**
      * Standardize user full name to Title Case upon setting.
      */
     public function setNameAttribute($value)

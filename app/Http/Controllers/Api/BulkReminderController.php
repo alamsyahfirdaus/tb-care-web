@@ -166,11 +166,13 @@ class BulkReminderController extends Controller
             DB::commit();
         } catch (\Exception $e) {
             DB::rollBack();
-            Log::error('Gagal mengirimkan pengingat minum obat massal: ' . $e->getMessage());
+            Log::error('Gagal mengirimkan pengingat minum obat massal: ' . $e->getMessage(), [
+                'exception' => $e,
+            ]);
 
             return response()->json([
                 'message' => 'Terjadi kesalahan saat memproses pengiriman pengingat massal.',
-                'error'   => $e->getMessage(),
+                'error'   => config('app.debug') ? $e->getMessage() : null,
             ], 500);
         }
 

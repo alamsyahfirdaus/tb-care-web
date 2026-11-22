@@ -202,7 +202,7 @@ class ChatAuthorizationService
 
             // Ketentuan Wajib: Gabungkan Kader & PJTB dalam SATU daftar, urutkan A-Z alfabetis nama lengkap
             return $results->unique('id')->sort(function ($a, $b) {
-                return strcasecmp(trim($a['name']), trim($b['name'])) ?: ($a['id'] <=> $b['id']);
+                return strnatcasecmp(trim($a['name']), trim($b['name'])) ?: ($a['id'] <=> $b['id']);
             })->values();
         }
 
@@ -237,7 +237,7 @@ class ChatAuthorizationService
                     'sub_info'    => $patientSubtitle,
                 ];
             })->unique('id')->sort(function ($a, $b) {
-                return strcasecmp(trim($a['name']), trim($b['name'])) ?: ($a['id'] <=> $b['id']);
+                return strnatcasecmp(trim($a['name']), trim($b['name'])) ?: ($a['id'] <=> $b['id']);
             })->values();
         }
 
@@ -262,7 +262,7 @@ class ChatAuthorizationService
                     'sub_info'    => $u->email,
                 ];
             })->unique('id')->sort(function ($a, $b) {
-                return strcasecmp(trim($a['name']), trim($b['name'])) ?: ($a['id'] <=> $b['id']);
+                return strnatcasecmp(trim($a['name']), trim($b['name'])) ?: ($a['id'] <=> $b['id']);
             })->values();
     }
 }

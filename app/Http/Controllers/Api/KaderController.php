@@ -406,7 +406,7 @@ class KaderController extends Controller
 
             return response()->json([
                 'success' => false,
-                'message' => 'Gagal memuat dashboard kader: ' . $e->getMessage(),
+                'message' => config('app.debug') ? 'Gagal memuat dashboard kader: ' . $e->getMessage() : 'Gagal memuat dashboard kader. Terjadi gangguan pada server.',
                 'statistics' => [
                     'total_patients'    => 0,
                     'active_treatments' => 0,
@@ -900,10 +900,12 @@ class KaderController extends Controller
                 ]
             ]);
         } catch (\Throwable $e) {
-            Log::error('KaderController@patientHistory Error: ' . $e->getMessage());
+            Log::error('KaderController@patientHistory Error: ' . $e->getMessage(), [
+                'exception' => $e,
+            ]);
             return response()->json([
                 'success' => false,
-                'message' => 'Gagal memuat riwayat pasien: ' . $e->getMessage(),
+                'message' => config('app.debug') ? 'Gagal memuat riwayat pasien: ' . $e->getMessage() : 'Gagal memuat riwayat pasien. Terjadi gangguan pada server.',
             ], 500);
         }
     }
@@ -1062,7 +1064,9 @@ class KaderController extends Controller
             Log::error('KaderController@verifyMedication Error: ' . $e->getMessage());
             return response()->json([
                 'success' => false,
-                'message' => 'Gagal menyimpan verifikasi minum obat: ' . $e->getMessage(),
+                'message' => config('app.debug')
+                    ? 'Gagal menyimpan verifikasi minum obat: ' . $e->getMessage()
+                    : 'Gagal menyimpan verifikasi minum obat. Silakan coba beberapa saat lagi.',
             ], 500);
         }
     }

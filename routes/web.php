@@ -32,6 +32,10 @@ use App\Http\Controllers\Admin\AppVersionController;
 
 // Penyajian gambar publik yang aman
 Route::get('/image/{filename}', function ($filename) {
+    if (basename($filename) !== $filename || preg_match('/[\/\\\\]|\.\./', $filename)) {
+        abort(404);
+    }
+
     $path = public_path('images/' . $filename);
 
     if (!file_exists($path)) {
@@ -46,6 +50,10 @@ Route::get('/', [HomeController::class, 'portal'])->name('portal')->middleware('
 
 // Halaman Kebijakan Privasi (Privacy Policy) Publik
 Route::get('/privacy-policy', [HomeController::class, 'privacyPolicy'])->name('privacy-policy');
+
+// Halaman Permohonan Penghapusan Akun Publik (Google Play Account Deletion Policy Compliance)
+Route::get('/account-deletion', [HomeController::class, 'accountDeletion'])->name('account-deletion');
+Route::post('/account-deletion', [HomeController::class, 'submitAccountDeletionRequest'])->name('account-deletion.submit');
 
 /*
 |--------------------------------------------------------------------------

@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
         $this->call(ProvinceSeeder::class);
         $this->call(DistrictSeeder::class);
         $this->call(SubdistrictSeeder::class);
+        $this->call(VillageSeeder::class);
         $this->call(EducationalMaterialSeeder::class);
         $this->call(PatientsTableSeeder::class);
         $this->call(TreatmentTypesSeeder::class);

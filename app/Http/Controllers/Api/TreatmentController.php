@@ -173,8 +173,11 @@ class TreatmentController extends Controller
                 }
             });
         } catch (\Exception $e) {
+            \Illuminate\Support\Facades\Log::error('TreatmentController@store Error: ' . $e->getMessage());
             return response()->json([
-                'message' => 'Gagal menyimpan data pengobatan: ' . $e->getMessage()
+                'message' => config('app.debug')
+                    ? 'Gagal menyimpan data pengobatan: ' . $e->getMessage()
+                    : 'Gagal menyimpan data pengobatan. Silakan coba beberapa saat lagi.'
             ], 500);
         }
 
@@ -349,8 +352,11 @@ class TreatmentController extends Controller
                 }
             });
         } catch (\Exception $e) {
+            \Illuminate\Support\Facades\Log::error('TreatmentController@updateStatus Error: ' . $e->getMessage());
             return response()->json([
-                'message' => 'Gagal memperbarui status pengobatan: ' . $e->getMessage()
+                'message' => config('app.debug')
+                    ? 'Gagal memperbarui status pengobatan: ' . $e->getMessage()
+                    : 'Gagal memperbarui status pengobatan. Silakan coba beberapa saat lagi.'
             ], 500);
         }
 

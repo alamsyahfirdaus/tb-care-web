@@ -790,4 +790,64 @@ class AuthController extends Controller
             'user' => $user
         ]);
     }
+
+    /**
+     * Permohonan / Pelaksanaan Penghapusan Akun Mandiri (Google Play Policy Compliance).
+     * Endpoint: DELETE /api/account
+     */
+    public function deleteAccount(Request $request)
+    {
+        $user = $request->user();
+        if (!$user) {
+            return response()->json([
+                'status'  => 'error',
+                'message' => 'Pengguna belum terautentikasi.',
+            ], 401);
+        }
+
+        DB::transaction(function () use ($user) {
+            $patient = $user->patient;
+            if ($patient) {
+                // Hapus kontak erat pasien
+                if (method_exists($patient, 'closeContacts')) {
+                    $patient->closeContacts()->delete();
+                }
+                // Hapus jadwal pengingat obat
+                \App\Models\PatientMedicationSchedule::where('patient_id', $patient->id)->delete();
+                // Putuskan relasi penapisan/skrining agar data epidemiologi tetap anonim
+                \App\Models\Screening::where('patient_id', $patient->id)->update(['patient_id' => null]);
+                \App\Models\Screening::where('user_id', $user->id)->update(['user_id' => null]);
+
+                // Hapus pemeriksaan klinis & episode pengobatan
+                if (method_exists($patient, 'examinations')) {
+                    $patient->examinations()->delete();
+                }
+                foreach ($patient->treatments as $treatment) {
+                    $treatment->medicationRecords()->delete();
+                    $treatment->visits()->delete();
+                    $treatment->delete();
+                }
+                $patient->delete();
+            }
+
+            // Hapus token FCM dan semua Sanctum token
+            $user->fcm_token = null;
+            $user->tokens()->delete();
+
+            // Catat log audit aktivitas
+            \App\Models\ActivityLog::log(
+                'Hapus Akun Mandiri',
+                'Akun',
+                "Pengguna {$user->name} (@{$user->username}) telah menghapus akun mandiri melalui aplikasi mobile."
+            );
+
+            // Hapus pengguna secara permanen
+            $user->delete();
+        });
+
+        return response()->json([
+            'status'  => 'success',
+            'message' => 'Akun dan data pribadi Anda telah berhasil dihapus secara permanen.',
+        ]);
+    }
 }

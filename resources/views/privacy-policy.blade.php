@@ -874,14 +874,21 @@
 
                 <!-- 10. Hak dan Permintaan Pengguna -->
                 <section id="hak-pengguna" class="section-block">
-                    <h2 class="section-title">10. Hak dan Permintaan Pengguna</h2>
+                    <h2 class="section-title">10. Hak dan Permintaan Pengguna (Termasuk Penghapusan Akun)</h2>
                     <p>
                         Pengguna memiliki hak atas data pribadi yang tersimpan dalam sistem TB Care sebagai berikut:
                     </p>
                     <ul class="list-standard">
                         <li><strong>Pembaruan Data Mandiri:</strong> Pengguna dapat memperbarui informasi nama, nomor telepon seluler, foto profil, dan kata sandi akun secara mandiri melalui menu Pengaturan Profil di dalam aplikasi.</li>
                         <li><strong>Koreksi Data Rekam Medis:</strong> Demi menjaga integritas data klinis dan mencegah kekeliruan resep, perubahan pada data vital seperti NIK, Puskesmas pembina, diagnosis, atau riwayat obat hanya dapat dilakukan melalui verifikasi oleh Petugas PJTB di Puskesmas terdaftar.</li>
-                        <li><strong>Permohonan Penonaktifan Akun atau Peninjauan Data:</strong> Pengguna yang ingin menonaktifkan akun, mengajukan pertanyaan mengenai data yang tersimpan, atau mengajukan permohonan terkait data dapat menghubungi Petugas PJTB di Puskesmas pembina atau menghubungi saluran kontak resmi pengelola. Permintaan akan ditinjau dengan memperhatikan kewajiban hukum pelaporan dan penyimpanan data rekam medis penyakit menular yang diatur oleh otoritas kesehatan.</li>
+                        <li><strong>Penghapusan Akun & Data (Account Deletion):</strong> Pengguna berhak meminta penghapusan akun dan data pribadi kapan saja. TB Care menyediakan dua mekanisme penghapusan akun sesuai kebijakan Google Play Store:
+                            <ul style="margin-top: 8px; margin-bottom: 8px;">
+                                <li><strong>Melalui Aplikasi Mobile:</strong> Buka menu <em>Profil</em> &rarr; gulir ke bagian bawah &rarr; pilih tombol <em>Hapus Akun</em> &rarr; konfirmasi permintaan penghapusan.</li>
+                                <li><strong>Melalui Formulir Web Resmi:</strong> Kunjungi laman permohonan penghapusan akun publik kami di <a href="{{ route('account-deletion') }}" style="color: #2563eb; font-weight: 600; text-decoration: underline;">{{ route('account-deletion') }}</a> untuk mengajukan permintaan penghapusan akun secara online.</li>
+                            </ul>
+                            <em>Catatan Kepatuhan Regulasi Kesehatan:</em> Sesuai dengan Peraturan Menteri Kesehatan RI No. 24 Tahun 2022 tentang Rekam Medis Elektronik, data riwayat medis klinis yang telah tercatat pada fasilitas pelayanan kesehatan diarsipkan atau dianonimkan demi kepentingan hukum, evaluasi penularan epidemiologi, dan keselamatan pasien.
+                        </li>
+                        <li><strong>Permohonan Penonaktifan Akun atau Peninjauan Data:</strong> Pengguna yang ingin menonaktifkan akun sementara, mengajukan pertanyaan mengenai data yang tersimpan, atau mengajukan permohonan terkait data dapat menghubungi Petugas PJTB di Puskesmas pembina atau menghubungi saluran kontak resmi pengelola.</li>
                     </ul>
                 </section>
 
