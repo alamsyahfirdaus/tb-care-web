@@ -26,6 +26,26 @@
     <link rel="stylesheet" href="{{ asset('assets/sneat/vendor/css/pages/page-auth.css') }}" />
     <script src="{{ asset('assets/sneat/vendor/js/helpers.js') }}"></script>
     <script src="{{ asset('assets/sneat/js/config.js') }}"></script>
+    <style>
+        :root {
+            --tbcare-primary: #2955ae;
+            --tbcare-primary-dark: #1e3f85;
+        }
+        .btn-primary {
+            background-color: var(--tbcare-primary) !important;
+            border-color: var(--tbcare-primary) !important;
+            box-shadow: 0 0.125rem 0.25rem 0 rgba(41, 85, 174, 0.3) !important;
+        }
+        .btn-primary:hover, .btn-primary:focus, .btn-primary:active {
+            background-color: var(--tbcare-primary-dark) !important;
+            border-color: var(--tbcare-primary-dark) !important;
+            box-shadow: 0 0.125rem 0.25rem 0 rgba(41, 85, 174, 0.4) !important;
+        }
+        .form-control:focus {
+            border-color: var(--tbcare-primary) !important;
+            box-shadow: 0 0 0 0.2rem rgba(41, 85, 174, 0.15) !important;
+        }
+    </style>
 </head>
 
 <body style="font-family: 'Poppins', sans-serif !important">

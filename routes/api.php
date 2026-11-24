@@ -47,6 +47,25 @@ Route::middleware(['auth:sanctum', 'active'])->get('/image-bytes/{filename}', fu
 // Konten Dinamis Landing Page (Publik)
 Route::get('/landing/content', [\App\Http\Controllers\HomeController::class, 'apiLandingContent']);
 
+// Health Check Endpoint (Public, Safe, Rate-Limited, Zero Sensitive Data)
+Route::middleware('throttle:60,1')->get('/health', function () {
+    $dbStatus = 'operational';
+    try {
+        \Illuminate\Support\Facades\DB::connection()->getPdo();
+    } catch (\Throwable $e) {
+        $dbStatus = 'unreachable';
+    }
+
+    $isHealthy = ($dbStatus === 'operational');
+
+    return response()->json([
+        'status' => $isHealthy ? 'healthy' : 'degraded',
+        'application' => 'operational',
+        'database' => $dbStatus,
+        'timestamp' => now()->toIso8601String(),
+    ], $isHealthy ? 200 : 503);
+});
+
 // Autentikasi Awal
 Route::post('/login', [AuthController::class, 'login']);
 

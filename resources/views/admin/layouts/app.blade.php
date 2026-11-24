@@ -36,8 +36,8 @@
     <!-- Healthcare Custom Styling -->
     <style>
         :root {
-            --tb-primary: #1b75bb;
-            --tb-primary-dark: #12558a;
+            --tb-primary: #2955ae;
+            --tb-primary-dark: #1e3f85;
             --tb-teal: #17a2b8;
             --tb-success: #28a745;
             --tb-warning: #ffc107;
@@ -92,9 +92,19 @@
         }
 
         .nav-sidebar .nav-treeview>.nav-item>.nav-link.active {
-            background-color: rgba(27, 117, 187, 0.12);
+            background-color: rgba(41, 85, 174, 0.12);
             color: var(--tb-primary);
             font-weight: 600;
+        }
+
+        .btn-primary {
+            background-color: var(--tb-primary) !important;
+            border-color: var(--tb-primary) !important;
+        }
+
+        .btn-primary:hover, .btn-primary:focus, .btn-primary:active {
+            background-color: var(--tb-primary-dark) !important;
+            border-color: var(--tb-primary-dark) !important;
         }
 
         .nav-sidebar .nav-header {

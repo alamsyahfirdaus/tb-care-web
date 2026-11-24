@@ -94,7 +94,7 @@
                 </h3>
                 <span class="badge badge-info">Realtime Preview</span>
             </div>
-            <div class="card-body p-4" style="background: linear-gradient(180deg, #f0f7fc 0%, #ffffff 100%); border-radius: 0 0 0.5rem 0.5rem;">
+            <div class="card-body p-4" style="background-color: #f8fafc; border-top: 1px solid #e2e8f0; border-radius: 0 0 0.5rem 0.5rem;">
                 <!-- Badge Pill -->
                 <div class="mb-3">
                     <span class="badge badge-pill badge-primary px-3 py-2 text-xs font-weight-bold" id="previewBadge">

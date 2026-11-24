@@ -886,7 +886,7 @@
                         <li><strong>Penghapusan Akun & Data (Account Deletion):</strong> Pengguna berhak meminta penghapusan akun dan data pribadi kapan saja. TB Care menyediakan dua mekanisme penghapusan akun sesuai kebijakan Google Play Store:
                             <ul style="margin-top: 8px; margin-bottom: 8px;">
                                 <li><strong>Melalui Aplikasi Mobile:</strong> Buka menu <em>Profil</em> &rarr; gulir ke bagian bawah &rarr; pilih tombol <em>Hapus Akun</em> &rarr; konfirmasi permintaan penghapusan.</li>
-                                <li><strong>Melalui Formulir Web Resmi:</strong> Kunjungi laman permohonan penghapusan akun publik kami di <a href="{{ route('account-deletion') }}" style="color: #2563eb; font-weight: 600; text-decoration: underline;">{{ route('account-deletion') }}</a> untuk mengajukan permintaan penghapusan akun secara online.</li>
+                                <li><strong>Melalui Formulir Web Resmi:</strong> Kunjungi laman permohonan penghapusan akun publik kami di <a href="{{ route('account-deletion') }}" style="color: var(--accent); font-weight: 600; text-decoration: underline;">{{ route('account-deletion') }}</a> untuk mengajukan permintaan penghapusan akun secara online.</li>
                             </ul>
                             <em>Catatan Kepatuhan Regulasi Kesehatan:</em> Sesuai dengan Peraturan Menteri Kesehatan RI No. 24 Tahun 2022 tentang Rekam Medis Elektronik, data riwayat medis klinis yang telah tercatat pada fasilitas pelayanan kesehatan diarsipkan atau dianonimkan demi kepentingan hukum, evaluasi penularan epidemiologi, dan keselamatan pasien.
                         </li>
