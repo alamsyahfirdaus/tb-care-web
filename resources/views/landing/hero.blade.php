@@ -1,4 +1,4 @@
-<!-- SECTION 2 — HERO -->
+<!-- SECTION 2 — HERO (SoftLand 2-Column Adaptation) -->
 <section id="beranda" class="hero-section" aria-labelledby="heroHeadline">
     <div class="landing-container">
         @if(session('download_error'))
@@ -9,7 +9,7 @@
 
         <div class="hero-grid">
             <!-- Left Hero Content -->
-            <div class="hero-content">
+            <div class="hero-content" data-aos="fade-up" data-aos-delay="100">
                 <div class="hero-badge">
                     <i class="fas fa-heartbeat" aria-hidden="true"></i>
                     <span>{{ $settings['hero_badge'] ?? 'Inisiatif Kesehatan Digital — UMTAS Tasikmalaya' }}</span>
@@ -45,7 +45,7 @@
                         <i class="fab fa-google-play" aria-hidden="true"></i>
                         <span>Unduh Aplikasi Android</span>
                         @if(!empty($latestRelease) && $latestRelease->isAvailable())
-                            <small class="badge badge-success ml-1 px-2 py-1 text-xs">v{{ $latestRelease->version_name }}</small>
+                            <small class="badge badge-success ml-1 px-2 py-1 text-xs" style="background-color: var(--status-success); color: #FFFFFF; border-radius: var(--radius-sm); font-size: 0.75rem;">v{{ $latestRelease->version_name }}</small>
                         @endif
                     </a>
                 </div>
@@ -67,53 +67,51 @@
                 </div>
             </div>
 
-            <!-- Right Hero Visual (Clinical Mockup) -->
-            <div class="hero-visual" aria-hidden="true">
-                <div class="hero-visual-card">
-                    <div class="mockup-phone-frame">
-                        <div class="mockup-header">
-                            <div class="mockup-app-title">
-                                <span class="mockup-status-dot"></span>
-                                <span>{{ $settings['app_name'] ?? 'TB Care' }} Monitoring</span>
-                            </div>
-                            <span class="text-xs text-muted font-weight-bold">Faskes Pembina</span>
+            <!-- Right Hero Visual (Clinical Smartphone Mockup) -->
+            <div class="hero-visual" data-aos="zoom-out" data-aos-delay="200" aria-hidden="true">
+                <div class="mockup-phone-frame">
+                    <div class="mockup-header">
+                        <div class="mockup-app-title">
+                            <span class="mockup-status-dot"></span>
+                            <span>{{ $settings['app_name'] ?? 'TB Care' }} Monitoring</span>
                         </div>
+                        <span class="text-xs text-muted font-weight-bold" style="font-size: 0.75rem; color: var(--text-secondary);">Faskes Pembina</span>
+                    </div>
 
-                        <!-- Adherence Stat -->
-                        <div class="mockup-widget">
-                            <div class="mockup-widget-title">Kepatuhan Minum Obat (Kohort)</div>
-                            <div class="mockup-widget-val">
-                                <span>98.5% Kepatuhan</span>
-                                <span class="mockup-badge mockup-badge-success">Sangat Baik</span>
-                            </div>
+                    <!-- Adherence Cohort Metric -->
+                    <div class="mockup-widget">
+                        <div class="mockup-widget-title">Kepatuhan Minum Obat (Kohort)</div>
+                        <div class="mockup-widget-val">
+                            <span>98.5% Kepatuhan</span>
+                            <span class="mockup-badge mockup-badge-success">Sangat Baik</span>
                         </div>
+                    </div>
 
-                        <!-- Today Schedule Card -->
-                        <div class="mockup-schedule-card mb-3">
-                            <div class="d-flex justify-content-between align-items-center mb-1">
-                                <span class="text-xs text-uppercase font-weight-bold text-dark">Jadwal Minum Obat Hari Ini</span>
-                                <span class="badge badge-success px-2 py-1">Terverifikasi</span>
-                            </div>
-                            <div class="schedule-time">08:00 WIB</div>
-                            <div class="schedule-desc">
-                                <i class="fas fa-pills mr-1"></i> Regimen OAT Kategori 1 (Fase Intensif)
-                            </div>
+                    <!-- Daily Regimen Schedule Card -->
+                    <div class="mockup-schedule-card mb-3" style="margin-bottom: 1rem;">
+                        <div class="d-flex justify-content-between align-items-center mb-1" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
+                            <span style="font-size: 0.6875rem; text-transform: uppercase; font-weight: 700; color: var(--text-heading);">Jadwal Minum Obat Hari Ini</span>
+                            <span style="background-color: var(--status-success-bg); color: var(--status-success); padding: 0.15rem 0.5rem; border-radius: var(--radius-full); font-size: 0.6875rem; font-weight: 600;">Terverifikasi</span>
                         </div>
+                        <div class="schedule-time">08:00 WIB</div>
+                        <div class="schedule-desc">
+                            <i class="fas fa-pills mr-1" style="margin-right: 0.25rem;"></i> Regimen OAT Kategori 1 (Fase Intensif)
+                        </div>
+                    </div>
 
-                        <!-- Officer Support Pill -->
-                        <div class="mockup-widget mb-0">
-                            <div class="d-flex align-items-center justify-content-between">
-                                <div class="d-flex align-items-center">
-                                    <div class="mr-2 text-primary">
-                                        <i class="fas fa-user-nurse fa-lg"></i>
-                                    </div>
-                                    <div>
-                                        <div class="font-weight-bold text-sm text-dark">Pendampingan Kader TB</div>
-                                        <div class="text-xs text-muted">Wilayah Puskesmas Domisili</div>
-                                    </div>
+                    <!-- Kader Health Worker Monitoring Pill -->
+                    <div class="mockup-widget" style="margin-bottom: 0;">
+                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                            <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                <div style="color: var(--primary); font-size: 1.25rem;">
+                                    <i class="fas fa-user-nurse"></i>
                                 </div>
-                                <span class="text-xs font-weight-bold text-success">Aktif</span>
+                                <div>
+                                    <div style="font-weight: 700; font-size: 0.8125rem; color: var(--text-heading);">Pendampingan Kader TB</div>
+                                    <div style="font-size: 0.6875rem; color: var(--text-secondary);">Wilayah Puskesmas Domisili</div>
+                                </div>
                             </div>
+                            <span style="font-size: 0.75rem; font-weight: 700; color: var(--status-success);">Aktif</span>
                         </div>
                     </div>
                 </div>

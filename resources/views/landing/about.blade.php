@@ -1,9 +1,9 @@
-<!-- SECTION 3 — ABOUT TB CARE -->
+<!-- SECTION 3 — ABOUT TB CARE (SoftLand Split Layout) -->
 <section id="tentang" class="landing-section landing-section-alt" aria-labelledby="aboutTitle">
     <div class="landing-container">
         <div class="about-grid">
-            <!-- Left Narrative -->
-            <div class="about-content">
+            <!-- Left Narrative Column -->
+            <div class="about-content" data-aos="fade-up" data-aos-delay="100">
                 <div class="section-badge">
                     <i class="fas fa-info-circle" aria-hidden="true"></i>
                     <span>{{ $settings['about_badge'] ?? 'Tentang Platform' }}</span>
@@ -42,7 +42,7 @@
             </div>
 
             <!-- Right Visual & Academic Credential Card -->
-            <div class="about-card-banner">
+            <div class="about-card-banner" data-aos="fade-up" data-aos-delay="200">
                 <div class="umtas-banner-logo">
                     <div class="umtas-badge-icon" aria-hidden="true">
                         <i class="fas fa-university"></i>
@@ -53,7 +53,7 @@
                     </div>
                 </div>
 
-                <p class="text-sm text-secondary mb-4">
+                <p class="text-sm text-secondary mb-4" style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">
                     Dikembangkan melalui kolaborasi akademisi, tenaga keperawatan, dokter, dan praktisi teknologi informasi UMTAS guna mendukung percepatan eliminasi Tuberkulosis di Indonesia sesuai strategi nasional Kemenkes RI.
                 </p>
 

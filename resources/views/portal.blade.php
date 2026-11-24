@@ -35,10 +35,17 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- FontAwesome 5 Lokal -->
+    <!-- SoftLand Vendor CSS Files (Isolated under softland/vendor) -->
+    <link rel="stylesheet" href="{{ asset('assets/softland/vendor/bootstrap/css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/softland/vendor/bootstrap-icons/bootstrap-icons.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/softland/vendor/aos/aos.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/softland/vendor/swiper/swiper-bundle.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/softland/vendor/glightbox/css/glightbox.min.css') }}">
+
+    <!-- FontAwesome 5 Lokal (Kompatibilitas Ikon CMS) -->
     <link rel="stylesheet" href="{{ asset('assets/plugins/fontawesome/css/all.min.css') }}">
 
-    <!-- Stylesheet Utama Landing Page -->
+    <!-- Stylesheet Utama Landing Page (SoftLand Adapted with Phase 2 Design System) -->
     <link rel="stylesheet" href="{{ asset('assets/dist/css/landing.css') }}">
 
     <!-- Schema.org Structured Data (JSON-LD) -->
@@ -97,6 +104,22 @@
                     "alternateName": "Tuberkulosis (TBC)"
                 },
                 "inLanguage": "id-ID"
+            },
+            {
+                "@type": "SoftwareApplication",
+                "@id": "{{ url('/') }}#software",
+                "name": "{{ $settings['app_name'] ?? 'TB Care' }} Mobile",
+                "operatingSystem": "Android",
+                "applicationCategory": "HealthApplication",
+                "downloadUrl": "{{ route('landing.download_android') }}",
+                "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "IDR"
+                },
+                "author": {
+                    "@id": "{{ url('/') }}#organization"
+                }
             }
         ]
     }
@@ -116,47 +139,16 @@
             });
         </script>
     @endif
-
-    <style>
-        /* Aksesibilitas: Skip Link */
-        .sr-only {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            padding: 0;
-            margin: -1px;
-            overflow: hidden;
-            clip: rect(0, 0, 0, 0);
-            white-space: nowrap;
-            border: 0;
-        }
-        .sr-only-focusable:focus {
-            position: fixed;
-            top: 1rem;
-            left: 1rem;
-            z-index: 9999;
-            width: auto;
-            height: auto;
-            padding: 0.75rem 1.25rem;
-            background-color: var(--primary);
-            color: #FFFFFF;
-            border-radius: var(--radius-sm);
-            box-shadow: var(--shadow-lg);
-            text-decoration: none;
-            clip: auto;
-            white-space: normal;
-        }
-    </style>
 </head>
 
 <body>
-    <!-- Skip to Content for Accessibility -->
-    <a href="#mainContent" class="sr-only sr-only-focusable">Lewati ke konten utama</a>
+    <!-- Skip to Content for Accessibility (WCAG 2.1 Bypass Blocks) -->
+    <a href="#mainContent" class="sr-only sr-only-focusable visually-hidden-focusable">Lewati ke konten utama</a>
 
-    <!-- SECTION 1 — NAVBAR -->
+    <!-- SECTION 1 — NAVBAR (SoftLand Adapted Header) -->
     @include('landing.navbar')
 
-    <!-- MAIN SECTIONS -->
+    <!-- MAIN CONTENT SECTIONS -->
     <main id="mainContent">
         <!-- SECTION 2 — HERO -->
         @include('landing.hero')
@@ -164,40 +156,54 @@
         <!-- SECTION 3 — ABOUT TB CARE -->
         @include('landing.about')
 
-        <!-- SECTION 4 — FEATURE SHOWCASE -->
-        @include('landing.features')
-
-        <!-- SECTION 5 — HOW IT WORKS -->
+        <!-- SECTION 4 — HOW IT WORKS / ALUR PENDAMPINGAN -->
         @include('landing.how_it_works')
 
-        <!-- SECTION 6 — USER BENEFITS -->
+        <!-- SECTION 5 — CLINICAL FEATURES -->
+        @include('landing.features')
+
+        <!-- SECTION 6 — APP PREVIEW (SoftLand Gallery Slider Adaptation) -->
+        @include('landing.app_preview')
+
+        <!-- SECTION 7 — USER BENEFITS (2-Role Comparison) -->
         @include('landing.benefits')
 
-        <!-- SECTION 7 — EDUCATION -->
+        <!-- SECTION 8 — EDUCATION & LITERASI TB -->
         @include('landing.education')
 
-        <!-- SECTION 8 — FAQ -->
-        @include('landing.faq')
-
-        <!-- SECTION — ANDROID DOWNLOAD -->
+        <!-- SECTION 9 — ANDROID DOWNLOAD (APK Release Management) -->
         @include('landing.download')
 
-        <!-- SECTION 9 — FINAL CTA -->
+        <!-- SECTION 10 — FAQ ACCORDION -->
+        @include('landing.faq')
+
+        <!-- SECTION 11 — FINAL CALL TO ACTION -->
         @include('landing.cta')
     </main>
 
-    <!-- SECTION 10 — FOOTER -->
+    <!-- SECTION 12 — FOOTER -->
     @include('landing.footer')
 
     <!-- ARTICLE READER MODAL -->
     @include('landing.article_modal')
+
+    <!-- Scroll Top Button (SoftLand Component) -->
+    <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center" aria-label="Kembali ke atas">
+        <i class="bi bi-arrow-up-short"></i>
+    </a>
 
     <!-- Dynamic Articles Data for Modal -->
     <script id="landingArticlesJson" type="application/json">
         {!! json_encode(collect($articles)->keyBy('id')) !!}
     </script>
 
-    <!-- Vanilla JS Interaktif -->
+    <!-- SoftLand Vendor JS Files -->
+    <script src="{{ asset('assets/softland/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ asset('assets/softland/vendor/aos/aos.js') }}"></script>
+    <script src="{{ asset('assets/softland/vendor/swiper/swiper-bundle.min.js') }}"></script>
+    <script src="{{ asset('assets/softland/vendor/glightbox/js/glightbox.min.js') }}"></script>
+
+    <!-- Vanilla JS Interaktif & Analytics Dispatcher -->
     <script src="{{ asset('assets/dist/js/landing.js') }}"></script>
 </body>
 

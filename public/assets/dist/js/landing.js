@@ -1,58 +1,130 @@
 /**
  * TB Care - Modern Digital Healthcare Landing Page Scripts
- * Accessible, Lightweight, Dependency-Free Vanilla JS
+ * Integrates SoftLand Interactivity (AOS, Swiper, GLightbox, Sticky Header)
+ * with TB Care Vanilla JS (Accessible FAQ, Article Reader Modal, Privacy-First Analytics)
  */
 
 document.addEventListener('DOMContentLoaded', function () {
-  // 1. Mobile Navigation Toggle
-  const mobileToggle = document.getElementById('mobileToggle');
-  const navLinks = document.getElementById('navbarLinks');
+  "use strict";
 
-  if (mobileToggle && navLinks) {
+  // =========================================================================
+  // 1. STICKY HEADER ON SCROLL
+  // =========================================================================
+  const navbar = document.querySelector('.landing-navbar') || document.querySelector('#header');
+  const scrollTopBtn = document.getElementById('scroll-top') || document.querySelector('.scroll-top');
+
+  function handleScroll() {
+    const scrollY = window.scrollY || window.pageYOffset;
+
+    // Toggle navbar .scrolled
+    if (navbar) {
+      if (scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    }
+
+    // Toggle scroll top button
+    if (scrollTopBtn) {
+      if (scrollY > 200) {
+        scrollTopBtn.classList.add('active');
+      } else {
+        scrollTopBtn.classList.remove('active');
+      }
+    }
+  }
+
+  window.addEventListener('scroll', handleScroll, { passive: true });
+  handleScroll(); // Initial check
+
+  if (scrollTopBtn) {
+    scrollTopBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+  }
+
+  // =========================================================================
+  // 2. MOBILE NAVIGATION TOGGLE (Supports SoftLand & TB Care)
+  // =========================================================================
+  const mobileToggle = document.getElementById('mobileToggle') || document.querySelector('.mobile-nav-toggle');
+  const navLinks = document.getElementById('navbarLinks') || document.querySelector('.navmenu ul') || document.querySelector('.navbar-nav-links');
+
+  if (mobileToggle) {
     mobileToggle.addEventListener('click', function () {
       const isExpanded = mobileToggle.getAttribute('aria-expanded') === 'true';
       mobileToggle.setAttribute('aria-expanded', !isExpanded);
-      navLinks.classList.toggle('open');
-      
+
+      if (navLinks) {
+        navLinks.classList.toggle('open');
+      }
+      document.body.classList.toggle('mobile-nav-active');
+
+      // Toggle FontAwesome or Bootstrap Icon
       const icon = mobileToggle.querySelector('i');
       if (icon) {
-        if (navLinks.classList.contains('open')) {
+        if (icon.classList.contains('fa-bars')) {
           icon.classList.remove('fa-bars');
           icon.classList.add('fa-times');
-        } else {
+        } else if (icon.classList.contains('fa-times')) {
           icon.classList.remove('fa-times');
           icon.classList.add('fa-bars');
+        } else if (icon.classList.contains('bi-list')) {
+          icon.classList.remove('bi-list');
+          icon.classList.add('bi-x');
+        } else if (icon.classList.contains('bi-x')) {
+          icon.classList.remove('bi-x');
+          icon.classList.add('bi-list');
         }
       }
     });
+  }
 
-    // Close menu when a link is clicked
+  // Close menu when a link is clicked
+  if (navLinks) {
     const links = navLinks.querySelectorAll('a');
     links.forEach(function (link) {
       link.addEventListener('click', function () {
-        if (navLinks.classList.contains('open')) {
+        if (navLinks.classList.contains('open') || document.body.classList.contains('mobile-nav-active')) {
           navLinks.classList.remove('open');
-          mobileToggle.setAttribute('aria-expanded', 'false');
-          const icon = mobileToggle.querySelector('i');
-          if (icon) {
-            icon.classList.remove('fa-times');
-            icon.classList.add('fa-bars');
+          document.body.classList.remove('mobile-nav-active');
+          if (mobileToggle) {
+            mobileToggle.setAttribute('aria-expanded', 'false');
+            const icon = mobileToggle.querySelector('i');
+            if (icon) {
+              if (icon.classList.contains('fa-times')) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+              } else if (icon.classList.contains('bi-x')) {
+                icon.classList.remove('bi-x');
+                icon.classList.add('bi-list');
+              }
+            }
           }
         }
       });
     });
   }
 
-  // 2. Accessible FAQ Accordion
-  const faqButtons = document.querySelectorAll('.faq-question-btn');
+  // =========================================================================
+  // 3. ACCESSIBLE FAQ ACCORDION (SoftLand & TB Care compatible)
+  // =========================================================================
+  const faqButtons = document.querySelectorAll('.faq-question-btn, .faq-item h3, .faq-toggle');
   faqButtons.forEach(function (btn) {
     btn.addEventListener('click', function () {
       const item = btn.closest('.faq-item');
-      const isAlreadyActive = item.classList.contains('active');
+      if (!item) return;
+
+      const isAlreadyActive = item.classList.contains('active') || item.classList.contains('faq-active');
 
       // Close all items
       document.querySelectorAll('.faq-item').forEach(function (otherItem) {
         otherItem.classList.remove('active');
+        otherItem.classList.remove('faq-active');
         const otherBtn = otherItem.querySelector('.faq-question-btn');
         if (otherBtn) {
           otherBtn.setAttribute('aria-expanded', 'false');
@@ -62,12 +134,18 @@ document.addEventListener('DOMContentLoaded', function () {
       // If it wasn't active, open it
       if (!isAlreadyActive) {
         item.classList.add('active');
-        btn.setAttribute('aria-expanded', 'true');
+        item.classList.add('faq-active');
+        const activeBtn = item.querySelector('.faq-question-btn');
+        if (activeBtn) {
+          activeBtn.setAttribute('aria-expanded', 'true');
+        }
       }
     });
   });
 
-  // 3. Education Article Modal Reader
+  // =========================================================================
+  // 4. EDUCATION ARTICLE MODAL READER
+  // =========================================================================
   const articleModal = document.getElementById('articleModal');
   const modalTitle = document.getElementById('modalArticleTitle');
   const modalCategory = document.getElementById('modalArticleCategory');
@@ -75,8 +153,9 @@ document.addEventListener('DOMContentLoaded', function () {
   const modalAuthor = document.getElementById('modalArticleAuthor');
   const modalContent = document.getElementById('modalArticleContent');
   const closeModalBtns = document.querySelectorAll('[data-close-modal]');
+  let lastFocusedElement = null;
 
-  // Article Database (Static Fallback for Phase 1, dynamic binding in Phase 2)
+  // Static Fallback for Article Reader
   const articlesData = {
     '1': {
       title: 'Mengenal Tuberkulosis: Penyebab, Penularan, dan Fakta Medis',
@@ -85,13 +164,10 @@ document.addEventListener('DOMContentLoaded', function () {
       author: 'Tim Medis TB Care UMTAS',
       content: `
         <p><strong>Tuberkulosis (TB)</strong> adalah penyakit menular yang disebabkan oleh bakteri <em>Mycobacterium tuberculosis</em>. Sebagian besar kuman TB menyerang organ paru-paru (TB Paru), namun dapat pula menyerang bagian tubuh lainnya seperti kelenjar getah bening, tulang, selaput otak, dan organ lainnya (TB Ekstra Paru).</p>
-        
         <h4>Bagaimana Cara Penularan TB?</h4>
         <p>Kuman TB menular melalui udara saat seorang pasien TB paru yang infeksius batuk, bersin, berbicara, atau meludah tanpa menutup mulut. Percikan renik (<em>droplet nuclei</em>) yang mengandung bakteri TB dapat terhirup oleh orang sehat di sekitarnya.</p>
-        
         <h4>Fakta Penting: TB Dapat Disembuhkan!</h4>
         <p>Banyak anggapan keliru di masyarakat bahwa TB adalah penyakit keturunan, kutukan, atau guna-guna. Secara medis, <strong>Tuberkulosis murni disebabkan oleh infeksi bakteri dan DAPAT DISEMBUHKAN SECARA TUNTAS</strong> asalkan pasien mematuhi rangkaian pengobatan Obat Anti Tuberkulosis (OAT) secara disiplin sesuai anjuran dokter.</p>
-        
         <h4>Pencegahan di Lingkungan Rumah</h4>
         <ul>
           <li>Pastikan rumah memiliki ventilasi udara yang baik dan terpapar sinar matahari langsung.</li>
@@ -99,64 +175,6 @@ document.addEventListener('DOMContentLoaded', function () {
           <li>Gunakan masker terutama pada masa awal pengobatan (fase intensif).</li>
           <li>Lakukan skrining dan investigasi kontak erat bagi seluruh anggota keluarga serumah.</li>
         </ul>
-      `
-    },
-    '2': {
-      title: 'Gejala Utama TB yang Perlu Diwaspadai Sejak Dini',
-      category: 'Gejala & Deteksi',
-      date: '18 November 2026',
-      author: 'dr. Spesialis Paru — Mitra UMTAS',
-      content: `
-        <p>Mengetahui gejala klinis Tuberkulosis sejak dini sangat penting agar penegakan diagnosis dan pengobatan dapat segera dimulai sebelum terjadi komplikasi atau penularan ke anggota keluarga.</p>
-        
-        <h4>Tanda & Gejala Utama:</h4>
-        <ul>
-          <li><strong>Batuk berdahak terus-menerus:</strong> Berlangsung selama 2 minggu atau lebih, terkadang disertai bercak darah.</li>
-          <li><strong>Demam meriang:</strong> Terutama pada sore atau malam hari tanpa penyebab yang jelas.</li>
-          <li><strong>Keringat malam hari:</strong> Berkeringat tanpa melakukan aktivitas fisik berat.</li>
-          <li><strong>Penurunan berat badan drastis:</strong> Disertai hilangnya nafsu makan dan rasa cepat lelah.</li>
-          <li><strong>Nyeri dada atau sesak napas:</strong> Sering dirasakan saat batuk atau menarik napas dalam.</li>
-        </ul>
-        
-        <h4>Langkah Pemeriksaan Medis:</h4>
-        <p>Jika Anda atau keluarga mengalami gejala di atas, segera kunjungi fasilitas kesehatan (Puskesmas). Pemeriksaan standar meliputi <strong>Tes Cepat Molekuler (TCM) dahak</strong>, pemeriksaan mikroskopis BTA, serta foto Rontgen dada.</p>
-      `
-    },
-    '3': {
-      title: 'Pentingnya Menuntaskan Pengobatan OAT Hingga Sembuh',
-      category: 'Pengobatan OAT',
-      date: '15 November 2026',
-      author: 'Departemen Farmasi & Keperawatan UMTAS',
-      content: `
-        <p>Pengobatan Tuberkulosis standar membutuhkan waktu minimal <strong>6 bulan berturut-turut</strong> tanpa terputus. Mengapa durasi pengobatan TB begitu lama?</p>
-        
-        <h4>Dua Fase Penting Pengobatan:</h4>
-        <ul>
-          <li><strong>Fase Intensif (2 bulan pertama):</strong> Pasien meminum obat setiap hari untuk membunuh sebagian besar kuman TB aktif dan mencegah pasien menularkan kuman kepada orang lain.</li>
-          <li><strong>Fase Lanjutan (4 bulan berikutnya):</strong> Bertujuan membunuh sisa kuman TB yang bersifat 'dorman' (tertidur) agar tidak terjadi kekambuhan (relapse).</li>
-        </ul>
-        
-        <h4>Bahaya Putus Obat: Resistensi Obat (TB-RO / MDR-TB)</h4>
-        <p>Banyak pasien merasa tubuhnya sudah sehat setelah 1-2 bulan pengobatan lalu menghentikan konsumsi obat sendiri. Tindakan ini sangat berbahaya! Kuman TB yang tersisa dapat bermutasi menjadi kebal terhadap obat lini pertama. Pengobatan TB Resisten Obat memerlukan waktu jauh lebih panjang (18-24 bulan) dengan obat yang lebih kompleks.</p>
-        <p><strong>Aplikasi TB Care</strong> hadir untuk mendampingi Anda setiap hari melalui pengingat otomatis dan verifikasi kader agar tidak ada satu dosis pun yang terlewat.</p>
-      `
-    },
-    '4': {
-      title: 'Mitos dan Fakta Seputar TB di Masyarakat',
-      category: 'Edukasi Komunitas',
-      date: '12 November 2026',
-      author: 'Tim Promosi Kesehatan Komunitas TB Care',
-      content: `
-        <p>Stigma sosial terhadap penderita Tuberkulosis sering kali berakar dari informasi yang keliru. Mari luruskan beberapa mitos yang sering beredar:</p>
-        
-        <h4>Mitos 1: "TB adalah penyakit keturunan."</h4>
-        <p><strong>FAKTA:</strong> TB sama sekali bukan penyakit genetika atau keturunan. TB adalah penyakit infeksi bakteri menular. Jika beberapa anggota keluarga serumah terkena TB, hal itu disebabkan penularan melalui droplet udara di lingkungan tempat tinggal yang sama.</p>
-        
-        <h4>Mitos 2: "TB menular lewat piring, sendok, atau jabat tangan."</h4>
-        <p><strong>FAKTA:</strong> Kuman TB tidak menular melalui peralatan makan, air minum, atau kontak fisik jabat tangan. Penularan terjadi hanya melalui udara ketika droplet dahak penderita terhirup ke saluran napas.</p>
-        
-        <h4>Mitos 3: "Pasien TB harus diisolasi dan dijauhi seumur hidup."</h4>
-        <p><strong>FAKTA:</strong> Pasien yang telah menjalani pengobatan teratur selama 2-3 minggu umumnya sudah tidak lagi infeksius atau menularkan kuman ke orang lain. Pasien membutuhkan dukungan moral dan pendampingan keluarga, bukan pengucilan.</p>
       `
     }
   };
@@ -187,8 +205,15 @@ document.addEventListener('DOMContentLoaded', function () {
         modalAuthor.textContent = article.author_name || article.author || 'Tim Medis TB Care UMTAS';
         modalContent.innerHTML = article.content;
 
+        lastFocusedElement = document.activeElement;
         articleModal.classList.add('show');
         document.body.style.overflow = 'hidden';
+
+        // Focus close button for accessible keyboard navigation
+        const closeBtn = articleModal.querySelector('.btn-close-modal');
+        if (closeBtn) {
+          setTimeout(function () { closeBtn.focus(); }, 50);
+        }
 
         // Track article view in modal
         if (window.TBCareAnalytics) {
@@ -205,6 +230,9 @@ document.addEventListener('DOMContentLoaded', function () {
     if (articleModal) {
       articleModal.classList.remove('show');
       document.body.style.overflow = '';
+      if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+        lastFocusedElement.focus();
+      }
     }
   }
 
@@ -226,9 +254,9 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
-  // 4. Privacy-First Analytics Dispatcher
-  // Strictly collects only non-sensitive, aggregated interaction events
-  // Never collects patient data, health information, or medical records
+  // =========================================================================
+  // 5. PRIVACY-FIRST ANALYTICS DISPATCHER (Strictly Non-Sensitive)
+  // =========================================================================
   window.TBCareAnalytics = {
     track: function (eventName, params) {
       params = params || {};
@@ -274,4 +302,60 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     });
   });
+
+  // =========================================================================
+  // 6. SOFTLAND VENDOR LIBRARY INITIALIZATIONS (AOS, Swiper, GLightbox)
+  // =========================================================================
+  // Animate on Scroll (AOS)
+  if (typeof AOS !== 'undefined') {
+    AOS.init({
+      duration: 500,
+      easing: 'ease-in-out',
+      once: true,
+      mirror: false
+    });
+  }
+
+  // Swiper Slider Init (App Preview Gallery)
+  if (typeof Swiper !== 'undefined') {
+    const swiperEl = document.querySelector('.init-swiper');
+    if (swiperEl) {
+      new Swiper(swiperEl, {
+        loop: true,
+        speed: 600,
+        autoplay: {
+          delay: 4000,
+          disableOnInteraction: false
+        },
+        slidesPerView: "auto",
+        centeredSlides: true,
+        pagination: {
+          el: ".swiper-pagination",
+          type: "bullets",
+          clickable: true
+        },
+        breakpoints: {
+          320: {
+            slidesPerView: 1,
+            spaceBetween: 20
+          },
+          768: {
+            slidesPerView: 2,
+            spaceBetween: 25
+          },
+          1200: {
+            slidesPerView: 3,
+            spaceBetween: 30
+          }
+        }
+      });
+    }
+  }
+
+  // GLightbox Lightbox Init
+  if (typeof GLightbox !== 'undefined') {
+    GLightbox({
+      selector: '.glightbox'
+    });
+  }
 });

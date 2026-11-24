@@ -1,7 +1,7 @@
-<!-- SECTION 9 — FINAL CTA -->
-<section class="final-cta-section" aria-labelledby="finalCtaTitle">
+<!-- SECTION 11 — FINAL CALL TO ACTION (Solid #2955ae) -->
+<section id="cta" class="final-cta-section" aria-labelledby="finalCtaTitle">
     <div class="landing-container">
-        <div class="final-cta-box">
+        <div class="final-cta-box" data-aos="fade-up">
             <h2 id="finalCtaTitle" class="final-cta-title">
                 {{ $settings['cta_title'] ?? 'Mari Dukung Perjalanan Pengobatan TB yang Lebih Terarah.' }}
             </h2>
@@ -21,12 +21,12 @@
                     </a>
                 @endauth
 
-                <a href="{{ route('landing.download_android') }}" class="btn-landing btn-landing-outline text-white border-white" data-analytics="android-download" data-analytics-name="Final CTA Unduh Android">
+                <a href="{{ route('landing.download_android') }}" class="btn-landing btn-landing-outline text-white border-white" style="color: #FFFFFF !important; border-color: rgba(255, 255, 255, 0.7);" data-analytics="android-download" data-analytics-name="Final CTA Unduh Android">
                     <i class="fab fa-google-play" aria-hidden="true"></i>
                     <span>{{ $settings['cta_download_label'] ?? 'Unduh Aplikasi Android (APK)' }}</span>
                 </a>
 
-                <a href="https://wa.me/{{ $settings['contact_phone'] ?? '62893829624' }}" target="_blank" rel="noopener noreferrer" class="btn-landing btn-landing-outline text-white border-white" data-analytics="secondary-cta" data-analytics-name="Final CTA WhatsApp Bantuan">
+                <a href="https://wa.me/{{ $settings['contact_phone'] ?? '62893829624' }}" target="_blank" rel="noopener noreferrer" class="btn-landing btn-landing-outline text-white border-white" style="color: #FFFFFF !important; border-color: rgba(255, 255, 255, 0.7);" data-analytics="secondary-cta" data-analytics-name="Final CTA WhatsApp Bantuan">
                     <i class="fab fa-whatsapp" aria-hidden="true"></i>
                     <span>Hubungi Layanan Bantuan</span>
                 </a>

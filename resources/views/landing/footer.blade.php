@@ -1,10 +1,10 @@
-<!-- SECTION 10 — FOOTER -->
-<footer class="landing-footer" role="contentinfo">
+<!-- SECTION 12 — FOOTER (SoftLand 4-Column Adaptation) -->
+<footer id="footer" class="landing-footer" role="contentinfo">
     <div class="landing-container">
         <div class="footer-grid">
-            <!-- Brand & Pengembang -->
+            <!-- Brand & Pengembang UMTAS -->
             <div class="footer-brand">
-                <div class="footer-brand-title d-flex align-items-center" style="gap: 0.625rem;">
+                <div class="footer-brand-title d-flex align-items-center" style="display: flex; align-items: center; gap: 0.625rem;">
                     <img src="{{ !empty($settings['logo_url']) ? asset('storage/' . $settings['logo_url']) : asset('assets/img/tbcare.png') }}"
                          alt="{{ $settings['app_name'] ?? 'TB Care' }}"
                          width="32"
@@ -17,7 +17,7 @@
                 </p>
                 <div class="footer-contact-item">
                     <i class="fas fa-university footer-contact-icon" aria-hidden="true"></i>
-                    <span>LPPM & Fakultas Ilmu Kesehatan, UMTAS</span>
+                    <span>LPPM &amp; Fakultas Ilmu Kesehatan, UMTAS</span>
                 </div>
             </div>
 
@@ -37,34 +37,34 @@
 
             <!-- Regulasi & Akses -->
             <div>
-                <h4 class="footer-col-title">Akses & Privasi</h4>
+                <h4 class="footer-col-title">Akses &amp; Privasi</h4>
                 <ul class="footer-links-list">
                     <li>
                         <a href="{{ route('privacy-policy') }}">
-                            <i class="fas fa-shield-alt mr-1" aria-hidden="true"></i> Kebijakan Privasi
+                            <i class="fas fa-shield-alt mr-1" aria-hidden="true" style="margin-right: 0.25rem;"></i> Kebijakan Privasi
                         </a>
                     </li>
                     <li>
                         <a href="{{ route('account-deletion') }}">
-                            <i class="fas fa-user-times mr-1" aria-hidden="true"></i> Hapus Akun
+                            <i class="fas fa-user-times mr-1" aria-hidden="true" style="margin-right: 0.25rem;"></i> Hapus Akun
                         </a>
                     </li>
                     @auth
                         <li>
                             <a href="{{ route('dashboard') }}">
-                                <i class="fas fa-th-large mr-1" aria-hidden="true"></i> Panel Dashboard
+                                <i class="fas fa-th-large mr-1" aria-hidden="true" style="margin-right: 0.25rem;"></i> Panel Dashboard
                             </a>
                         </li>
                     @else
                         <li>
                             <a href="{{ route('login') }}">
-                                <i class="fas fa-sign-in-alt mr-1" aria-hidden="true"></i> Login Petugas & Admin
+                                <i class="fas fa-sign-in-alt mr-1" aria-hidden="true" style="margin-right: 0.25rem;"></i> Login Petugas &amp; Admin
                             </a>
                         </li>
                     @endauth
                     <li>
                         <a href="{{ route('landing.download_android') }}">
-                            <i class="fab fa-android mr-1" aria-hidden="true"></i> Unduh TB Care APK
+                            <i class="fab fa-android mr-1" aria-hidden="true" style="margin-right: 0.25rem;"></i> Unduh TB Care APK
                         </a>
                     </li>
                 </ul>
@@ -79,13 +79,13 @@
                 </div>
                 <div class="footer-contact-item">
                     <i class="fab fa-whatsapp footer-contact-icon" aria-hidden="true"></i>
-                    <a href="https://wa.me/{{ $settings['contact_phone'] ?? '62893829624' }}" target="_blank" rel="noopener noreferrer" class="text-light">
+                    <a href="https://wa.me/{{ $settings['contact_phone'] ?? '62893829624' }}" target="_blank" rel="noopener noreferrer" style="color: #CBD5E1;">
                         WhatsApp Hotline Bantuan
                     </a>
                 </div>
                 <div class="footer-contact-item">
                     <i class="fas fa-globe footer-contact-icon" aria-hidden="true"></i>
-                    <a href="{{ $settings['website_url'] ?? 'https://tbcare.umtas.ac.id' }}" target="_blank" rel="noopener noreferrer" class="text-light">
+                    <a href="{{ $settings['website_url'] ?? 'https://tbcare.umtas.ac.id' }}" target="_blank" rel="noopener noreferrer" style="color: #CBD5E1;">
                         {{ parse_url($settings['website_url'] ?? 'https://tbcare.umtas.ac.id', PHP_URL_HOST) }}
                     </a>
                 </div>
@@ -98,7 +98,7 @@
                 {{ $settings['copyright_text'] ?? ('© ' . date('Y') . ' TB Care — Universitas Muhammadiyah Tasikmalaya. Seluruh hak cipta dilindungi.') }}
             </div>
             <div>
-                Dirancang untuk Kepatuhan & Keselamatan Pasien Tuberkulosis
+                Dirancang untuk Kepatuhan &amp; Keselamatan Pasien Tuberkulosis
             </div>
         </div>
     </div>

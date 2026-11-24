@@ -1,5 +1,5 @@
-<!-- SECTION 1 — NAVBAR -->
-<header class="landing-navbar" role="banner">
+<!-- SECTION 1 — NAVBAR (SoftLand Adapted Header) -->
+<header id="header" class="landing-navbar" role="banner">
     <div class="landing-container navbar-inner">
         <!-- Brand Logo Official TB Care -->
         <a href="{{ route('portal') }}" class="brand-wrapper" aria-label="Beranda {{ $settings['app_name'] ?? 'TB Care' }}">
@@ -14,8 +14,8 @@
             </div>
         </a>
 
-        <!-- Desktop Navigation Links (Dynamic) -->
-        <nav role="navigation" aria-label="Navigasi Utama">
+        <!-- Desktop Navigation Links (Dynamic from CMS) -->
+        <nav role="navigation" aria-label="Navigasi Utama" class="navmenu">
             <ul class="navbar-nav-links" id="navbarLinks">
                 @forelse($navItems ?? [] as $nav)
                     <li class="nav-link-item">
@@ -50,8 +50,8 @@
             @endauth
         </div>
 
-        <!-- Mobile Toggle Button -->
-        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navbarLinks">
+        <!-- Accessible Mobile Toggle Button -->
+        <button type="button" class="mobile-toggle mobile-nav-toggle" id="mobileToggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navbarLinks">
             <i class="fas fa-bars" aria-hidden="true"></i>
         </button>
     </div>

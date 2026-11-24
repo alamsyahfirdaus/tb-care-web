@@ -1,33 +1,67 @@
 /**
  * TB Care - Modern Digital Healthcare Landing Page Stylesheet
- * Standardized for Phase 1 - Accessible, Mobile-First, Clean & Professional
+ * Based on Bootstrap SoftLand Template & Adapted for TB Care UMTAS
+ * Phase 2 Design System Implementation - Color Identity #2955ae
+ * Standardized: Clean, Minimal, Professional, Healthcare-Oriented, Anti-Generic AI
  */
 
+/* ==========================================================================
+   1. CSS VARIABLES & DESIGN TOKENS
+   ========================================================================== */
 :root {
+  /* Brand Identity Colors */
   --primary: #2955ae;
   --primary-dark: #1e3f85;
-  --primary-light: #eef2fb;
+  --primary-deep: #16284e;
+  --primary-light: #eef3fb;
+  --primary-border: #c5d5f2;
   --primary-hover: #224796;
-  --bg-body: #FFFFFF;
-  --bg-section: #F8FAFC;
-  --text-main: #1E293B;
-  --text-secondary: #64748B;
-  --text-light: #94A3B8;
-  --border-color: #E2E8F0;
-  --card-bg: #FFFFFF;
-  --success: #10B981;
-  --warning: #F59E0B;
-  --danger: #EF4444;
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+
+  /* Surfaces & Backgrounds */
+  --bg-body: #ffffff;
+  --bg-section-alt: #f8fafc;
+  --bg-surface: #ffffff;
+
+  /* Typography Colors */
+  --text-heading: #0f172a;
+  --text-body: #334155;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  --text-contrast: #ffffff;
+
+  /* Structural Borders */
+  --border-color: #e2e8f0;
+  --border-color-dark: #cbd5e1;
+
+  /* Clinical Status Colors */
+  --status-success: #059669;
+  --status-success-bg: #ecfdf5;
+  --status-warning: #d97706;
+  --status-warning-bg: #fffbeb;
+  --status-danger: #dc2626;
+  --status-danger-bg: #fef2f2;
+
+  /* Elevation Shadows */
+  --shadow-xs: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 1px 3px 0 rgba(15, 23, 42, 0.07), 0 1px 2px -1px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.04);
+
+  /* Radius System */
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 16px;
-  --font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --radius-full: 9999px;
+
+  /* Layout Constants */
+  --font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --navbar-height: 76px;
+  --navbar-height-mobile: 64px;
 }
 
+/* ==========================================================================
+   2. GLOBAL RESET & BASE STYLES
+   ========================================================================== */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -38,22 +72,27 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--navbar-height);
   font-size: 16px;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 body {
   font-family: var(--font-family);
   background-color: var(--bg-body);
-  color: var(--text-main);
+  color: var(--text-body);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+  position: relative;
 }
 
 a {
   color: var(--primary);
   text-decoration: none;
-  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  transition: all 0.2s ease-in-out;
 }
 
 a:hover {
@@ -66,13 +105,48 @@ img {
   display: block;
 }
 
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-heading);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
 /* Accessibility Focus States */
 :focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 3px;
 }
 
-/* Layout Utilities */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.sr-only-focusable:focus {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 9999;
+  width: auto;
+  height: auto;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--primary);
+  color: #FFFFFF;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  text-decoration: none;
+  clip: auto;
+  white-space: normal;
+}
+
+/* Layout Container */
 .landing-container {
   width: 100%;
   max-width: 1200px;
@@ -82,17 +156,20 @@ img {
   padding-right: 1.5rem;
 }
 
+/* Section Shared Utilities */
 .landing-section {
-  padding: 5rem 0;
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+  position: relative;
 }
 
 .landing-section-alt {
-  background-color: var(--bg-section);
+  background-color: var(--bg-section-alt);
 }
 
 .section-header {
   text-align: center;
-  max-width: 720px;
+  max-width: 760px;
   margin: 0 auto 3.5rem auto;
 }
 
@@ -100,88 +177,105 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
   background-color: var(--primary-light);
-  color: var(--primary-dark);
-  font-size: 0.8125rem;
+  color: var(--primary);
+  font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  padding: 0.35rem 0.85rem;
-  border-radius: 9999px;
+  border-radius: var(--radius-full);
   margin-bottom: 1rem;
+  border: 1px solid var(--primary-border);
 }
 
 .section-title {
-  font-size: 2.25rem;
+  font-size: 1.875rem;
   font-weight: 700;
-  color: var(--text-main);
-  line-height: 1.25;
+  color: var(--text-heading);
   margin-bottom: 1rem;
-  letter-spacing: -0.02em;
 }
 
 .section-subtitle {
   font-size: 1.0625rem;
   color: var(--text-secondary);
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
-/* Button System */
+/* ==========================================================================
+   3. BUTTONS & INTERACTIVE ELEMENTS
+   ========================================================================== */
 .btn-landing {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.625rem;
-  font-family: var(--font-family);
   font-size: 0.9375rem;
   font-weight: 600;
   padding: 0.75rem 1.5rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid transparent;
+  min-height: 44px;
+  border-radius: var(--radius-md);
   cursor: pointer;
-  transition: all 0.2s ease;
+  border: 1.5px solid transparent;
   text-align: center;
   white-space: nowrap;
+  transition: all 0.2s ease-in-out;
+  box-shadow: var(--shadow-xs);
+}
+
+.btn-landing:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 .btn-landing-primary {
   background-color: var(--primary);
-  color: #FFFFFF;
+  color: #FFFFFF !important;
   border-color: var(--primary);
 }
 
 .btn-landing-primary:hover {
   background-color: var(--primary-dark);
   border-color: var(--primary-dark);
-  color: #FFFFFF;
+  color: #FFFFFF !important;
+  transform: translateY(-1px);
   box-shadow: var(--shadow-sm);
+}
+
+.btn-landing-primary:active {
+  background-color: var(--primary-deep);
+  transform: translateY(0);
 }
 
 .btn-landing-outline {
   background-color: transparent;
-  color: var(--text-main);
-  border-color: var(--border-color);
+  color: var(--primary) !important;
+  border-color: var(--primary);
 }
 
 .btn-landing-outline:hover {
-  background-color: var(--bg-section);
-  border-color: var(--text-secondary);
-  color: var(--text-main);
+  background-color: var(--primary-light);
+  color: var(--primary-dark) !important;
+  border-color: var(--primary-dark);
+  transform: translateY(-1px);
 }
 
 .btn-landing-light {
   background-color: #FFFFFF;
-  color: var(--primary-dark);
+  color: var(--primary) !important;
   border-color: #FFFFFF;
 }
 
 .btn-landing-light:hover {
-  background-color: var(--primary-light);
-  color: var(--primary-dark);
+  background-color: var(--bg-section-alt);
+  color: var(--primary-dark) !important;
+  border-color: var(--bg-section-alt);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
 }
 
 /* ==========================================================================
-   1. NAVBAR
+   4. SECTION 1 — HEADER & STICKY NAVBAR (SoftLand Adapted)
    ========================================================================== */
 .landing-navbar {
   position: fixed;
@@ -189,47 +283,35 @@ img {
   left: 0;
   right: 0;
   height: var(--navbar-height);
-  background-color: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background-color: #FFFFFF;
   border-bottom: 1px solid var(--border-color);
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  z-index: 1030;
+  transition: all 0.25s ease-in-out;
+}
+
+.landing-navbar.scrolled {
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  background-color: #FFFFFF;
 }
 
 .navbar-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 100%;
+  height: 100%;
 }
 
 .brand-wrapper {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-}
-
-.brand-logo-icon {
-  width: 42px;
-  height: 42px;
-  background-color: var(--primary-light);
-  color: var(--primary);
-  border-radius: var(--radius-sm);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.25rem;
-  flex-shrink: 0;
+  text-decoration: none;
 }
 
 .brand-logo-img {
   width: 42px;
   height: 42px;
   object-fit: contain;
-  flex-shrink: 0;
 }
 
 .brand-info {
@@ -238,125 +320,152 @@ img {
 }
 
 .brand-name {
-  font-size: 1.25rem;
+  font-size: 1.1875rem;
   font-weight: 700;
-  color: var(--text-main);
-  line-height: 1.1;
-  letter-spacing: -0.01em;
+  color: var(--primary);
+  line-height: 1.2;
 }
 
 .brand-sub {
-  font-size: 0.75rem;
+  font-size: 0.71875rem;
   font-weight: 500;
-  color: var(--primary);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  color: var(--text-secondary);
+  line-height: 1.2;
 }
 
 .navbar-nav-links {
   display: flex;
   align-items: center;
-  gap: 1.75rem;
   list-style: none;
+  gap: 1.5rem;
 }
 
 .nav-link-item a {
   font-size: 0.9375rem;
   font-weight: 500;
-  color: var(--text-secondary);
-  padding: 0.5rem 0.25rem;
+  color: var(--text-body);
+  padding: 0.35rem 0.25rem;
   position: relative;
+  transition: color 0.2s ease;
 }
 
-.nav-link-item a:hover {
+.nav-link-item a:hover,
+.nav-link-item a.active {
   color: var(--primary);
+}
+
+.nav-link-item a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--primary);
+  transition: width 0.2s ease-in-out;
+}
+
+.nav-link-item a:hover::after,
+.nav-link-item a.active::after {
+  width: 100%;
 }
 
 .navbar-actions {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.75rem;
 }
 
 .mobile-toggle {
   display: none;
-  background: none;
-  border: none;
-  font-size: 1.375rem;
-  color: var(--text-main);
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-heading);
+  font-size: 1.25rem;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
-  padding: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+.mobile-toggle:hover {
+  background-color: var(--bg-section-alt);
 }
 
 /* ==========================================================================
-   2. HERO SECTION
+   5. SECTION 2 — HERO (SoftLand 2-Column Adaptation)
    ========================================================================== */
 .hero-section {
-  padding-top: calc(var(--navbar-height) + 4.5rem);
-  padding-bottom: 5.5rem;
+  padding-top: calc(var(--navbar-height) + 3.5rem);
+  padding-bottom: 4.5rem;
   background-color: #FFFFFF;
+  border-bottom: 1px solid var(--border-color);
   position: relative;
+  overflow: hidden;
 }
 
 .hero-grid {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
-  gap: 3.5rem;
   align-items: center;
+  gap: 3.5rem;
 }
 
 .hero-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
   background-color: var(--primary-light);
-  color: var(--primary-dark);
+  color: var(--primary);
   font-size: 0.8125rem;
   font-weight: 600;
-  padding: 0.4rem 0.9rem;
-  border-radius: 9999px;
-  margin-bottom: 1.5rem;
+  border-radius: var(--radius-full);
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--primary-border);
 }
 
 .hero-title {
-  font-size: 3rem;
-  font-weight: 800;
-  color: var(--text-main);
-  line-height: 1.2;
-  letter-spacing: -0.03em;
+  font-size: 2.375rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  line-height: 1.25;
   margin-bottom: 1.25rem;
+  letter-spacing: -0.01em;
 }
 
 .hero-subtitle {
-  font-size: 1.125rem;
-  color: var(--text-secondary);
-  line-height: 1.65;
-  margin-bottom: 2.25rem;
+  font-size: 1.0625rem;
+  color: var(--text-body);
+  line-height: 1.7;
+  margin-bottom: 2rem;
 }
 
 .hero-cta-group {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 1rem;
-  margin-bottom: 2.75rem;
+  gap: 0.875rem;
+  margin-bottom: 2.25rem;
 }
 
 .hero-trust-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.75rem;
-  padding-top: 1.75rem;
+  gap: 1.5rem;
+  padding-top: 1.5rem;
   border-top: 1px solid var(--border-color);
 }
 
 .trust-item {
   display: flex;
   align-items: center;
-  gap: 0.625rem;
+  gap: 0.5rem;
   font-size: 0.875rem;
-  color: var(--text-main);
   font-weight: 500;
+  color: var(--text-secondary);
 }
 
 .trust-icon {
@@ -364,155 +473,169 @@ img {
   font-size: 1rem;
 }
 
-/* Device Mockup Visual */
-.hero-visual-card {
-  background-color: var(--bg-section);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  padding: 1.75rem;
-  box-shadow: var(--shadow-lg);
-  position: relative;
+/* Clinical Device Mockup (SoftLand Phone Silhouette) */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .mockup-phone-frame {
-  background-color: #FFFFFF;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 1.25rem;
-  box-shadow: var(--shadow-sm);
+  width: 100%;
+  max-width: 360px;
+  background: #FFFFFF;
+  border: 8px solid #0f172a;
+  border-radius: 36px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-lg), 0 20px 25px -5px rgba(15, 23, 42, 0.1);
+  position: relative;
+}
+
+.mockup-phone-frame::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 72px;
+  height: 5px;
+  background-color: #334155;
+  border-radius: var(--radius-full);
 }
 
 .mockup-header {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  padding-bottom: 0.875rem;
-  border-bottom: 1px solid var(--border-color);
+  align-items: center;
+  padding-bottom: 1rem;
   margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
 }
 
 .mockup-app-title {
-  font-weight: 700;
-  font-size: 0.9375rem;
-  color: var(--primary);
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--primary);
 }
 
 .mockup-status-dot {
-  display: inline-block;
   width: 8px;
   height: 8px;
-  background-color: var(--success);
+  background-color: var(--status-success);
   border-radius: 50%;
 }
 
 .mockup-widget {
-  background-color: var(--bg-section);
+  background-color: var(--bg-section-alt);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   padding: 1rem;
-  margin-bottom: 0.875rem;
+  margin-bottom: 1rem;
 }
 
 .mockup-widget-title {
   font-size: 0.75rem;
-  text-transform: uppercase;
-  color: var(--text-secondary);
   font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   margin-bottom: 0.35rem;
 }
 
 .mockup-widget-val {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--text-main);
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-heading);
 }
 
 .mockup-badge {
   font-size: 0.75rem;
-  font-weight: 600;
   padding: 0.2rem 0.5rem;
-  border-radius: 4px;
+  border-radius: var(--radius-full);
+  font-weight: 600;
 }
 
 .mockup-badge-success {
-  background-color: #D1FAE5;
-  color: #065F46;
+  background-color: var(--status-success-bg);
+  color: var(--status-success);
 }
 
 .mockup-schedule-card {
-  background-color: var(--primary-light);
-  border: 1px solid #CCEDE5;
+  background-color: #FFFFFF;
+  border: 1px solid var(--primary-border);
+  border-left: 4px solid var(--primary);
   border-radius: var(--radius-sm);
-  padding: 1rem;
+  padding: 0.85rem;
 }
 
 .schedule-time {
-  font-size: 1.25rem;
-  font-weight: 800;
-  color: var(--primary-dark);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--primary);
 }
 
 .schedule-desc {
   font-size: 0.8125rem;
-  color: var(--primary-dark);
-  margin-top: 0.25rem;
+  color: var(--text-body);
 }
 
 /* ==========================================================================
-   3. ABOUT SECTION
+   6. SECTION 3 — ABOUT TB CARE & UMTAS (SoftLand Split Layout)
    ========================================================================== */
 .about-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.15fr 0.85fr;
   gap: 3.5rem;
   align-items: center;
 }
 
 .about-lead {
   font-size: 1.125rem;
-  color: var(--text-main);
   font-weight: 500;
+  color: var(--text-heading);
   line-height: 1.7;
   margin-bottom: 1.25rem;
 }
 
 .about-text {
   font-size: 0.9375rem;
-  color: var(--text-secondary);
+  color: var(--text-body);
   line-height: 1.7;
   margin-bottom: 1.25rem;
 }
 
 .about-features-list {
-  margin-top: 1.75rem;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.875rem;
+  margin-top: 1.5rem;
 }
 
 .about-feature-item {
   display: flex;
   align-items: flex-start;
-  gap: 0.875rem;
+  gap: 0.85rem;
+  font-size: 0.9375rem;
+  color: var(--text-body);
 }
 
 .about-feature-icon {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  border-radius: 50%;
   background-color: var(--primary-light);
   color: var(--primary);
-  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.8125rem;
-  flex-shrink: 0;
+  font-size: 0.75rem;
   margin-top: 0.15rem;
 }
 
@@ -521,35 +644,35 @@ img {
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   padding: 2.25rem;
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-sm);
 }
 
 .umtas-banner-logo {
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.25rem;
   border-bottom: 1px solid var(--border-color);
-  margin-bottom: 1.5rem;
 }
 
 .umtas-badge-icon {
-  width: 48px;
-  height: 48px;
-  background-color: var(--primary);
-  color: #FFFFFF;
+  width: 52px;
+  height: 52px;
   border-radius: var(--radius-md);
+  background-color: var(--primary-light);
+  color: var(--primary);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.375rem;
-  font-weight: 700;
+  font-size: 1.5rem;
 }
 
 .umtas-title {
   font-size: 1.0625rem;
   font-weight: 700;
-  color: var(--text-main);
+  color: var(--text-heading);
+  line-height: 1.3;
 }
 
 .umtas-sub {
@@ -561,89 +684,37 @@ img {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
+  margin-top: 1.5rem;
 }
 
 .stat-pill-item {
-  background-color: var(--bg-section);
+  background-color: var(--bg-section-alt);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   padding: 1rem;
-  text-align: center;
 }
 
 .stat-pill-num {
-  font-size: 1.5rem;
-  font-weight: 800;
+  font-size: 1.375rem;
+  font-weight: 700;
   color: var(--primary);
-  line-height: 1.1;
+  line-height: 1.2;
 }
 
 .stat-pill-label {
   font-size: 0.75rem;
-  color: var(--text-secondary);
   font-weight: 500;
+  color: var(--text-secondary);
   margin-top: 0.25rem;
 }
 
 /* ==========================================================================
-   4. FEATURE SHOWCASE
-   ========================================================================== */
-.features-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.75rem;
-}
-
-.feature-card {
-  background-color: var(--card-bg);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 2rem;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-  display: flex;
-  flex-direction: column;
-}
-
-.feature-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
-  border-color: #CBD5E1;
-}
-
-.feature-icon-wrapper {
-  width: 52px;
-  height: 52px;
-  background-color: var(--primary-light);
-  color: var(--primary);
-  border-radius: var(--radius-sm);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.375rem;
-  margin-bottom: 1.5rem;
-}
-
-.feature-title {
-  font-size: 1.1875rem;
-  font-weight: 700;
-  color: var(--text-main);
-  margin-bottom: 0.75rem;
-}
-
-.feature-desc {
-  font-size: 0.90625rem;
-  color: var(--text-secondary);
-  line-height: 1.6;
-}
-
-/* ==========================================================================
-   5. HOW IT WORKS
+   7. SECTION 4 — HOW IT WORKS / ALUR PENDAMPINGAN (SoftLand Featured Mod)
    ========================================================================== */
 .steps-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 1.5rem;
-  position: relative;
 }
 
 .step-card {
@@ -652,49 +723,216 @@ img {
   border-radius: var(--radius-md);
   padding: 1.75rem 1.5rem;
   position: relative;
+  transition: all 0.2s ease-in-out;
+  box-shadow: var(--shadow-xs);
+}
+
+.step-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary-border);
+  box-shadow: var(--shadow-sm);
 }
 
 .step-num-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
   background-color: var(--primary);
   color: #FFFFFF;
+  font-size: 1rem;
   font-weight: 700;
-  font-size: 0.9375rem;
-  border-radius: 50%;
   margin-bottom: 1.25rem;
 }
 
 .step-title {
-  font-size: 1.0625rem;
-  font-weight: 700;
-  color: var(--text-main);
-  margin-bottom: 0.625rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-heading);
+  margin-bottom: 0.75rem;
 }
 
 .step-desc {
   font-size: 0.875rem;
-  color: var(--text-secondary);
+  color: var(--text-body);
   line-height: 1.6;
 }
 
 /* ==========================================================================
-   6. USER BENEFITS
+   8. SECTION 5 — CLINICAL FEATURES SHOWCASE (SoftLand Zig-zag Layout)
+   ========================================================================== */
+.features-zigzag {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+.features-item {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 3.5rem;
+}
+
+.features-item.reversed {
+  direction: rtl;
+}
+
+.features-item.reversed > * {
+  direction: ltr;
+}
+
+.features-content h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-bottom: 1rem;
+  line-height: 1.35;
+}
+
+.features-content p {
+  font-size: 0.9375rem;
+  color: var(--text-body);
+  line-height: 1.7;
+  margin-bottom: 1.25rem;
+}
+
+.feature-check-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.feature-check-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 0.875rem;
+  color: var(--text-heading);
+  font-weight: 500;
+}
+
+.feature-check-list li i {
+  color: var(--status-success);
+  font-size: 1rem;
+}
+
+.feature-visual-box {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Cards Grid for Features in portal */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.feature-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-xs);
+}
+
+.feature-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.feature-icon-wrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background-color: var(--primary-light);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.feature-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-heading);
+  margin-bottom: 0.75rem;
+}
+
+.feature-desc {
+  font-size: 0.875rem;
+  color: var(--text-body);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   9. SECTION 6 — APP PREVIEW (SoftLand Gallery Slider Adaptation)
+   ========================================================================== */
+.app-gallery-section {
+  overflow: hidden;
+}
+
+.gallery-slider-wrapper {
+  padding: 1rem 0;
+  overflow: hidden;
+  width: 100%;
+}
+
+.gallery-card-item {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gallery-img-frame {
+  width: 100%;
+  max-width: 240px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  margin-bottom: 1rem;
+  border: 2px solid var(--border-color);
+}
+
+.gallery-caption {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text-heading);
+}
+
+/* ==========================================================================
+   10. SECTION 7 — USER BENEFITS (2-Role Comparison Grid)
    ========================================================================== */
 .benefits-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2.25rem;
+  gap: 2rem;
 }
 
 .benefit-card {
   background-color: #FFFFFF;
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 2.5rem;
+  border-radius: var(--radius-lg);
+  padding: 2.25rem;
   box-shadow: var(--shadow-sm);
 }
 
@@ -702,28 +940,29 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.8125rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: var(--primary-dark);
-  background-color: var(--primary-light);
   padding: 0.35rem 0.85rem;
-  border-radius: var(--radius-sm);
+  background-color: var(--primary-light);
+  color: var(--primary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border-radius: var(--radius-full);
   margin-bottom: 1.25rem;
+  border: 1px solid var(--primary-border);
 }
 
 .benefit-card-title {
   font-size: 1.375rem;
   font-weight: 700;
-  color: var(--text-main);
+  color: var(--text-heading);
   margin-bottom: 1.5rem;
+  line-height: 1.35;
 }
 
 .benefit-items-list {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 1.125rem;
+  gap: 1rem;
 }
 
 .benefit-list-item {
@@ -731,24 +970,24 @@ img {
   align-items: flex-start;
   gap: 0.75rem;
   font-size: 0.9375rem;
-  color: var(--text-secondary);
-  line-height: 1.55;
+  color: var(--text-body);
+  line-height: 1.6;
 }
 
 .benefit-check-icon {
-  color: var(--primary);
-  font-size: 1rem;
+  color: var(--status-success);
+  font-size: 1.125rem;
   margin-top: 0.2rem;
-  flex-shrink: 0;
+  min-width: 18px;
 }
 
 /* ==========================================================================
-   7. EDUCATION SECTION
+   11. SECTION 8 — HEALTHCARE EDUCATION (Medical Article Cards)
    ========================================================================== */
 .education-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 1.75rem;
+  gap: 1.5rem;
 }
 
 .edu-card {
@@ -758,49 +997,54 @@ img {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: all 0.2s ease-in-out;
+  box-shadow: var(--shadow-xs);
 }
 
 .edu-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  border-color: var(--primary-border);
+  box-shadow: var(--shadow-sm);
 }
 
 .edu-card-top {
-  height: 130px;
   background-color: var(--primary-light);
+  padding: 1.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--primary);
-  font-size: 2.5rem;
+  font-size: 2rem;
+  border-bottom: 1px solid var(--border-color);
 }
 
 .edu-card-body {
-  padding: 1.5rem;
+  padding: 1.25rem;
   display: flex;
   flex-direction: column;
   flex-grow: 1;
 }
 
 .edu-tag {
-  font-size: 0.75rem;
-  font-weight: 700;
+  display: inline-block;
+  font-size: 0.6875rem;
+  font-weight: 600;
   text-transform: uppercase;
   color: var(--primary);
   margin-bottom: 0.5rem;
+  letter-spacing: 0.05em;
 }
 
 .edu-title {
-  font-size: 1.0625rem;
-  font-weight: 700;
-  color: var(--text-main);
-  line-height: 1.35;
-  margin-bottom: 0.75rem;
+  font-size: 1.0rem;
+  font-weight: 600;
+  color: var(--text-heading);
+  line-height: 1.4;
+  margin-bottom: 0.625rem;
 }
 
 .edu-snippet {
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   color: var(--text-secondary);
   line-height: 1.55;
   margin-bottom: 1.25rem;
@@ -809,25 +1053,26 @@ img {
 
 .edu-footer {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  padding-top: 1rem;
+  align-items: center;
+  padding-top: 0.75rem;
   border-top: 1px solid var(--border-color);
-  font-size: 0.8125rem;
-  color: var(--text-light);
+  font-size: 0.75rem;
+  color: var(--text-muted);
 }
 
 .btn-read-article {
-  background: none;
+  background: transparent;
   border: none;
   color: var(--primary);
+  font-size: 0.8125rem;
   font-weight: 600;
-  font-size: 0.875rem;
   cursor: pointer;
-  padding: 0;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  padding: 0.2rem 0;
+  transition: color 0.15s;
 }
 
 .btn-read-article:hover {
@@ -835,29 +1080,55 @@ img {
 }
 
 /* ==========================================================================
-   8. FAQ SECTION
+   12. SECTION 9 — ANDROID APK DOWNLOAD MANAGEMENT
+   ========================================================================== */
+.download-card-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.download-box {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ==========================================================================
+   13. SECTION 10 — FAQ ACCORDION (SoftLand Adapted)
    ========================================================================== */
 .faq-wrapper {
-  max-width: 800px;
+  max-width: 840px;
   margin: 0 auto;
 }
 
 .faq-accordion {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.875rem;
 }
 
 .faq-item {
   background-color: #FFFFFF;
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   overflow: hidden;
-  transition: border-color 0.2s ease;
+  transition: all 0.2s ease-in-out;
 }
 
-.faq-item.active {
-  border-color: var(--primary);
+.faq-item.active,
+.faq-item.faq-active {
+  border-color: var(--primary-border);
+  box-shadow: var(--shadow-xs);
+}
+
+.faq-question-heading {
+  margin: 0;
+  padding: 0;
+  font-size: 1rem;
+  font-weight: inherit;
+  line-height: inherit;
 }
 
 .faq-question-btn {
@@ -866,196 +1137,200 @@ img {
   align-items: center;
   justify-content: space-between;
   padding: 1.25rem 1.5rem;
-  background: none;
+  background: transparent;
   border: none;
-  text-align: left;
-  font-family: var(--font-family);
-  font-size: 1rem;
+  font-size: 1.0rem;
   font-weight: 600;
-  color: var(--text-main);
+  color: var(--text-heading);
+  text-align: left;
   cursor: pointer;
-  transition: color 0.2s ease;
+  gap: 1rem;
+  transition: color 0.2s;
 }
 
 .faq-question-btn:hover {
   color: var(--primary);
 }
 
-.faq-icon {
-  font-size: 0.875rem;
-  color: var(--text-secondary);
-  transition: transform 0.2s ease;
-  flex-shrink: 0;
-  margin-left: 1rem;
-}
-
-.faq-item.active .faq-icon {
-  transform: rotate(180deg);
+.faq-icon,
+.faq-toggle {
   color: var(--primary);
+  font-size: 0.875rem;
+  transition: transform 0.25s ease-in-out;
+  min-width: 16px;
 }
 
-.faq-answer {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.3s ease, padding 0.3s ease;
-  padding: 0 1.5rem;
+.faq-item.active .faq-icon,
+.faq-item.active .faq-toggle,
+.faq-item.faq-active .faq-icon,
+.faq-item.faq-active .faq-toggle {
+  transform: rotate(180deg);
 }
 
-.faq-item.active .faq-answer {
-  max-height: 500px;
-  padding: 0 1.5rem 1.5rem 1.5rem;
-}
-
-.faq-answer p {
+.faq-answer,
+.faq-content {
+  display: none;
+  padding: 0 1.5rem 1.25rem 1.5rem;
   font-size: 0.9375rem;
-  color: var(--text-secondary);
+  color: var(--text-body);
   line-height: 1.65;
+  border-top: 1px solid transparent;
+}
+
+.faq-item.active .faq-answer,
+.faq-item.active .faq-content,
+.faq-item.faq-active .faq-answer,
+.faq-item.faq-active .faq-content {
+  display: block;
 }
 
 /* ==========================================================================
-   9. FINAL CALL TO ACTION
+   14. SECTION 11 — FINAL CALL TO ACTION (Solid #2955ae)
    ========================================================================== */
 .final-cta-section {
+  padding: 4.5rem 0;
   background-color: var(--primary);
   color: #FFFFFF;
-  padding: 5rem 0;
-  text-align: center;
+  position: relative;
 }
 
 .final-cta-box {
-  max-width: 800px;
+  max-width: 820px;
   margin: 0 auto;
+  text-align: center;
 }
 
 .final-cta-title {
-  font-size: 2.25rem;
-  font-weight: 800;
-  line-height: 1.25;
-  margin-bottom: 1rem;
+  font-size: 2.125rem;
+  font-weight: 700;
   color: #FFFFFF;
+  margin-bottom: 1rem;
+  line-height: 1.3;
 }
 
 .final-cta-desc {
   font-size: 1.0625rem;
-  color: #E2E8F0;
-  line-height: 1.65;
-  margin-bottom: 2.25rem;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.7;
+  margin-bottom: 2rem;
 }
 
 .final-cta-actions {
   display: flex;
-  align-items: center;
-  justify-content: center;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 1rem;
 }
 
 /* ==========================================================================
-   10. FOOTER
+   15. SECTION 12 — FOOTER (SoftLand 4-Column Adaptation)
    ========================================================================== */
 .landing-footer {
-  background-color: #0F172A;
-  color: #94A3B8;
-  padding: 4.5rem 0 2rem 0;
-  font-size: 0.90625rem;
+  background-color: var(--primary-deep);
+  color: #FFFFFF;
+  padding-top: 4.5rem;
+  padding-bottom: 2rem;
+  font-size: 0.875rem;
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.75fr 1fr 1fr 1.25fr;
+  grid-template-columns: 1.5fr 1fr 1fr 1.25fr;
   gap: 3rem;
   margin-bottom: 3.5rem;
-}
-
-.footer-brand {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
 }
 
 .footer-brand-title {
   font-size: 1.25rem;
   font-weight: 700;
   color: #FFFFFF;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+  margin-bottom: 1rem;
 }
 
 .footer-brand-desc {
-  line-height: 1.65;
   color: #94A3B8;
+  line-height: 1.65;
+  margin-bottom: 1.25rem;
 }
 
 .footer-col-title {
-  font-size: 0.9375rem;
-  font-weight: 700;
+  font-size: 1.0rem;
+  font-weight: 600;
   color: #FFFFFF;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   margin-bottom: 1.25rem;
+  position: relative;
+  padding-bottom: 0.5rem;
+}
+
+.footer-col-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 24px;
+  height: 2px;
+  background-color: var(--primary);
 }
 
 .footer-links-list {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.625rem;
 }
 
 .footer-links-list a {
-  color: #94A3B8;
-  transition: color 0.2s ease;
+  color: #CBD5E1;
+  text-decoration: none;
+  transition: all 0.2s ease;
 }
 
 .footer-links-list a:hover {
   color: #FFFFFF;
+  padding-left: 0.25rem;
 }
 
 .footer-contact-item {
   display: flex;
   align-items: flex-start;
   gap: 0.75rem;
+  color: #CBD5E1;
   margin-bottom: 0.75rem;
-  color: #94A3B8;
   line-height: 1.5;
 }
 
 .footer-contact-icon {
-  color: var(--primary-light);
-  margin-top: 0.2rem;
-  flex-shrink: 0;
+  color: var(--primary-border);
+  margin-top: 0.25rem;
+  min-width: 16px;
 }
 
 .footer-bottom {
   padding-top: 2rem;
-  border-top: 1px solid #1E293B;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem;
+  align-items: center;
+  color: #94A3B8;
   font-size: 0.8125rem;
-  color: #64748B;
 }
 
 /* ==========================================================================
-   ARTICLE READER MODAL
+   16. ARTICLE MODAL READER
    ========================================================================== */
 .article-modal {
-  display: none;
   position: fixed;
   top: 0;
   left: 0;
-  right: 0;
-  bottom: 0;
+  width: 100%;
+  height: 100%;
   background-color: rgba(15, 23, 42, 0.6);
   backdrop-filter: blur(4px);
-  z-index: 2000;
+  z-index: 1050;
+  display: none;
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
-  overflow-y: auto;
 }
 
 .article-modal.show {
@@ -1064,146 +1339,156 @@ img {
 
 .article-modal-dialog {
   background-color: #FFFFFF;
-  border-radius: var(--radius-md);
-  max-width: 760px;
+  border-radius: var(--radius-lg);
+  max-width: 680px;
   width: 100%;
-  max-height: 90vh;
+  max-height: 85vh;
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow-lg);
   overflow: hidden;
-  animation: modalFadeIn 0.2s ease-out;
+  animation: modalFadeIn 0.25s ease-out;
 }
 
 @keyframes modalFadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .article-modal-header {
-  padding: 1.5rem 1.75rem;
+  padding: 1.25rem 1.5rem;
   border-bottom: 1px solid var(--border-color);
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  background-color: var(--bg-section);
+  align-items: center;
 }
 
 .article-modal-title {
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   font-weight: 700;
-  color: var(--text-main);
-  line-height: 1.3;
+  color: var(--text-heading);
 }
 
-.btn-close-modal {
-  background: none;
+.article-modal-close {
+  background: transparent;
   border: none;
-  font-size: 1.25rem;
   color: var(--text-secondary);
+  font-size: 1.25rem;
   cursor: pointer;
   padding: 0.25rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  border-radius: var(--radius-sm);
+  transition: color 0.15s;
 }
 
-.btn-close-modal:hover {
-  color: var(--text-main);
+.article-modal-close:hover {
+  color: var(--text-heading);
 }
 
 .article-modal-body {
-  padding: 1.75rem;
+  padding: 1.5rem;
   overflow-y: auto;
-  line-height: 1.75;
-  color: var(--text-main);
-}
-
-.article-meta-badge {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  font-size: 0.8125rem;
-  color: var(--text-secondary);
-  margin-bottom: 1.25rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--border-color);
-}
-
-.article-body-text h4 {
-  font-size: 1.125rem;
-  font-weight: 700;
-  color: var(--text-main);
-  margin: 1.25rem 0 0.5rem 0;
-}
-
-.article-body-text p {
-  margin-bottom: 1rem;
-  color: #334155;
-}
-
-.article-body-text ul {
-  margin-left: 1.25rem;
-  margin-bottom: 1rem;
-  color: #334155;
-}
-
-.article-modal-footer {
-  padding: 1rem 1.75rem;
-  border-top: 1px solid var(--border-color);
-  background-color: var(--bg-section);
-  display: flex;
-  justify-content: flex-end;
+  font-size: 0.9375rem;
+  color: var(--text-body);
+  line-height: 1.7;
 }
 
 /* ==========================================================================
-   RESPONSIVE DESIGN (MEDIA QUERIES)
+   17. SCROLL TOP BUTTON (SoftLand Component)
    ========================================================================== */
-@media (max-width: 1024px) {
-  .hero-grid {
+.scroll-top {
+  position: fixed;
+  visibility: hidden;
+  opacity: 0;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 996;
+  background-color: var(--primary);
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-md);
+  transition: all 0.3s;
+  color: #FFFFFF;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+.scroll-top:hover {
+  background-color: var(--primary-dark);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.scroll-top.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* ==========================================================================
+   18. RESPONSIVE MEDIA QUERIES (Zero Horizontal Overflow)
+   ========================================================================== */
+@media (max-width: 1199.98px) {
+  .hero-grid,
+  .about-grid,
+  .features-item {
+    gap: 2.5rem;
+  }
+
+  .steps-grid,
+  .education-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 991.98px) {
+  :root {
+    --navbar-height: var(--navbar-height-mobile);
+  }
+
+  .landing-section {
+    padding-top: 3.75rem;
+    padding-bottom: 3.75rem;
+  }
+
+  .hero-section {
+    padding-top: calc(var(--navbar-height-mobile) + 2.5rem);
+    padding-bottom: 3.5rem;
+  }
+
+  .hero-grid,
+  .about-grid,
+  .features-item {
     grid-template-columns: 1fr;
-    gap: 3rem;
+    gap: 2.5rem;
+  }
+
+  .features-item.reversed {
+    direction: ltr;
   }
 
   .features-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .steps-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .education-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .benefits-grid {
+    grid-template-columns: 1fr;
   }
 
   .footer-grid {
     grid-template-columns: 1fr 1fr;
     gap: 2.5rem;
   }
-}
 
-@media (max-width: 768px) {
-  .section-title {
-    font-size: 1.875rem;
-  }
-
-  .hero-title {
-    font-size: 2.25rem;
-  }
-
-  .hero-subtitle {
-    font-size: 1rem;
-  }
-
+  /* Mobile Nav Drawer */
   .mobile-toggle {
-    display: block;
+    display: flex;
   }
 
   .navbar-nav-links {
-    display: none;
-    position: absolute;
-    top: var(--navbar-height);
+    position: fixed;
+    top: var(--navbar-height-mobile);
     left: 0;
     right: 0;
     background-color: #FFFFFF;
@@ -1211,35 +1496,86 @@ img {
     padding: 1.5rem;
     gap: 1rem;
     border-bottom: 1px solid var(--border-color);
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow-lg);
+    display: none;
+    z-index: 1025;
   }
 
   .navbar-nav-links.open {
     display: flex;
   }
 
+  .nav-link-item {
+    width: 100%;
+  }
+
+  .nav-link-item a {
+    display: block;
+    padding: 0.625rem 0.5rem;
+    font-size: 1.0rem;
+    border-radius: var(--radius-sm);
+  }
+
+  .nav-link-item a:hover {
+    background-color: var(--primary-light);
+  }
+
   .navbar-actions {
     display: none;
   }
+}
 
-  .about-grid {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
+@media (max-width: 575.98px) {
+  .landing-container {
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
 
-  .benefits-grid {
-    grid-template-columns: 1fr;
+  .landing-section {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
   }
 
-  .steps-grid {
-    grid-template-columns: 1fr;
+  .hero-visual {
+    width: 100%;
+    overflow: hidden;
   }
 
-  .features-grid {
-    grid-template-columns: 1fr;
+  .mockup-phone-frame {
+    max-width: 100%;
+    padding: 1.125rem 0.875rem;
+    border-width: 6px;
+    border-radius: 28px;
   }
 
+  .hero-title {
+    font-size: 1.75rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.9375rem;
+  }
+
+  .hero-cta-group {
+    flex-direction: column;
+  }
+
+  .hero-cta-group .btn-landing {
+    width: 100%;
+  }
+
+  .hero-trust-list {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .steps-grid,
+  .features-grid,
   .education-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-pills-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1248,17 +1584,32 @@ img {
     gap: 2rem;
   }
 
-  .hero-cta-group {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .btn-landing {
-    width: 100%;
-  }
-
   .footer-bottom {
     flex-direction: column;
+    gap: 0.75rem;
     text-align: center;
+  }
+
+  .final-cta-actions {
+    flex-direction: column;
+  }
+
+  .final-cta-actions .btn-landing {
+    width: 100%;
+  }
+}
+
+/* Accessibility: Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
