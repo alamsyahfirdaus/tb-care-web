@@ -26,23 +26,23 @@
             @empty
                 <div class="step-card">
                     <div class="step-num-badge">01</div>
-                    <h3 class="step-title">Akses & Pendaftaran</h3>
-                    <p class="step-desc">Pasien didaftarkan oleh Puskesmas pembina atau melakukan registrasi mandiri melalui aplikasi untuk terhubung dengan kader dan faskes domisili.</p>
+                    <h3 class="step-title">Akses &amp; Pendaftaran</h3>
+                    <p class="step-desc">Pasien didaftarkan oleh faskes pembina atau melakukan registrasi mandiri untuk terhubung dengan kader pendamping dan Puskesmas domisili.</p>
                 </div>
                 <div class="step-card">
                     <div class="step-num-badge">02</div>
                     <h3 class="step-title">Penetapan Regimen</h3>
-                    <p class="step-desc">Petugas medis menetapkan dosis dan jadwal minum obat sesuai fase pengobatan (intensif atau lanjutan) yang dipantau setiap hari.</p>
+                    <p class="step-desc">Petugas faskes mencatat tanggal mulai terapi, regimen pengobatan medis, jam minum obat harian, serta jadwal kunjungan kontrol ke dalam sistem.</p>
                 </div>
                 <div class="step-card">
                     <div class="step-num-badge">03</div>
                     <h3 class="step-title">Konfirmasi Harian</h3>
-                    <p class="step-desc">Pasien mengonfirmasi asupan obat melalui pengingat harian dan mengunggah bukti yang langsung diverifikasi oleh kader kesehatan.</p>
+                    <p class="step-desc">Pasien menerima pengingat harian, mencatat asupan obat, dan mengonfirmasi bukti minum obat dengan pendampingan kader kesehatan.</p>
                 </div>
                 <div class="step-card">
                     <div class="step-num-badge">04</div>
-                    <h3 class="step-title">Evaluasi & Sembuh</h3>
-                    <p class="step-desc">Pemeriksaan dahak berkala dan evaluasi kohort dilakukan secara teratur hingga pasien menyelesaikan seluruh tahapan terapi dan dinyatakan sembuh.</p>
+                    <h3 class="step-title">Evaluasi &amp; Sembuh</h3>
+                    <p class="step-desc">Petugas faskes memantau perkembangan kepatuhan dan menjadwalkan pemeriksaan dahak berkala hingga rangkaian terapi tuntas dievaluasi.</p>
                 </div>
             @endforelse
         </div>

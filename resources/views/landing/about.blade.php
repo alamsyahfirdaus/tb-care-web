@@ -29,13 +29,19 @@
                     <div class="about-feature-item">
                         <div class="about-feature-icon"><i class="fas fa-check" aria-hidden="true"></i></div>
                         <div>
-                            <strong>Bagi Pasien:</strong> {{ $settings['about_patient_note'] ?? 'Membantu mengingat jadwal minum obat setiap hari, mengetahui progres kepatuhan pengobatan, dan berkonsultasi secara privat dengan petugas pembina tanpa rasa khawatir.' }}
+                            <strong>Bagi Pasien &amp; Keluarga (PMO):</strong> {{ $settings['about_patient_note'] ?? 'Pengingat minum obat harian, grafik kemajuan terapi, dan sarana konsultasi privat dengan petugas pendamping.' }}
                         </div>
                     </div>
                     <div class="about-feature-item">
                         <div class="about-feature-icon"><i class="fas fa-check" aria-hidden="true"></i></div>
                         <div>
-                            <strong>Bagi Petugas Kesehatan & Kader:</strong> {{ $settings['about_officer_note'] ?? 'Mempermudah evaluasi kohort kepatuhan pengobatan, mendeteksi potensi mangkir minum obat sedini mungkin, dan memfasilitasi pelacakan kontak erat di wilayah faskes.' }}
+                            <strong>Bagi Kader Kesehatan Lapangan:</strong> Mendukung verifikasi kepatuhan minum obat di wilayah binaan dan pelacakan kontak erat secara terkoordinasi.
+                        </div>
+                    </div>
+                    <div class="about-feature-item">
+                        <div class="about-feature-icon"><i class="fas fa-check" aria-hidden="true"></i></div>
+                        <div>
+                            <strong>Bagi Petugas Puskesmas (PJTB):</strong> {{ $settings['about_officer_note'] ?? 'Mempermudah evaluasi kohort kepatuhan pengobatan, deteksi dini pasien perlu pendampingan khusus, dan pencatatan kunjungan kontrol.' }}
                         </div>
                     </div>
                 </div>
@@ -49,7 +55,7 @@
                     </div>
                     <div>
                         <div class="umtas-title">Universitas Muhammadiyah Tasikmalaya</div>
-                        <div class="umtas-sub">Inovasi Pengabdian Masyarakat & Kesehatan Digital</div>
+                        <div class="umtas-sub">Inovasi Pengabdian Masyarakat &amp; Kesehatan Digital</div>
                     </div>
                 </div>
 
@@ -59,20 +65,20 @@
 
                 <div class="stat-pills-grid">
                     <div class="stat-pill-item">
-                        <div class="stat-pill-num">6 Bulan</div>
-                        <div class="stat-pill-label">Durasi Terapi Standar Didampingi</div>
+                        <div class="stat-pill-num">Min. 6 Bulan</div>
+                        <div class="stat-pill-label">Durasi Terapi Standar Lini Pertama</div>
                     </div>
                     <div class="stat-pill-item">
-                        <div class="stat-pill-num">100%</div>
-                        <div class="stat-pill-label">Dukungan Privasi & Kerahasiaan Data</div>
+                        <div class="stat-pill-num">Terproteksi</div>
+                        <div class="stat-pill-label">Akses Berbasis Peran &amp; Wilayah (RBAC)</div>
                     </div>
                     <div class="stat-pill-item">
                         <div class="stat-pill-num">2 Arah</div>
-                        <div class="stat-pill-label">Komunikasi Pasien & Tenaga Medis</div>
+                        <div class="stat-pill-label">Komunikasi Pasien, Kader &amp; Faskes</div>
                     </div>
                     <div class="stat-pill-item">
-                        <div class="stat-pill-num">Real-Time</div>
-                        <div class="stat-pill-label">Verifikasi Kepatuhan Harian</div>
+                        <div class="stat-pill-num">Terintegrasi</div>
+                        <div class="stat-pill-label">Pemantauan Kepatuhan Harian</div>
                     </div>
                 </div>
             </div>

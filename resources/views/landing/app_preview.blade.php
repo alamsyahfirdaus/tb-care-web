@@ -12,6 +12,11 @@
             <p class="section-subtitle">
                 Dirancang khusus dengan prinsip kesederhanaan navigasi dan kontras tinggi untuk memudahkan pasien segala usia dalam mencatat asupan obat harian.
             </p>
+            <div class="mt-2 text-center" style="margin-top: 0.5rem;">
+                <span class="badge" style="background-color: var(--bg-section-alt); border: 1px solid var(--border-color); color: var(--text-secondary); font-size: 0.75rem; font-weight: 500; padding: 0.35rem 0.85rem; border-radius: var(--radius-full); display: inline-inline-flex; align-items: center;">
+                    <i class="fas fa-info-circle mr-1 text-primary" style="color: var(--primary); margin-right: 0.35rem;" aria-hidden="true"></i> Pratinjau antarmuka menggunakan data contoh (ilustrasi)
+                </span>
+            </div>
         </div>
 
         <div class="gallery-slider-wrapper" data-aos="fade-up" data-aos-delay="100">
@@ -32,11 +37,11 @@
                                 </div>
                                 <div style="border: 1px solid var(--border-color); border-radius: 8px; padding: 0.75rem; text-align: left;">
                                     <div style="font-size: 0.625rem; color: var(--text-secondary);">Kepatuhan Bulan Ini</div>
-                                    <div style="font-size: 1.125rem; font-weight: 700; color: var(--status-success);">100% Disiplin</div>
+                                    <div style="font-size: 1.125rem; font-weight: 700; color: var(--status-success);">Disiplin</div>
                                     <div style="font-size: 0.625rem; color: var(--text-muted);">28/28 Hari Tuntas</div>
                                 </div>
                             </div>
-                            <span class="gallery-caption">Beranda &amp; Pengingat Pasien</span>
+                            <span class="gallery-caption">Beranda Pasien (Ilustrasi)</span>
                         </div>
                     </div>
 
@@ -57,7 +62,7 @@
                                     <i class="fas fa-check-circle mr-1"></i> Terverifikasi Kader PMO
                                 </div>
                             </div>
-                            <span class="gallery-caption">Verifikasi Asupan OAT</span>
+                            <span class="gallery-caption">Konfirmasi Asupan OAT (Ilustrasi)</span>
                         </div>
                     </div>
 
@@ -79,7 +84,7 @@
                                     <div style="font-size: 0.75rem; font-weight: 700; color: var(--primary);">Jadwal: Akhir Bulan ke-2</div>
                                 </div>
                             </div>
-                            <span class="gallery-caption">Kalender Riwayat Terapi</span>
+                            <span class="gallery-caption">Kalender Riwayat Terapi (Ilustrasi)</span>
                         </div>
                     </div>
 
@@ -96,13 +101,13 @@
                                     <div style="font-size: 1.125rem; font-weight: 700; color: var(--primary-deep);">34 Pasien</div>
                                 </div>
                                 <div style="background-color: var(--status-success-bg); padding: 0.5rem; border-radius: 6px; margin-bottom: 0.5rem; text-align: left;">
-                                    <div style="font-size: 0.625rem; font-weight: 700; color: var(--status-success);">32 Tepat Waktu</div>
+                                    <div style="font-size: 0.625rem; font-weight: 700; color: var(--status-success);">32 Terpantau Patuh</div>
                                 </div>
                                 <div style="background-color: var(--status-warning-bg); padding: 0.5rem; border-radius: 6px; text-align: left;">
                                     <div style="font-size: 0.625rem; font-weight: 700; color: var(--status-warning);">2 Perlu Follow-up Kader</div>
                                 </div>
                             </div>
-                            <span class="gallery-caption">Monitoring Kohort Petugas</span>
+                            <span class="gallery-caption">Monitoring Kohort Wilayah (Ilustrasi)</span>
                         </div>
                     </div>
                 </div>

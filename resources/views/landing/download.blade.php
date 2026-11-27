@@ -61,18 +61,49 @@
                         @endif
 
                         <p style="font-size: 0.8125rem; color: var(--text-secondary); margin-bottom: 0;">
-                            <i class="fas fa-shield-alt mr-1" style="color: var(--status-success); margin-right: 0.25rem;"></i> Bebas malware, diverifikasi oleh sistem checksum SHA-256 UMTAS.
+                            <i class="fas fa-shield-alt mr-1" style="color: var(--status-success); margin-right: 0.25rem;"></i> Integritas berkas diverifikasi melalui sistem hash SHA-256 resmi UMTAS.
+                            @if(!empty($latestRelease->sha256_checksum))
+                                <span class="d-block text-xs font-mono text-muted mt-1" style="font-size: 0.6875rem; font-family: monospace; word-break: break-all; color: var(--text-muted); display: block; margin-top: 0.25rem;">
+                                    SHA-256: {{ $latestRelease->sha256_checksum }}
+                                </span>
+                            @endif
                         </p>
                     </div>
 
                     <div class="col-lg-5" style="flex: 1 1 240px; padding: 0.5rem; text-align: center;">
                         <a href="{{ route('landing.download_android') }}" class="btn-landing btn-landing-primary w-100 py-3 shadow-sm" style="width: 100%; padding: 0.875rem 1.25rem; font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem;" data-analytics="android-download" data-analytics-name="Download APK Section" @if(!empty($latestRelease)) data-analytics-version="{{ $latestRelease->version_name }}" @endif>
                             <i class="fab fa-google-play fa-lg" aria-hidden="true"></i>
-                            <span>{{ $settings['download_cta_label'] ?? 'Download Aplikasi Android' }}</span>
+                            <span>{{ $settings['download_cta_label'] ?? 'Unduh Aplikasi TB Care' }}</span>
                         </a>
                         <small style="color: var(--text-muted); display: block; font-size: 0.75rem; margin-top: 0.5rem;">
-                            Memerlukan izin pemasangan aplikasi dari sumber tepercaya pada pengaturan Android.
+                            Format paket instalasi Android (.APK) resmi untuk pasien dan kader kesehatan.
                         </small>
+                    </div>
+                </div>
+
+                <!-- Panduan Instalasi APK Android yang Aman (Phase 9.5L) -->
+                <div class="apk-install-guide mt-4 pt-3" style="border-top: 1px solid var(--border-color); margin-top: 1.5rem; padding-top: 1.25rem;">
+                    <div style="font-size: 0.875rem; font-weight: 700; color: var(--text-heading); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <i class="fas fa-shield-virus text-primary" style="color: var(--primary);" aria-hidden="true"></i>
+                        <span>Panduan Pemasangan Berkas APK Resmi TB Care</span>
+                    </div>
+                    <div class="install-steps-row" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem;">
+                        <div style="background-color: var(--bg-section-alt); padding: 0.75rem 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+                            <span style="font-weight: 700; color: var(--primary); font-size: 0.8125rem;">Langkah 1:</span>
+                            <p style="font-size: 0.75rem; color: var(--text-secondary); margin: 0.25rem 0 0 0;">Unduh berkas APK resmi melalui tombol <strong>Unduh Aplikasi TB Care</strong> di atas.</p>
+                        </div>
+                        <div style="background-color: var(--bg-section-alt); padding: 0.75rem 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+                            <span style="font-weight: 700; color: var(--primary); font-size: 0.8125rem;">Langkah 2:</span>
+                            <p style="font-size: 0.75rem; color: var(--text-secondary); margin: 0.25rem 0 0 0;">Buka file yang telah selesai diunduh dari bilah notifikasi atau folder <em>Download</em>.</p>
+                        </div>
+                        <div style="background-color: var(--bg-section-alt); padding: 0.75rem 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+                            <span style="font-weight: 700; color: var(--primary); font-size: 0.8125rem;">Langkah 3:</span>
+                            <p style="font-size: 0.75rem; color: var(--text-secondary); margin: 0.25rem 0 0 0;">Jika diminta izin, aktifkan izin instalasi untuk peramban (browser) yang Anda gunakan saat ini.</p>
+                        </div>
+                        <div style="background-color: var(--bg-section-alt); padding: 0.75rem 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+                            <span style="font-weight: 700; color: var(--primary); font-size: 0.8125rem;">Langkah 4:</span>
+                            <p style="font-size: 0.75rem; color: var(--text-secondary); margin: 0.25rem 0 0 0;">Tekan <strong>Instal</strong> dan buka aplikasi TB Care untuk masuk menggunakan akun Anda.</p>
+                        </div>
                     </div>
                 </div>
             </div>

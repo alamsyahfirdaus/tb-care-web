@@ -73,5 +73,15 @@
                 </article>
             @endforelse
         </div>
+
+        <!-- Medical Content Disclaimer Banner (Phase 9.5K) -->
+        <div class="education-disclaimer-card" style="background-color: var(--primary-light); border-left: 4px solid var(--primary); padding: 1rem 1.25rem; border-radius: var(--radius-sm); margin-top: 2rem;">
+            <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                <i class="fas fa-notes-medical" style="color: var(--primary); font-size: 1.125rem; margin-top: 0.15rem;" aria-hidden="true"></i>
+                <div style="font-size: 0.8125rem; color: var(--text-body); line-height: 1.5;">
+                    <strong style="color: var(--primary-deep);">Penafian Medis:</strong> Seluruh informasi dan artikel edukasi dalam TB Care disusun sebagai referensi literasi pendukung dan tidak menggantikan konsultasi, diagnosis, maupun keputusan klinis dokter serta tenaga kesehatan di fasilitas pelayanan kesehatan.
+                </div>
+            </div>
+        </div>
     </div>
 </section>

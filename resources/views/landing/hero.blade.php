@@ -24,13 +24,21 @@
                 </p>
 
                 <div class="hero-cta-group">
+                    <a href="{{ route('landing.download_android') }}" class="btn-landing btn-landing-primary" data-analytics="android-download" data-analytics-name="Unduh Android Hero" @if(!empty($latestRelease) && $latestRelease->isAvailable()) data-analytics-version="{{ $latestRelease->version_name }}" @endif>
+                        <i class="fab fa-google-play" aria-hidden="true"></i>
+                        <span>{{ $settings['hero_download_cta'] ?? 'Unduh Aplikasi TB Care' }}</span>
+                        @if(!empty($latestRelease) && $latestRelease->isAvailable())
+                            <small class="badge badge-success ml-1 px-2 py-1 text-xs" style="background-color: var(--status-success); color: #FFFFFF; border-radius: var(--radius-sm); font-size: 0.75rem;">v{{ $latestRelease->version_name }}</small>
+                        @endif
+                    </a>
+
                     @auth
-                        <a href="{{ route('dashboard') }}" class="btn-landing btn-landing-primary" data-analytics="primary-cta" data-analytics-name="Buka Dashboard">
+                        <a href="{{ route('dashboard') }}" class="btn-landing btn-landing-outline" data-analytics="primary-cta" data-analytics-name="Buka Dashboard">
                             <i class="fas fa-th-large" aria-hidden="true"></i>
                             <span>Buka Dashboard</span>
                         </a>
                     @else
-                        <a href="{{ $settings['hero_primary_url'] ?? route('login') }}" class="btn-landing btn-landing-primary" data-analytics="primary-cta" data-analytics-name="{{ $settings['hero_primary_cta'] ?? 'Masuk ke TB Care' }}">
+                        <a href="{{ $settings['hero_primary_url'] ?? route('login') }}" class="btn-landing btn-landing-outline" data-analytics="primary-cta" data-analytics-name="{{ $settings['hero_primary_cta'] ?? 'Masuk ke TB Care' }}">
                             <i class="fas fa-sign-in-alt" aria-hidden="true"></i>
                             <span>{{ $settings['hero_primary_cta'] ?? 'Masuk ke TB Care' }}</span>
                         </a>
@@ -40,21 +48,13 @@
                         <i class="fas fa-info-circle" aria-hidden="true"></i>
                         <span>{{ $settings['hero_secondary_cta'] ?? 'Pelajari TB Care' }}</span>
                     </a>
-
-                    <a href="{{ route('landing.download_android') }}" class="btn-landing btn-landing-outline" data-analytics="android-download" data-analytics-name="Unduh Android Hero" @if(!empty($latestRelease) && $latestRelease->isAvailable()) data-analytics-version="{{ $latestRelease->version_name }}" @endif>
-                        <i class="fab fa-google-play" aria-hidden="true"></i>
-                        <span>Unduh Aplikasi Android</span>
-                        @if(!empty($latestRelease) && $latestRelease->isAvailable())
-                            <small class="badge badge-success ml-1 px-2 py-1 text-xs" style="background-color: var(--status-success); color: #FFFFFF; border-radius: var(--radius-sm); font-size: 0.75rem;">v{{ $latestRelease->version_name }}</small>
-                        @endif
-                    </a>
                 </div>
 
                 <!-- Trust Points -->
                 <div class="hero-trust-list">
                     <div class="trust-item">
                         <i class="fas fa-shield-alt trust-icon" aria-hidden="true"></i>
-                        <span>Data Terproteksi & Terenkripsi</span>
+                        <span>Data Terproteksi &amp; Hak Akses Faskes</span>
                     </div>
                     <div class="trust-item">
                         <i class="fas fa-clinic-medical trust-icon" aria-hidden="true"></i>
@@ -114,6 +114,9 @@
                             <span style="font-size: 0.75rem; font-weight: 700; color: var(--status-success);">Aktif</span>
                         </div>
                     </div>
+                </div>
+                <div class="mockup-illustration-note text-center mt-2" style="font-size: 0.6875rem; color: var(--text-muted); padding-top: 0.35rem;">
+                    <i class="fas fa-info-circle mr-1" aria-hidden="true" style="margin-right: 0.25rem;"></i> Tampilan menggunakan data contoh
                 </div>
             </div>
         </div>

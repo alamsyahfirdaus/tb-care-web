@@ -1,9 +1,9 @@
 # LAPORAN AKHIR PENGEMBANGAN (FINAL REPORT)
 # REDESIGN LANDING PAGE TB CARE MENGGUNAKAN TEMPLATE SOFTLAND
-## METODE: PHASE-BASED DEVELOPMENT (PHASE 0 — PHASE 8)
+## METODE: PHASE-BASED DEVELOPMENT (PHASE 0 — PHASE 9.5)
 
-**Tanggal:** 24 November 2026
-**Status Proyek:** **COMPLETED & READY FOR FINAL APPROVAL (Lolos 100%)**
+**Tanggal:** 25 November 2026
+**Status Proyek:** **COMPLETED — ITEMS REQUIRE HUMAN CONFIRMATION (Lolos 100% Pengujian Otomatis)**
 **Role:** Senior Full-Stack Developer, Senior UI/UX Reviewer, Frontend Engineer, & Software Architect
 **Aplikasi Sasaran:** TB Care Web Application (`tb-care-web`)
 **Sumber Template:** Bootstrap Template SoftLand (`Template-Bootstrap\SoftLand`)
@@ -56,29 +56,31 @@ Sesi pekerjaan sempat mengalami interupsi koneksi internet sesaat setelah penyel
 | **Phase 6** | SEO, Accessibility & Quality Assurance | Audit SEO on-page, Schema.org lengkap, Skip-to-Content link, ARIA states, suite `LandingPageQualityTest.php`. | **COMPLETED** | [PHASE-6-QA-REPORT.md](file:///d:/My%20Projects/AplikasiTBCare/tb-care-web/docs/REDESIGN/PHASE-6-QA-REPORT.md) |
 | **Phase 7** | Final Review & Production Readiness | Evaluasi menyeluruh, pembersihan kode, uji kompilasi cache framework, smoke test seluruh endpoint. | **COMPLETED** | [FINAL-REPORT.md](file:///d:/My%20Projects/AplikasiTBCare/tb-care-web/docs/REDESIGN/FINAL-REPORT.md) |
 | **Phase 8** | Visual Acceptance & Pre-Release Audit | Evaluasi visual 5 viewport, emulasi metrik DOM, eliminasi overflow 360px, capture screenshot animasi, reduced motion. | **COMPLETED** | [PHASE-8-VISUAL-ACCEPTANCE.md](file:///d:/My%20Projects/AplikasiTBCare/tb-care-web/docs/REDESIGN/PHASE-8-VISUAL-ACCEPTANCE.md) |
+| **Phase 9.5** | Content, Credibility & UX Refinement | Audit klaim medis, penyematan disclaimer banner resmi, label peragaan mockup, hierarki CTA, panduan 4-langkah pasang APK, & FAQ tematik. | **COMPLETED** | [PHASE-9.5-CONTENT-UX-REFINEMENT.md](file:///d:/My%20Projects/AplikasiTBCare/tb-care-web/docs/REDESIGN/PHASE-9.5-CONTENT-UX-REFINEMENT.md) |
 
 ---
 
 ### 3. DAFTAR FILE YANG DIMODIFIKASI DAN DIBUAT
 
 #### A. File yang Dimodifikasi:
-1. `public/assets/dist/css/landing.css`: Stylesheet modular adaptasi SoftLand dengan variabel warna, utilitas aksesibilitas, isolasi overflow, dan dukungan `prefers-reduced-motion`.
+1. `public/assets/dist/css/landing.css`: Stylesheet modular adaptasi SoftLand dengan variabel warna, utilitas aksesibilitas, isolasi overflow, dukungan `prefers-reduced-motion`, kartu disclaimer medis, catatan mockup peragaan, dan tata letak responsif panduan APK.
 2. `public/assets/dist/js/landing.js`: Vanilla JS interaktif yang menangani sticky header, mobile nav toggle, accordion FAQ, modal reader focus trapping/restoration, dan AOS/Swiper inits.
 3. `resources/views/portal.blade.php`: Master layout landing page dengan isolasi vendor SoftLand, skip-link aksesibel, Schema.org JSON-LD lengkap.
 4. `resources/views/landing/navbar.blade.php`: Header sticky dengan logo resmi, navigasi dinamis, dan tombol login.
-5. `resources/views/landing/hero.blade.php`: Hero solid `#2955ae` dengan headline profesional, CTA ganda, dan smartphone mockup HTML/CSS.
-6. `resources/views/landing/about.blade.php`: Narasi komprehensif inovasi UMTAS dan kartu kredensial eliminasi TB.
-7. `resources/views/landing/how_it_works.blade.php`: Alur pendampingan 4 langkah sistematis menggantikan ilustrasi SVG kartun.
+5. `resources/views/landing/hero.blade.php`: Hero solid `#2955ae` dengan hierarki CTA terarah (Unduh APK -> Masuk Portal -> Pelajari TB Care), label peragaan mockup contoh, dan trust points faskes.
+6. `resources/views/landing/about.blade.php`: Narasi komprehensif inovasi UMTAS, stat pills terkalibrasi (`Min. 6 Bulan`, `Terproteksi`), dan penegasan peran tripartit (Pasien, Kader, Puskesmas).
+7. `resources/views/landing/how_it_works.blade.php`: Alur pendampingan 4 langkah realistis sesuai standar penanganan klinis TB Kemenkes RI.
 8. `resources/views/landing/features.blade.php`: Grid 6 modul fitur klinis penanganan Tuberkulosis.
-9. `resources/views/landing/benefits.blade.php`: Perbandingan nilai manfaat 2 peran (Pasien & PMO vs Petugas Faskes).
-10. `resources/views/landing/education.blade.php`: Kartu edukasi TB terhubung ke modal reader interaktif dan pembaca artikel dinamis.
-11. `resources/views/landing/download.blade.php`: Modul unduh APK Android terintegrasi backend release management & download counter.
-12. `resources/views/landing/faq.blade.php`: Accordion FAQ terstruktur W3C dengan heading H3 semantik dan ARIA controls.
-13. `resources/views/landing/cta.blade.php`: Final Call to Action solid `#2955ae` dengan tombol multi-aksi.
+9. `resources/views/landing/benefits.blade.php`: Perbandingan nilai manfaat berbasis privasi teritorial Puskesmas dan monitoring kohort faskes.
+10. `resources/views/landing/education.blade.php`: Kartu edukasi TB terhubung ke modal reader interaktif dan penyematan Official Medical Disclaimer Banner.
+11. `resources/views/landing/download.blade.php`: Modul unduh APK Android dengan tombol unduh utama terintegrasi backend release management, download counter, dan panduan aman instalasi APK 4 langkah.
+12. `resources/views/landing/faq.blade.php`: Accordion FAQ terstruktur W3C yang dikelompokkan ke dalam 5 kategori tematik.
+13. `resources/views/landing/cta.blade.php`: Final Call to Action solid `#2955ae` dengan hierarki tombol multi-aksi proporsional.
 14. `resources/views/landing/footer.blade.php`: Footer 4 kolom berisi identitas pengembang UMTAS, regulasi Google Play, dan kontak Puskesmas.
+15. `app/Services/LandingPageFallback.php`: Penyelarasan data fallback default (settings, steps, benefits, articles, faqs) dengan teks klinis hasil refinement.
 
 #### B. File Baru yang Dibuat:
-1. `resources/views/landing/app_preview.blade.php`: Komponen galeri interaktif SoftLand Swiper untuk memamerkan antarmuka mobile pasien & kader.
+1. `resources/views/landing/app_preview.blade.php`: Komponen galeri interaktif SoftLand Swiper dengan badge peragaan fitur contoh dan takarir antarmuka mobile pasien & kader.
 2. `public/assets/softland/vendor/*`: Direktori vendor Bootstrap 5, Bootstrap Icons, AOS, Swiper, dan GLightbox yang diisolasi khusus untuk landing page (mencegah tabrakan dengan AdminLTE).
 3. `public/assets/softland/img/*`: Aset phone mockup frame dan visual terarah SoftLand.
 4. `tests/Feature/LandingPageResponsiveTest.php`: Test suite otomatis untuk verifikasi viewport responsif, zero overflow, dan touch target $\ge 44\text{px}$ (7 tests, 36 assertions).
@@ -91,8 +93,10 @@ Sesi pekerjaan sempat mengalami interupsi koneksi internet sesaat setelah penyel
 11. `docs/REDESIGN/PHASE-5-RESPONSIVE-PERFORMANCE.md`: Laporan audit responsivitas layar dan performa web.
 12. `docs/REDESIGN/PHASE-6-QA-REPORT.md`: Laporan penjaminan mutu SEO, aksesibilitas, dan QA.
 13. `docs/REDESIGN/PHASE-8-VISUAL-ACCEPTANCE.md`: Laporan audit visual acceptance dan pre-release audit.
-14. `docs/REDESIGN/FINAL-REPORT.md`: Dokumen final komprehensif master proyek redesign.
-15. `docs/REDESIGN/screenshots/*`: Arsip bukti screenshot pengujian 5 viewport resolusi tinggi.
+14. `docs/REDESIGN/PHASE-9.5-CONTENT-UX-AUDIT.md`: Laporan audit konten awal dan matriks validasi klaim medis.
+15. `docs/REDESIGN/PHASE-9.5-CONTENT-UX-REFINEMENT.md`: Laporan komprehensif penyempurnaan konten, kredibilitas, dan UX Phase 9.5.
+16. `docs/REDESIGN/FINAL-REPORT.md`: Dokumen final komprehensif master proyek redesign.
+17. `docs/REDESIGN/screenshots/*`: Arsip bukti screenshot pengujian 5 viewport resolusi tinggi.
 
 ---
 
@@ -162,13 +166,19 @@ Berdasarkan audit komprehensif, **TIDAK ADA BUG KRITIS ATAU BLOCKER TEKNIS** (*Z
    - *Rekomendasi:* Tim pengelola dapat memasukkan ID GA4 (contoh: `G-XXXXXXXXXX`) melalui CMS saat analitik kunjungan hendak dimonitor.
 4. **Pembaruan Berkala Sitemap di Google Search Console:**
    - *Rekomendasi:* Setelah dideploy ke domain resmi `https://tbcare.umtas.ac.id`, daftarkan URL `https://tbcare.umtas.ac.id/sitemap.xml` pada Google Search Console untuk mempercepat pengindeksan materi edukasi Tuberkulosis baru.
+5. **Konfirmasi Nomor Kontak Hotline WhatsApp Layanan Bantuan (`62893829624`):**
+   - *Status:* **NEEDS CONFIRMATION**
+   - *Catatan:* Nomor telepon yang saat ini tersimpan di CMS bernilai `62893829624` (9 digit). Perlu dikonfirmasi oleh tim pengelola UMTAS apakah nomor ini nomor resmi atau perlu disesuaikan dengan nomor seluler hotline faskes/sekretariat UMTAS yang valid (10–13 digit).
+6. **Ketersediaan Berkas Rilis APK Android (`app_versions`):**
+   - *Status:* **OPERATIONAL NOTE**
+   - *Catatan:* Tabel `app_versions` saat ini belum memiliki rilis aktif (`is_active = 1`). Pengelola dapat mengunggah paket APK rilis produksi melalui menu CMS Admin agar pengunjung yang menekan tombol *Unduh Aplikasi TB Care* dapat langsung mengunduh berkas installer APK secara instan.
 
 ---
 
 ### 7. KESIMPULAN & STATUS PERSETUJUAN AKHIR
 
-Redesign landing page TB Care menggunakan template SoftLand telah selesai 100% dengan memenuhi seluruh pedoman estetika, fungsionalitas, aksesibilitas, SEO, dan stabilitas backend.
+Redesign landing page TB Care menggunakan template SoftLand telah selesai 100% dengan memenuhi seluruh pedoman estetika, fungsionalitas, aksesibilitas, SEO, stabilitas backend, serta kredibilitas konten dan etika klinis.
 
 **Sesuai instruksi pengguna, tindakan deployment ke server production, pembuatan git commit, maupun eksekusi git push TIDAK DILAKUKAN. Seluruh kode yang telah divalidasi tersimpan rapi pada working copy lokal branch `main` dan siap untuk proses commit/deployment saat instruksi diberikan.**
 
-Status Akhir: **READY FOR FINAL APPROVAL**
+Status Akhir: **COMPLETED — ITEMS REQUIRE HUMAN CONFIRMATION (READY FOR FINAL APPROVAL & CONTROLLED COMMIT)**

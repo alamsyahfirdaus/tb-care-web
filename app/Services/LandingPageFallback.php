@@ -34,6 +34,7 @@ class LandingPageFallback
             'hero_badge'         => 'Inisiatif Kesehatan Digital — UMTAS Tasikmalaya',
             'hero_title'         => 'Pendamping Pengobatan Tuberkulosis, Lebih Terarah dan Terpantau.',
             'hero_subtitle'      => 'TB Care membantu pasien, keluarga, dan petugas kesehatan dalam mendukung proses pengobatan Tuberkulosis melalui informasi, pemantauan, dan pendampingan yang terintegrasi.',
+            'hero_download_cta'  => 'Unduh Aplikasi TB Care',
             'hero_primary_cta'   => 'Masuk ke TB Care',
             'hero_primary_url'   => null, // default to route('login')
             'hero_secondary_cta' => 'Pelajari TB Care',
@@ -45,19 +46,19 @@ class LandingPageFallback
             'about_lead'         => 'TB Care adalah platform digital terintegrasi yang diinisiasi oleh Universitas Muhammadiyah Tasikmalaya (UMTAS) untuk mendampingi pasien, keluarga (PMO), kader kesehatan, dan petugas Puskesmas dalam memastikan pengobatan Tuberkulosis berjalan teratur hingga tuntas sembuh.',
             'about_desc_1'       => 'Pengobatan Tuberkulosis membutuhkan waktu minimal 6 bulan tanpa terputus. Ketidakteraturan minum obat atau putus berobat di tengah jalan sangat berisiko menyebabkan bakteri bermutasi menjadi kebal obat (TB Resisten Obat / MDR-TB), yang proses penyembuhannya jauh lebih berat dan panjang.',
             'about_desc_2'       => 'Hadir sebagai jembatan komunikasi dan pengawasan yang humanis, TB Care membantu mengatasi kendala jarak, keterbatasan waktu kunjungan tatap muka, dan stigma di masyarakat dengan menyediakan sarana pemantauan harian yang mudah diakses dari smartphone pasien maupun dashboard petugas.',
-            'about_patient_note' => 'Bagi Pasien: Membantu mengingat jadwal minum obat setiap hari, mengetahui progres kepatuhan pengobatan, dan berkonsultasi secara privat dengan petugas pembina tanpa rasa khawatir.',
-            'about_officer_note' => 'Bagi Petugas Kesehatan & Kader: Mempermudah evaluasi kohort kepatuhan pengobatan, mendeteksi potensi mangkir minum obat sedini mungkin, dan memfasilitasi pelacakan kontak erat di wilayah faskes.',
+            'about_patient_note' => 'Bagi Pasien & Keluarga (PMO): Pengingat minum obat harian, grafik kemajuan terapi, dan sarana konsultasi privat dengan petugas pendamping.',
+            'about_officer_note' => 'Bagi Petugas Kesehatan & Kader: Mempermudah evaluasi kohort kepatuhan pengobatan, deteksi dini pasien perlu pendampingan khusus, dan pencatatan kunjungan kontrol.',
 
             // Final CTA
             'cta_title'          => 'Mari Dukung Perjalanan Pengobatan TB yang Lebih Terarah.',
             'cta_desc'           => 'Akses TB Care untuk mendukung informasi, pemantauan, dan pendampingan pengobatan Tuberkulosis. Bersama kita wujudkan masyarakat yang sehat dan bebas dari Tuberkulosis.',
             'cta_primary_label'  => 'Masuk ke TB Care',
-            'cta_download_label' => 'Unduh Aplikasi Android (APK)',
+            'cta_download_label' => 'Unduh Aplikasi TB Care',
 
             // Android Download Section
             'download_headline'  => 'Akses TB Care Melalui Aplikasi Android',
             'download_desc'      => 'Akses fitur TB Care melalui perangkat Android untuk mendukung pemantauan dan pendampingan pengobatan Tuberkulosis.',
-            'download_cta_label' => 'Download Aplikasi Android',
+            'download_cta_label' => 'Unduh Aplikasi TB Care',
         ];
     }
 
@@ -131,22 +132,22 @@ class LandingPageFallback
             [
                 'step_number' => 1,
                 'title'       => 'Akses & Pendaftaran',
-                'description' => 'Pasien didaftarkan oleh Puskesmas pembina atau melakukan registrasi mandiri melalui aplikasi untuk terhubung dengan kader dan faskes domisili.',
+                'description' => 'Pasien didaftarkan oleh faskes pembina atau melakukan registrasi mandiri untuk terhubung dengan kader pendamping dan Puskesmas domisili.',
             ],
             [
                 'step_number' => 2,
                 'title'       => 'Penetapan Regimen',
-                'description' => 'Petugas menginput tanggal mulai pengobatan, fase terapi (Intensif / Lanjutan), jadwal jam minum obat, dan tanggal kontrol rutin berikutnya.',
+                'description' => 'Petugas faskes mencatat tanggal mulai terapi, regimen pengobatan medis, jam minum obat, serta jadwal kunjungan kontrol ke dalam sistem.',
             ],
             [
                 'step_number' => 3,
                 'title'       => 'Konfirmasi Harian',
-                'description' => 'Pasien menerima alarm pengingat, meminum obat, dan mengirim konfirmasi foto yang langsung diverifikasi oleh kader PMO terlatih.',
+                'description' => 'Pasien menerima pengingat harian, meminum obat, dan mencatat konfirmasi asupan harian dengan pendampingan kader kesehatan.',
             ],
             [
                 'step_number' => 4,
                 'title'       => 'Evaluasi & Sembuh',
-                'description' => 'Riwayat kepatuhan terpantau hingga pemeriksaan laboratorium akhir mengonfirmasi bakteri TB telah negatif dan pasien dinyatakan sembuh total.',
+                'description' => 'Petugas faskes memantau perkembangan kepatuhan dan menjadwalkan pemeriksaan dahak berkala hingga rangkaian terapi tuntas dievaluasi.',
             ],
         ];
     }
@@ -169,25 +170,30 @@ class LandingPageFallback
                     'icon'        => 'fas fa-check-circle',
                 ],
                 [
+                    'title'       => 'Privasi & Kerahasiaan Terlindungi',
+                    'description' => 'Riwayat pengobatan hanya dapat diakses oleh pasien dan tenaga medis faskes berwenang.',
+                    'icon'        => 'fas fa-check-circle',
+                ],
+                [
                     'title'       => 'Dukungan Moral Tanpa Stigma',
                     'description' => 'Konsultasi privat langsung dengan kader pembina memberikan rasa tenang dan dihargai.',
                     'icon'        => 'fas fa-check-circle',
                 ],
                 [
                     'title'       => 'Edukasi Pencegahan Keluarga',
-                    'description' => 'Panduan praktis melindungi orang-orang terdekat di rumah dari risiko penularan TB.',
+                    'description' => 'Panduan praktis bagi anggota keluarga serumah untuk mencegah penularan Tuberkulosis.',
                     'icon'        => 'fas fa-check-circle',
                 ],
             ],
             'petugas' => [
                 [
-                    'title'       => 'Monitoring Kohort Real-Time',
-                    'description' => 'Mengawasi status seluruh pasien TB di wilayah kerja faskes secara terpadu.',
+                    'title'       => 'Monitoring Kohort Terpadu',
+                    'description' => 'Memantau status pengobatan seluruh pasien TB di wilayah kerja faskes secara terorganisir.',
                     'icon'        => 'fas fa-check-circle',
                 ],
                 [
-                    'title'       => 'Deteksi Dini Pasien Mangkir',
-                    'description' => 'Mengetahui jika ada pasien yang tidak mengonfirmasi obat sebelum terjadi risiko putus berobat.',
+                    'title'       => 'Deteksi Dini Pasien Perlu Pendampingan',
+                    'description' => 'Mengetahui jika ada pasien yang belum mencatat asupan obat sebelum terjadi risiko putus berobat.',
                     'icon'        => 'fas fa-check-circle',
                 ],
                 [
@@ -197,7 +203,7 @@ class LandingPageFallback
                 ],
                 [
                     'title'       => 'Pelaporan Standar & Akurat',
-                    'description' => 'Mempermudah penyusunan laporan register TB faskes sesuai indikator kesehatan pemerintah.',
+                    'description' => 'Membantu rekapitulasi data kepatuhan pengobatan sesuai indikator pelaporan program TB faskes.',
                     'icon'        => 'fas fa-check-circle',
                 ],
             ],
@@ -215,7 +221,7 @@ class LandingPageFallback
                 'title'        => 'Mengenal Tuberkulosis: Penyebab, Penularan, dan Fakta Medis',
                 'slug'         => 'mengenal-tuberkulosis-penyebab-penularan-fakta-medis',
                 'category'     => 'Pengetahuan Dasar',
-                'excerpt'      => 'Pelajari bagaimana bakteri Mycobacterium tuberculosis menular melalui udara dan mengapa penyakit ini 100% dapat disembuhkan secara tuntas.',
+                'excerpt'      => 'Pelajari bagaimana bakteri Mycobacterium tuberculosis menular melalui udara dan fakta medis bahwa penyakit ini dapat disembuhkan secara tuntas.',
                 'author_name'  => 'Tim Medis TB Care UMTAS',
                 'published_at' => '2026-11-20',
                 'formatted_date' => '20 Nov 2026',
@@ -262,11 +268,12 @@ class LandingPageFallback
     }
 
     /**
-     * 6 Pertanyaan Umum FAQ Default
+     * 8 Pertanyaan Umum FAQ Default (Terkelompok Tematik)
      */
     public static function getFaqs(): array
     {
         return [
+            // 1. Tentang TB Care
             [
                 'question' => 'Apa itu aplikasi TB Care dan siapa yang mengembangkannya?',
                 'answer'   => 'TB Care adalah aplikasi kesehatan digital terintegrasi yang dikembangkan oleh civitas akademika Universitas Muhammadiyah Tasikmalaya (UMTAS). Aplikasi ini dirancang khusus untuk mendukung proses pengelolaan, pemantauan kepatuhan minum obat, dan pendampingan pasien Tuberkulosis secara kolaboratif bersama keluarga (PMO) dan petugas fasilitas kesehatan (Puskesmas).',
@@ -275,21 +282,33 @@ class LandingPageFallback
                 'question' => 'Siapa saja yang dapat menggunakan aplikasi TB Care?',
                 'answer'   => "TB Care digunakan oleh empat kelompok pengguna utama:\n1. Pasien TB: Mengonfirmasi minum obat, melihat jadwal kontrol, dan mengakses edukasi melalui aplikasi mobile.\n2. Kader PMO: Mendampingi dan memverifikasi bukti minum obat harian pasien di wilayah binaannya.\n3. Petugas Puskesmas (PJTB): Mengelola kohort pengobatan, kunjungan kontrol, dan rekam medis pasien.\n4. Dinas Kesehatan: Memantau analitik sebaran kasus dan capaian pengobatan di tingkat daerah.",
             ],
+            // 2. Penggunaan & Akun
             [
-                'question' => 'Bagaimana pasien TB dapat mulai menggunakan aplikasi ini?',
-                'answer'   => 'Pasien dapat didaftarkan langsung oleh petugas PJTB Puskesmas saat memulai pengobatan OAT, atau melakukan registrasi mandiri melalui aplikasi TB Care Mobile. Setelah terdaftar, akun pasien akan langsung terhubung dengan Puskesmas pembina serta kader kesehatan terdekat untuk pendampingan harian.',
+                'question' => 'Bagaimana pasien mendapatkan akun dan mulai menggunakan TB Care?',
+                'answer'   => 'Pasien dapat didaftarkan langsung oleh petugas TB di Puskesmas pembina saat awal diagnosis dan penentuan regimen, atau mendaftar secara mandiri melalui aplikasi TB Care Mobile. Setelah terdaftar, akun pasien akan terhubung dengan faskes domisili dan kader pendamping terdekat.',
             ],
             [
-                'question' => 'Apakah data rekam medis dan identitas pasien aman di TB Care?',
-                'answer'   => 'Sangat aman. Seluruh data pasien dilindungi dengan enkripsi simetris modern (AES-256) dan pembatasan hak akses berbasis wilayah (RBAC). Data medis pasien hanya dapat diakses oleh tenaga kesehatan yang memiliki kewenangan langsung di fasilitas kesehatan yang merawat. Kami menerapkan standar kepatuhan privasi yang ketat.',
+                'question' => 'Bagaimana jika pasien lupa kata sandi atau mengalami kendala teknis aplikasi?',
+                'answer'   => 'Pasien dapat meminta bantuan kepada kader pendamping atau petugas Puskesmas pembina untuk mengatur ulang (reset) kata sandi. Pengguna juga dapat menghubungi hotline bantuan teknis melalui layanan WhatsApp resmi yang tercantum di bagian bawah halaman ini.',
+            ],
+            // 3. Pengobatan & Pendampingan Medis
+            [
+                'question' => 'Mengapa pengobatan Tuberkulosis harus dijalani minimal 6 bulan tanpa terputus?',
+                'answer'   => 'Bakteri Mycobacterium tuberculosis membelah secara lambat dan dapat bertahan dalam kondisi dorman (tertidur) di dalam tubuh. Pengobatan standar minimal 6 bulan (fase intensif 2 bulan dan fase lanjutan 4 bulan) mutlak diperlukan untuk membasmi seluruh bakteri secara tuntas dan mencegah bakteri bermutasi menjadi kebal obat (TB Resisten Obat / MDR-TB).',
             ],
             [
-                'question' => 'Mengapa pengobatan Tuberkulosis harus dijalani minimal 6 bulan?',
-                'answer'   => 'Bakteri Tuberkulosis memiliki lapisan dinding sel tebal dan dapat bertahan dalam kondisi tidak aktif (dorman) di dalam tubuh. Pengobatan 6 bulan memastikan seluruh kuman aktif maupun dorman mati sempurna, mencegah kekambuhan dan menghindari mutasi bakteri menjadi kebal obat (TB Resisten Obat).',
+                'question' => 'Apakah aplikasi TB Care menggantikan konsultasi langsung dengan dokter?',
+                'answer'   => 'Tidak. TB Care adalah alat bantu pendampingan dan pemantauan kepatuhan pengobatan, bukan pengganti konsultasi medis tatap muka, diagnosis laboratorium, maupun keputusan terapi dokter. Pasien tetap wajib datang ke Puskesmas sesuai jadwal kontrol rutin untuk evaluasi klinis dan pemeriksaan dahak berkala.',
             ],
+            // 4. Privasi & Keamanan Data
             [
-                'question' => 'Bagaimana jika pasien mengalami kendala aplikasi atau lupa meminum obat?',
-                'answer'   => 'Pasien dapat segera memanfaatkan fitur perpesanan langsung di dalam aplikasi untuk berkonsultasi dengan kader atau petugas Puskesmas pembina. Jika mengalami kendala teknis akun, pengguna dapat menghubungi tim pengelola melalui layanan WhatsApp resmi yang tertera pada bagian bawah halaman ini.',
+                'question' => 'Data apa saja yang dikumpulkan dan bagaimana kerahasiaan data pasien dikelola?',
+                'answer'   => 'TB Care hanya mencatat data yang relevan untuk keberhasilan terapi, seperti nama, NIK (terenkripsi), faskes pembina, jadwal minum obat, dan log konfirmasi asupan. Data dilindungi dengan kontrol hak akses berbasis peran (RBAC) dan hanya dapat diakses oleh pasien serta petugas faskes berwenang yang merawat pasien bersangkutan.',
+            ],
+            // 5. Pemasangan Aplikasi Android
+            [
+                'question' => 'Bagaimana cara memasang aplikasi TB Care dan apakah membutuhkan internet setiap saat?',
+                'answer'   => 'Aplikasi dapat diunduh melalui tombol Unduh Aplikasi TB Care di halaman ini. Pengingat alarm obat akan tetap berbunyi di ponsel meskipun sedang luring (offline), namun koneksi internet diperlukan saat pasien mengirimkan konfirmasi asupan obat dan berkonsultasi dengan kader/petugas.',
             ],
         ];
     }
