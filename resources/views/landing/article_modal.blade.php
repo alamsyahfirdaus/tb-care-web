@@ -21,6 +21,9 @@
             <div class="article-body-text" id="modalArticleContent">
                 <!-- Konten dinamis disuntikkan via landing.js -->
             </div>
+            <div class="mt-3 p-3 rounded" style="margin-top: 1.25rem; padding: 0.85rem 1rem; background-color: var(--status-warning-bg); border: 1px solid #FDE68A; border-left: 4px solid var(--status-warning); border-radius: var(--radius-sm); font-size: 0.75rem; color: #78350F;">
+                <strong>Penafian Medis:</strong> Materi ini adalah informasi edukasi umum dan tidak menggantikan konsultasi langsung, diagnosis, maupun anjuran pengobatan dari dokter atau petugas Puskesmas.
+            </div>
         </div>
 
         <!-- Modal Footer -->

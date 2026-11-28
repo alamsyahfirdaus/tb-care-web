@@ -162,6 +162,10 @@
                 {!! $article->content !!}
             </div>
 
+            <div class="mt-4 p-3 rounded" role="note" style="margin-top: 1.5rem; padding: 1rem 1.25rem; background-color: #fffbeb; border: 1px solid #FDE68A; border-left: 4px solid #d97706; border-radius: 6px; font-size: 0.875rem; color: #78350F; line-height: 1.6;">
+                <strong>Penafian Medis:</strong> Materi edukasi ini disediakan sebagai informasi kesehatan umum dan tidak menggantikan konsultasi langsung, pemeriksaan dahak/klinis, maupun penetapan pengobatan oleh dokter di Puskesmas atau rumah sakit. Jangan menghentikan atau mengubah obat tanpa arahan dokter.
+            </div>
+
             <hr class="my-5" style="border-top: 1px solid var(--border-color);">
 
             <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">

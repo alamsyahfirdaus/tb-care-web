@@ -113,8 +113,15 @@ document.addEventListener('DOMContentLoaded', function () {
   // =========================================================================
   // 3. ACCESSIBLE FAQ ACCORDION (SoftLand & TB Care compatible)
   // =========================================================================
-  const faqButtons = document.querySelectorAll('.faq-question-btn, .faq-item h3, .faq-toggle');
-  faqButtons.forEach(function (btn) {
+  const faqTriggers = [];
+  document.querySelectorAll('.faq-item').forEach(function (item) {
+    const trigger = item.querySelector('.faq-question-btn') || item.querySelector('h3');
+    if (trigger) {
+      faqTriggers.push(trigger);
+    }
+  });
+
+  faqTriggers.forEach(function (btn) {
     btn.addEventListener('click', function () {
       const item = btn.closest('.faq-item');
       if (!item) return;
@@ -159,21 +166,21 @@ document.addEventListener('DOMContentLoaded', function () {
   const articlesData = {
     '1': {
       title: 'Mengenal Tuberkulosis: Penyebab, Penularan, dan Fakta Medis',
-      category: 'Pengetahuan Dasar TB',
-      date: '20 November 2026',
-      author: 'Tim Medis TB Care UMTAS',
+      category: 'Pengetahuan Dasar',
+      date: '20 Nov 2026',
+      author: 'Tim Konten TB Care UMTAS (Perlu Verifikasi Medis)',
       content: `
-        <p><strong>Tuberkulosis (TB)</strong> adalah penyakit menular yang disebabkan oleh bakteri <em>Mycobacterium tuberculosis</em>. Sebagian besar kuman TB menyerang organ paru-paru (TB Paru), namun dapat pula menyerang bagian tubuh lainnya seperti kelenjar getah bening, tulang, selaput otak, dan organ lainnya (TB Ekstra Paru).</p>
+        <p><strong>Tuberkulosis (TB)</strong> adalah penyakit menular yang disebabkan oleh bakteri <em>Mycobacterium tuberculosis</em>. Sebagian besar kuman TB menyerang paru-paru (TB Paru), namun dapat pula menyerang organ tubuh lainnya (TB Ekstra Paru).</p>
         <h4>Bagaimana Cara Penularan TB?</h4>
-        <p>Kuman TB menular melalui udara saat seorang pasien TB paru yang infeksius batuk, bersin, berbicara, atau meludah tanpa menutup mulut. Percikan renik (<em>droplet nuclei</em>) yang mengandung bakteri TB dapat terhirup oleh orang sehat di sekitarnya.</p>
-        <h4>Fakta Penting: TB Dapat Disembuhkan!</h4>
-        <p>Banyak anggapan keliru di masyarakat bahwa TB adalah penyakit keturunan, kutukan, atau guna-guna. Secara medis, <strong>Tuberkulosis murni disebabkan oleh infeksi bakteri dan DAPAT DISEMBUHKAN SECARA TUNTAS</strong> asalkan pasien mematuhi rangkaian pengobatan Obat Anti Tuberkulosis (OAT) secara disiplin sesuai anjuran dokter.</p>
-        <h4>Pencegahan di Lingkungan Rumah</h4>
+        <p>Kuman TB dapat menular melalui udara saat pasien TB paru yang masih infeksius batuk, bersin, berbicara, atau meludah tanpa menerapkan etika batuk. Percikan renik di udara berisiko terhirup oleh orang di sekitarnya.</p>
+        <h4>Fakta Penting Seputar Penyembuhan</h4>
+        <p>TB bukanlah penyakit keturunan maupun kutukan. TB merupakan infeksi bakteri yang dapat ditangani dan disembuhkan melalui konsumsi Obat Anti Tuberkulosis (OAT) secara teratur sesuai evaluasi dokter.</p>
+        <h4>Langkah Pencegahan di Lingkungan Rumah</h4>
         <ul>
-          <li>Pastikan rumah memiliki ventilasi udara yang baik dan terpapar sinar matahari langsung.</li>
-          <li>Terapkan etika batuk yang benar: tutup mulut dan hidung dengan lengan atas bagian dalam atau tisu.</li>
-          <li>Gunakan masker terutama pada masa awal pengobatan (fase intensif).</li>
-          <li>Lakukan skrining dan investigasi kontak erat bagi seluruh anggota keluarga serumah.</li>
+          <li>Upayakan ventilasi udara rumah baik dan mendapat pencahayaan matahari cukup.</li>
+          <li>Terapkan etika batuk yang benar: tutup mulut dan hidung dengan tisu atau siku bagian dalam.</li>
+          <li>Gunakan masker sesuai anjuran petugas kesehatan, terutama pada tahap awal pengobatan.</li>
+          <li>Lakukan pemeriksaan kontak serumah di fasilitas kesehatan bila diarahkan petugas Puskesmas.</li>
         </ul>
       `
     }
@@ -201,8 +208,15 @@ document.addEventListener('DOMContentLoaded', function () {
       if (article && articleModal) {
         modalTitle.textContent = article.title;
         modalCategory.textContent = article.category;
-        modalDate.textContent = article.formatted_date || article.date || '-';
-        modalAuthor.textContent = article.author_name || article.author || 'Tim Medis TB Care UMTAS';
+        let displayDate = article.formatted_date || article.date || '';
+        if (!displayDate && article.published_at) {
+          const parsedDate = new Date(article.published_at);
+          if (!isNaN(parsedDate.getTime())) {
+            displayDate = parsedDate.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+          }
+        }
+        modalDate.textContent = displayDate || '-';
+        modalAuthor.textContent = article.author_name || article.author || 'Tim Konten TB Care UMTAS';
         modalContent.innerHTML = article.content;
 
         lastFocusedElement = document.activeElement;

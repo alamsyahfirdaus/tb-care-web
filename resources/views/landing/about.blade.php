@@ -4,11 +4,6 @@
         <div class="about-grid">
             <!-- Left Narrative Column -->
             <div class="about-content" data-aos="fade-up" data-aos-delay="100">
-                <div class="section-badge">
-                    <i class="fas fa-info-circle" aria-hidden="true"></i>
-                    <span>{{ $settings['about_badge'] ?? 'Tentang Platform' }}</span>
-                </div>
-
                 <h2 id="aboutTitle" class="section-title">
                     {{ $settings['about_title'] ?? 'Mengenal TB Care' }}
                 </h2>
@@ -27,21 +22,18 @@
 
                 <div class="about-features-list">
                     <div class="about-feature-item">
-                        <div class="about-feature-icon"><i class="fas fa-check" aria-hidden="true"></i></div>
                         <div>
-                            <strong>Bagi Pasien &amp; Keluarga (PMO):</strong> {{ $settings['about_patient_note'] ?? 'Pengingat minum obat harian, grafik kemajuan terapi, dan sarana konsultasi privat dengan petugas pendamping.' }}
+                            <strong>Bagi Pasien &amp; Keluarga (PMO):</strong> {{ preg_replace('/^Bagi Pasien[^:]*:\s*/i', '', $settings['about_patient_note'] ?? 'Membantu mengingat waktu minum obat harian, melihat ringkasan riwayat terapi, dan berkomunikasi dengan kader pendamping atau petugas Puskesmas pembina.') }}
                         </div>
                     </div>
                     <div class="about-feature-item">
-                        <div class="about-feature-icon"><i class="fas fa-check" aria-hidden="true"></i></div>
                         <div>
-                            <strong>Bagi Kader Kesehatan Lapangan:</strong> Mendukung verifikasi kepatuhan minum obat di wilayah binaan dan pelacakan kontak erat secara terkoordinasi.
+                            <strong>Bagi Kader Kesehatan Lapangan:</strong> Mendukung verifikasi konfirmasi minum obat pasien di desa/kelurahan binaan serta pelacakan kontak erat secara terkoordinasi.
                         </div>
                     </div>
                     <div class="about-feature-item">
-                        <div class="about-feature-icon"><i class="fas fa-check" aria-hidden="true"></i></div>
                         <div>
-                            <strong>Bagi Petugas Puskesmas (PJTB):</strong> {{ $settings['about_officer_note'] ?? 'Mempermudah evaluasi kohort kepatuhan pengobatan, deteksi dini pasien perlu pendampingan khusus, dan pencatatan kunjungan kontrol.' }}
+                            <strong>Bagi Petugas Puskesmas (PJTB):</strong> {{ preg_replace('/^Bagi Petugas[^:]*:\s*/i', '', $settings['about_officer_note'] ?? 'Memudahkan pemantauan kohort kepatuhan pasien sesuai wilayah kerja Puskesmas, identifikasi dini pasien yang perlu pendampingan, dan pencatatan jadwal kontrol.') }}
                         </div>
                     </div>
                 </div>
@@ -50,9 +42,6 @@
             <!-- Right Visual & Academic Credential Card -->
             <div class="about-card-banner" data-aos="fade-up" data-aos-delay="200">
                 <div class="umtas-banner-logo">
-                    <div class="umtas-badge-icon" aria-hidden="true">
-                        <i class="fas fa-university"></i>
-                    </div>
                     <div>
                         <div class="umtas-title">Universitas Muhammadiyah Tasikmalaya</div>
                         <div class="umtas-sub">Inovasi Pengabdian Masyarakat &amp; Kesehatan Digital</div>

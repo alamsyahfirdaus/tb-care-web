@@ -173,21 +173,9 @@ h1, h2, h3, h4, h5, h6 {
   margin: 0 auto 3.5rem auto;
 }
 
-.section-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.35rem 0.85rem;
-  background-color: var(--primary-light);
-  color: var(--primary);
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  border-radius: var(--radius-full);
-  margin-bottom: 1rem;
-  border: 1px solid var(--primary-border);
-}
+/* .section-badge — REMOVED (Phase 9.5 Visual Simplification) */
+/* Section headers now use .section-title directly without decorative pill */
+
 
 .section-title {
   font-size: 1.875rem;
@@ -272,6 +260,20 @@ h1, h2, h3, h4, h5, h6 {
   border-color: var(--bg-section-alt);
   transform: translateY(-1px);
   box-shadow: var(--shadow-sm);
+}
+
+.btn-landing-subtle {
+  background-color: var(--bg-section-alt);
+  color: var(--text-body) !important;
+  border-color: var(--border-color-dark);
+  font-weight: 500;
+  box-shadow: none;
+}
+
+.btn-landing-subtle:hover {
+  background-color: var(--primary-light);
+  color: var(--primary) !important;
+  border-color: var(--primary-border);
 }
 
 /* ==========================================================================
@@ -414,18 +416,16 @@ h1, h2, h3, h4, h5, h6 {
   gap: 3.5rem;
 }
 
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.35rem 0.85rem;
-  background-color: var(--primary-light);
-  color: var(--primary);
+/* .hero-badge — REMOVED (Phase 9.5 Visual Simplification) */
+/* Replaced by .hero-eyebrow plain text */
+
+.hero-eyebrow {
   font-size: 0.8125rem;
   font-weight: 600;
-  border-radius: var(--radius-full);
-  margin-bottom: 1.25rem;
-  border: 1px solid var(--primary-border);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  margin-bottom: 1rem;
 }
 
 .hero-title {
@@ -454,24 +454,28 @@ h1, h2, h3, h4, h5, h6 {
 .hero-trust-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.5rem;
+  gap: 1.25rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--border-color);
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
 }
 
-.trust-item {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+.hero-trust-list li {
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--text-secondary);
 }
 
-.trust-icon {
+.hero-trust-list li::before {
+  content: '—';
+  margin-right: 0.4rem;
   color: var(--primary);
-  font-size: 1rem;
+  font-weight: 700;
 }
+
+/* .trust-item, .trust-icon — REMOVED (Phase 9.5 Visual Simplification) */
 
 /* Clinical Device Mockup (SoftLand Phone Silhouette) */
 .hero-visual {
@@ -656,17 +660,7 @@ h1, h2, h3, h4, h5, h6 {
   border-bottom: 1px solid var(--border-color);
 }
 
-.umtas-badge-icon {
-  width: 52px;
-  height: 52px;
-  border-radius: var(--radius-md);
-  background-color: var(--primary-light);
-  color: var(--primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.5rem;
-}
+/* .umtas-badge-icon — REMOVED (Phase 9.5 Visual Simplification) */
 
 .umtas-title {
   font-size: 1.0625rem;
@@ -733,18 +727,15 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: var(--shadow-sm);
 }
 
-.step-num-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background-color: var(--primary);
-  color: #FFFFFF;
-  font-size: 1rem;
-  font-weight: 700;
-  margin-bottom: 1.25rem;
+/* .step-num-badge — REPLACED by .step-num (Phase 9.5 Visual Simplification) */
+.step-num {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--primary);
+  opacity: 0.18;
+  line-height: 1;
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
 }
 
 .step-title {
@@ -853,18 +844,8 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: var(--shadow-sm);
 }
 
-.feature-icon-wrapper {
-  width: 48px;
-  height: 48px;
-  border-radius: var(--radius-md);
-  background-color: var(--primary-light);
-  color: var(--primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.25rem;
-  margin-bottom: 1.25rem;
-}
+/* .feature-icon-wrapper — REMOVED (Phase 9.5 Visual Simplification) */
+/* Feature cards now show title and description without icon wrapper */
 
 .feature-title {
   font-size: 1.125rem;
@@ -937,17 +918,14 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .benefit-role-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.35rem 0.85rem;
-  background-color: var(--primary-light);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
   color: var(--primary);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  border-radius: var(--radius-full);
-  margin-bottom: 1.25rem;
-  border: 1px solid var(--primary-border);
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--primary-light);
 }
 
 .benefit-card-title {
@@ -966,20 +944,15 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .benefit-list-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
   font-size: 0.9375rem;
   color: var(--text-body);
   line-height: 1.6;
+  padding-left: 1rem;
+  border-left: 2px solid var(--primary-light);
 }
 
-.benefit-check-icon {
-  color: var(--status-success);
-  font-size: 1.125rem;
-  margin-top: 0.2rem;
-  min-width: 18px;
-}
+/* .benefit-check-icon — REMOVED (Phase 9.5 Visual Simplification) */
+/* Benefit list items now use bold text, no icon */
 
 /* ==========================================================================
    11. SECTION 8 — HEALTHCARE EDUCATION (Medical Article Cards)
@@ -1604,21 +1577,45 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Phase 9.5 Content & UX Refinements */
-.mockup-illustration-note {
+.hero-visual {
+  flex-direction: column;
+}
+
+.mockup-demo-banner {
+  background-color: var(--status-warning-bg);
+  color: #92400E;
+  border: 1px solid #FDE68A;
+  border-radius: var(--radius-sm);
   font-size: 0.6875rem;
-  color: var(--text-muted);
+  font-weight: 700;
+  letter-spacing: 0.03em;
   text-align: center;
-  padding-top: 0.35rem;
+  padding: 0.25rem 0.5rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.mockup-illustration-note {
+  font-size: 0.75rem;
+  color: var(--text-body);
+  text-align: center;
+  padding-top: 0.625rem;
+  max-width: 340px;
+  line-height: 1.45;
 }
 
 .education-disclaimer-card {
-  background-color: var(--primary-light);
-  border-left: 4px solid var(--primary);
+  background-color: var(--status-warning-bg);
+  border: 1px solid #FDE68A;
+  border-left: 4px solid var(--status-warning);
   padding: 1rem 1.25rem;
   border-radius: var(--radius-sm);
   margin-top: 2rem;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-xs);
 }
+
+/* .faq-category-badge — REMOVED (Phase 9.5 Visual Simplification) */
+/* FAQ questions now show plain text without category badge pill */
 
 .apk-install-guide {
   border-top: 1px solid var(--border-color);

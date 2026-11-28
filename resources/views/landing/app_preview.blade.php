@@ -13,8 +13,8 @@
                 Dirancang khusus dengan prinsip kesederhanaan navigasi dan kontras tinggi untuk memudahkan pasien segala usia dalam mencatat asupan obat harian.
             </p>
             <div class="mt-2 text-center" style="margin-top: 0.5rem;">
-                <span class="badge" style="background-color: var(--bg-section-alt); border: 1px solid var(--border-color); color: var(--text-secondary); font-size: 0.75rem; font-weight: 500; padding: 0.35rem 0.85rem; border-radius: var(--radius-full); display: inline-inline-flex; align-items: center;">
-                    <i class="fas fa-info-circle mr-1 text-primary" style="color: var(--primary); margin-right: 0.35rem;" aria-hidden="true"></i> Pratinjau antarmuka menggunakan data contoh (ilustrasi)
+                <span class="badge" style="background-color: var(--status-warning-bg); border: 1px solid #FDE68A; color: #92400E; font-size: 0.75rem; font-weight: 600; padding: 0.35rem 0.85rem; border-radius: var(--radius-full); display: inline-flex; align-items: center;">
+                    <i class="fas fa-info-circle mr-1" style="color: var(--status-warning); margin-right: 0.35rem;" aria-hidden="true"></i> Ilustrasi desain antarmuka menggunakan data contoh (bukan data pasien nyata)
                 </span>
             </div>
         </div>

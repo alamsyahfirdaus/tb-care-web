@@ -10,10 +10,7 @@
         <div class="hero-grid">
             <!-- Left Hero Content -->
             <div class="hero-content" data-aos="fade-up" data-aos-delay="100">
-                <div class="hero-badge">
-                    <i class="fas fa-heartbeat" aria-hidden="true"></i>
-                    <span>{{ $settings['hero_badge'] ?? 'Inisiatif Kesehatan Digital — UMTAS Tasikmalaya' }}</span>
-                </div>
+                <p class="hero-eyebrow">{{ $settings['hero_badge'] ?? 'Inisiatif Kesehatan Digital — UMTAS Tasikmalaya' }}</p>
 
                 <h1 id="heroHeadline" class="hero-title">
                     {{ $settings['hero_title'] ?? 'Pendamping Pengobatan Tuberkulosis, Lebih Terarah dan Terpantau.' }}
@@ -25,86 +22,77 @@
 
                 <div class="hero-cta-group">
                     <a href="{{ route('landing.download_android') }}" class="btn-landing btn-landing-primary" data-analytics="android-download" data-analytics-name="Unduh Android Hero" @if(!empty($latestRelease) && $latestRelease->isAvailable()) data-analytics-version="{{ $latestRelease->version_name }}" @endif>
-                        <i class="fab fa-google-play" aria-hidden="true"></i>
+                        <i class="fab fa-android" aria-hidden="true"></i>
                         <span>{{ $settings['hero_download_cta'] ?? 'Unduh Aplikasi TB Care' }}</span>
                         @if(!empty($latestRelease) && $latestRelease->isAvailable())
-                            <small class="badge badge-success ml-1 px-2 py-1 text-xs" style="background-color: var(--status-success); color: #FFFFFF; border-radius: var(--radius-sm); font-size: 0.75rem;">v{{ $latestRelease->version_name }}</small>
+                            <small style="font-size: 0.75rem; font-weight: 600; opacity: 0.9;">v{{ $latestRelease->version_name }}</small>
                         @endif
                     </a>
 
                     @auth
                         <a href="{{ route('dashboard') }}" class="btn-landing btn-landing-outline" data-analytics="primary-cta" data-analytics-name="Buka Dashboard">
-                            <i class="fas fa-th-large" aria-hidden="true"></i>
                             <span>Buka Dashboard</span>
                         </a>
                     @else
                         <a href="{{ $settings['hero_primary_url'] ?? route('login') }}" class="btn-landing btn-landing-outline" data-analytics="primary-cta" data-analytics-name="{{ $settings['hero_primary_cta'] ?? 'Masuk ke TB Care' }}">
-                            <i class="fas fa-sign-in-alt" aria-hidden="true"></i>
                             <span>{{ $settings['hero_primary_cta'] ?? 'Masuk ke TB Care' }}</span>
                         </a>
                     @endauth
 
-                    <a href="{{ $settings['hero_secondary_url'] ?? '#tentang' }}" class="btn-landing btn-landing-outline" data-analytics="secondary-cta" data-analytics-name="{{ $settings['hero_secondary_cta'] ?? 'Pelajari TB Care' }}">
-                        <i class="fas fa-info-circle" aria-hidden="true"></i>
+                    <a href="{{ $settings['hero_secondary_url'] ?? '#tentang' }}" class="btn-landing btn-landing-subtle" data-analytics="secondary-cta" data-analytics-name="{{ $settings['hero_secondary_cta'] ?? 'Pelajari TB Care' }}">
                         <span>{{ $settings['hero_secondary_cta'] ?? 'Pelajari TB Care' }}</span>
                     </a>
                 </div>
 
                 <!-- Trust Points -->
-                <div class="hero-trust-list">
-                    <div class="trust-item">
-                        <i class="fas fa-shield-alt trust-icon" aria-hidden="true"></i>
-                        <span>Data Terproteksi &amp; Hak Akses Faskes</span>
-                    </div>
-                    <div class="trust-item">
-                        <i class="fas fa-clinic-medical trust-icon" aria-hidden="true"></i>
-                        <span>Terhubung dengan Puskesmas</span>
-                    </div>
-                    <div class="trust-item">
-                        <i class="fas fa-user-friends trust-icon" aria-hidden="true"></i>
-                        <span>Dukungan Kader PMO</span>
-                    </div>
-                </div>
+                <ul class="hero-trust-list">
+                    <li>Data Terproteksi &amp; Hak Akses Faskes</li>
+                    <li>Terhubung dengan Puskesmas</li>
+                    <li>Dukungan Kader PMO</li>
+                </ul>
             </div>
 
-            <!-- Right Hero Visual (Clinical Smartphone Mockup) -->
-            <div class="hero-visual" data-aos="zoom-out" data-aos-delay="200" aria-hidden="true">
+            <!-- Right Hero Visual (Clinical Smartphone Mockup — Ilustrasi) -->
+            <div class="hero-visual" data-aos="zoom-out" data-aos-delay="200">
                 <div class="mockup-phone-frame">
+                    <div class="mockup-demo-banner">
+                        ILUSTRASI ANTARMUKA &bull; DATA CONTOH
+                    </div>
                     <div class="mockup-header">
                         <div class="mockup-app-title">
-                            <span class="mockup-status-dot"></span>
+                            <span class="mockup-status-dot" aria-hidden="true"></span>
                             <span>{{ $settings['app_name'] ?? 'TB Care' }} Monitoring</span>
                         </div>
-                        <span class="text-xs text-muted font-weight-bold" style="font-size: 0.75rem; color: var(--text-secondary);">Faskes Pembina</span>
+                        <span class="text-xs text-muted font-weight-bold" style="font-size: 0.75rem; color: var(--text-secondary);">Contoh Faskes</span>
                     </div>
 
-                    <!-- Adherence Cohort Metric -->
+                    <!-- Adherence Cohort Metric (Ilustrasi) -->
                     <div class="mockup-widget">
-                        <div class="mockup-widget-title">Kepatuhan Minum Obat (Kohort)</div>
+                        <div class="mockup-widget-title">Simulasi Kepatuhan (Contoh)</div>
                         <div class="mockup-widget-val">
                             <span>98.5% Kepatuhan</span>
-                            <span class="mockup-badge mockup-badge-success">Sangat Baik</span>
+                            <span class="mockup-badge mockup-badge-success">Contoh Baik</span>
                         </div>
                     </div>
 
-                    <!-- Daily Regimen Schedule Card -->
+                    <!-- Daily Regimen Schedule Card (Ilustrasi) -->
                     <div class="mockup-schedule-card mb-3" style="margin-bottom: 1rem;">
                         <div class="d-flex justify-content-between align-items-center mb-1" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
-                            <span style="font-size: 0.6875rem; text-transform: uppercase; font-weight: 700; color: var(--text-heading);">Jadwal Minum Obat Hari Ini</span>
+                            <span style="font-size: 0.6875rem; text-transform: uppercase; font-weight: 700; color: var(--text-heading);">Contoh Jadwal Minum Obat</span>
                             <span style="background-color: var(--status-success-bg); color: var(--status-success); padding: 0.15rem 0.5rem; border-radius: var(--radius-full); font-size: 0.6875rem; font-weight: 600;">Terverifikasi</span>
                         </div>
                         <div class="schedule-time">08:00 WIB</div>
                         <div class="schedule-desc">
-                            <i class="fas fa-pills mr-1" style="margin-right: 0.25rem;"></i> Regimen OAT Kategori 1 (Fase Intensif)
+                            <i class="fas fa-pills mr-1" aria-hidden="true" style="margin-right: 0.25rem;"></i> Regimen OAT (Contoh Ilustrasi)
                         </div>
                     </div>
 
-                    <!-- Kader Health Worker Monitoring Pill -->
+                    <!-- Kader Health Worker Monitoring Pill (Ilustrasi) -->
                     <div class="mockup-widget" style="margin-bottom: 0;">
                         <div style="display: flex; align-items: center; justify-content: space-between;">
                             <div style="display: flex; align-items: center; gap: 0.75rem;">
                                 <div style="color: var(--primary); font-size: 1.25rem;">
-                                    <i class="fas fa-user-nurse"></i>
+                                    <i class="fas fa-user-nurse" aria-hidden="true"></i>
                                 </div>
                                 <div>
                                     <div style="font-weight: 700; font-size: 0.8125rem; color: var(--text-heading);">Pendampingan Kader TB</div>
@@ -115,8 +103,9 @@
                         </div>
                     </div>
                 </div>
-                <div class="mockup-illustration-note text-center mt-2" style="font-size: 0.6875rem; color: var(--text-muted); padding-top: 0.35rem;">
-                    <i class="fas fa-info-circle mr-1" aria-hidden="true" style="margin-right: 0.25rem;"></i> Tampilan menggunakan data contoh
+                <div class="mockup-illustration-note">
+                    <i class="fas fa-info-circle" aria-hidden="true" style="margin-right: 0.25rem; color: var(--primary);"></i>
+                    Tampilan menggunakan data contoh untuk ilustrasi antarmuka (bukan capaian klinis aktual).
                 </div>
             </div>
         </div>

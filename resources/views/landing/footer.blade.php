@@ -41,30 +41,30 @@
                 <ul class="footer-links-list">
                     <li>
                         <a href="{{ route('privacy-policy') }}">
-                            <i class="fas fa-shield-alt mr-1" aria-hidden="true" style="margin-right: 0.25rem;"></i> Kebijakan Privasi
+                            Kebijakan Privasi
                         </a>
                     </li>
                     <li>
                         <a href="{{ route('account-deletion') }}">
-                            <i class="fas fa-user-times mr-1" aria-hidden="true" style="margin-right: 0.25rem;"></i> Hapus Akun
+                            Hapus Akun
                         </a>
                     </li>
                     @auth
                         <li>
                             <a href="{{ route('dashboard') }}">
-                                <i class="fas fa-th-large mr-1" aria-hidden="true" style="margin-right: 0.25rem;"></i> Panel Dashboard
+                                Panel Dashboard
                             </a>
                         </li>
                     @else
                         <li>
                             <a href="{{ route('login') }}">
-                                <i class="fas fa-sign-in-alt mr-1" aria-hidden="true" style="margin-right: 0.25rem;"></i> Login Petugas &amp; Admin
+                                Login Petugas &amp; Admin
                             </a>
                         </li>
                     @endauth
                     <li>
                         <a href="{{ route('landing.download_android') }}">
-                            <i class="fab fa-android mr-1" aria-hidden="true" style="margin-right: 0.25rem;"></i> Unduh TB Care APK
+                            Unduh TB Care APK
                         </a>
                     </li>
                 </ul>
@@ -83,6 +83,14 @@
                         WhatsApp Hotline Bantuan
                     </a>
                 </div>
+                @if(!empty($settings['contact_email']))
+                    <div class="footer-contact-item">
+                        <i class="fas fa-envelope footer-contact-icon" aria-hidden="true"></i>
+                        <a href="mailto:{{ $settings['contact_email'] }}" style="color: #CBD5E1;">
+                            {{ $settings['contact_email'] }}
+                        </a>
+                    </div>
+                @endif
                 <div class="footer-contact-item">
                     <i class="fas fa-globe footer-contact-icon" aria-hidden="true"></i>
                     <a href="{{ $settings['website_url'] ?? 'https://tbcare.umtas.ac.id' }}" target="_blank" rel="noopener noreferrer" style="color: #CBD5E1;">

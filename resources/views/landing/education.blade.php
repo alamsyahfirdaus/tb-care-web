@@ -2,24 +2,17 @@
 <section id="edukasi" class="landing-section landing-section-alt" aria-labelledby="educationTitle">
     <div class="landing-container">
         <div class="section-header" data-aos="fade-up">
-            <div class="section-badge">
-                <i class="fas fa-graduation-cap" aria-hidden="true"></i>
-                <span>Literasi Kesehatan</span>
-            </div>
             <h2 id="educationTitle" class="section-title">
                 Informasi dan Edukasi Tuberkulosis
             </h2>
             <p class="section-subtitle">
-                Pengetahuan medis terpercaya yang dikurasi oleh tenaga kesehatan untuk memutus rantai penularan dan menghapus stigma di masyarakat.
+                Ringkasan informasi dasar mengenai Tuberkulosis dan kepatuhan terapi sebagai bacaan edukatif pendukung bagi pasien dan keluarga.
             </p>
         </div>
 
         <div class="education-grid" data-aos="fade-up" data-aos-delay="100">
             @forelse($articles ?? [] as $article)
                 <article class="edu-card">
-                    <div class="edu-card-top" aria-hidden="true">
-                        <i class="{{ $article->icon ?? 'fas fa-book-medical' }}"></i>
-                    </div>
                     <div class="edu-card-body">
                         <span class="edu-tag">{{ $article->category }}</span>
                         <h3 class="edu-title">{{ $article->title }}</h3>
@@ -44,7 +37,6 @@
                 </article>
             @empty
                 <article class="edu-card">
-                    <div class="edu-card-top" aria-hidden="true"><i class="fas fa-book-medical"></i></div>
                     <div class="edu-card-body">
                         <span class="edu-tag">Pengetahuan Dasar TB</span>
                         <h3 class="edu-title">Mengenal Tuberkulosis: Penyebab, Penularan, dan Fakta Medis</h3>
@@ -58,7 +50,6 @@
                     </div>
                 </article>
                 <article class="edu-card">
-                    <div class="edu-card-top" aria-hidden="true"><i class="fas fa-shield-virus"></i></div>
                     <div class="edu-card-body">
                         <span class="edu-tag">Kepatuhan Terapi</span>
                         <h3 class="edu-title">Pentingnya Menuntaskan Pengobatan OAT Hingga Sembuh</h3>
@@ -75,11 +66,11 @@
         </div>
 
         <!-- Medical Content Disclaimer Banner (Phase 9.5K) -->
-        <div class="education-disclaimer-card" style="background-color: var(--primary-light); border-left: 4px solid var(--primary); padding: 1rem 1.25rem; border-radius: var(--radius-sm); margin-top: 2rem;">
+        <div class="education-disclaimer-card" role="note" aria-label="Penafian Medis Resmi">
             <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
-                <i class="fas fa-notes-medical" style="color: var(--primary); font-size: 1.125rem; margin-top: 0.15rem;" aria-hidden="true"></i>
-                <div style="font-size: 0.8125rem; color: var(--text-body); line-height: 1.5;">
-                    <strong style="color: var(--primary-deep);">Penafian Medis:</strong> Seluruh informasi dan artikel edukasi dalam TB Care disusun sebagai referensi literasi pendukung dan tidak menggantikan konsultasi, diagnosis, maupun keputusan klinis dokter serta tenaga kesehatan di fasilitas pelayanan kesehatan.
+                <i class="fas fa-notes-medical" style="color: var(--status-warning); font-size: 1.125rem; margin-top: 0.15rem;" aria-hidden="true"></i>
+                <div style="font-size: 0.8125rem; color: #78350F; line-height: 1.55;">
+                    <strong style="color: #78350F;">Penafian Medis Resmi:</strong> Seluruh informasi dan artikel edukasi pada halaman ini bersifat informasi umum untuk literasi kesehatan. Konten ini <strong>tidak menggantikan</strong> konsultasi, diagnosis laboratorium, penetapan regimen obat, maupun keputusan medis dokter di fasilitas pelayanan kesehatan. Jangan menghentikan atau mengubah dosis obat tanpa persetujuan dokter.
                 </div>
             </div>
         </div>

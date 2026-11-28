@@ -39,12 +39,10 @@
         <div class="navbar-actions">
             @auth
                 <a href="{{ route('dashboard') }}" class="btn-landing btn-landing-primary">
-                    <i class="fas fa-th-large" aria-hidden="true"></i>
                     <span>Buka Dashboard</span>
                 </a>
             @else
                 <a href="{{ route('login') }}" class="btn-landing btn-landing-primary">
-                    <i class="fas fa-sign-in-alt" aria-hidden="true"></i>
                     <span>Masuk ke TB Care</span>
                 </a>
             @endauth

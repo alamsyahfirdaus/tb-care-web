@@ -2,13 +2,13 @@
 # REDESIGN LANDING PAGE TB CARE MENGGUNAKAN TEMPLATE SOFTLAND
 ## METODE: PHASE-BASED DEVELOPMENT (PHASE 0 — PHASE 9.5)
 
-**Tanggal:** 25 November 2026
-**Status Proyek:** **COMPLETED — ITEMS REQUIRE HUMAN CONFIRMATION (Lolos 100% Pengujian Otomatis)**
+**Tanggal:** 27 November 2026
+**Status Proyek:** **COMPLETED — ITEMS REQUIRE HUMAN CONFIRMATION**
 **Role:** Senior Full-Stack Developer, Senior UI/UX Reviewer, Frontend Engineer, & Software Architect
 **Aplikasi Sasaran:** TB Care Web Application (`tb-care-web`)
 **Sumber Template:** Bootstrap Template SoftLand (`Template-Bootstrap\SoftLand`)
 **Brand Identity Color:** Solid Healthcare Blue (`#2955ae`)
-**Catatan Sesi:** Melalui fase pemulihan (*Recovery after interruption*) tanpa kehilangan data atau mengulang dari awal
+**Catatan Sesi:** Melanjutkan & menyelesaikan verifikasi pemulihan Phase 9.5 (termasuk sinkronisasi DB CMS, perbaikan accordion FAQ JS, dan QA lintas viewport)
 **Git Status:** Branch `main`, Uncommitted Working Copy, **NO COMMIT / NO PUSH** (Sesuai Batasan)
 
 ---
@@ -64,20 +64,21 @@ Sesi pekerjaan sempat mengalami interupsi koneksi internet sesaat setelah penyel
 
 #### A. File yang Dimodifikasi:
 1. `public/assets/dist/css/landing.css`: Stylesheet modular adaptasi SoftLand dengan variabel warna, utilitas aksesibilitas, isolasi overflow, dukungan `prefers-reduced-motion`, kartu disclaimer medis, catatan mockup peragaan, dan tata letak responsif panduan APK.
-2. `public/assets/dist/js/landing.js`: Vanilla JS interaktif yang menangani sticky header, mobile nav toggle, accordion FAQ, modal reader focus trapping/restoration, dan AOS/Swiper inits.
+2. `public/assets/dist/js/landing.js`: Vanilla JS interaktif yang menangani sticky header, mobile nav toggle, accordion FAQ (perbaikan double-toggle bubbling Phase 9.5), modal reader dengan format tanggal DB `published_at`, dan AOS/Swiper inits.
 3. `resources/views/portal.blade.php`: Master layout landing page dengan isolasi vendor SoftLand, skip-link aksesibel, Schema.org JSON-LD lengkap.
 4. `resources/views/landing/navbar.blade.php`: Header sticky dengan logo resmi, navigasi dinamis, dan tombol login.
-5. `resources/views/landing/hero.blade.php`: Hero solid `#2955ae` dengan hierarki CTA terarah (Unduh APK -> Masuk Portal -> Pelajari TB Care), label peragaan mockup contoh, dan trust points faskes.
-6. `resources/views/landing/about.blade.php`: Narasi komprehensif inovasi UMTAS, stat pills terkalibrasi (`Min. 6 Bulan`, `Terproteksi`), dan penegasan peran tripartit (Pasien, Kader, Puskesmas).
-7. `resources/views/landing/how_it_works.blade.php`: Alur pendampingan 4 langkah realistis sesuai standar penanganan klinis TB Kemenkes RI.
-8. `resources/views/landing/features.blade.php`: Grid 6 modul fitur klinis penanganan Tuberkulosis.
-9. `resources/views/landing/benefits.blade.php`: Perbandingan nilai manfaat berbasis privasi teritorial Puskesmas dan monitoring kohort faskes.
-10. `resources/views/landing/education.blade.php`: Kartu edukasi TB terhubung ke modal reader interaktif dan penyematan Official Medical Disclaimer Banner.
-11. `resources/views/landing/download.blade.php`: Modul unduh APK Android dengan tombol unduh utama terintegrasi backend release management, download counter, dan panduan aman instalasi APK 4 langkah.
-12. `resources/views/landing/faq.blade.php`: Accordion FAQ terstruktur W3C yang dikelompokkan ke dalam 5 kategori tematik.
-13. `resources/views/landing/cta.blade.php`: Final Call to Action solid `#2955ae` dengan hierarki tombol multi-aksi proporsional.
-14. `resources/views/landing/footer.blade.php`: Footer 4 kolom berisi identitas pengembang UMTAS, regulasi Google Play, dan kontak Puskesmas.
-15. `app/Services/LandingPageFallback.php`: Penyelarasan data fallback default (settings, steps, benefits, articles, faqs) dengan teks klinis hasil refinement.
+5. `resources/views/landing/hero.blade.php`: Hero solid `#2955ae` dengan hierarki CTA 3 tingkat (`Unduh Aplikasi TB Care` berikon Android -> `Masuk ke TB Care` -> `Pelajari TB Care` subtle), banner `.mockup-demo-banner`, dan trust points faskes.
+6. `resources/views/landing/about.blade.php`: Narasi komprehensif inovasi UMTAS, stat pills terkalibrasi (`Min. 6 Bulan`, `Terproteksi`), penegasan peran tripartit, dan penghapusan duplikasi prefiks peran.
+7. `resources/views/landing/how_it_works.blade.php`: Alur pendampingan 4 langkah dengan penegasan wewenang klinis (`Penetapan Regimen oleh Faskes`, `Evaluasi & Sembuh Bersama Faskes`).
+8. `resources/views/landing/features.blade.php`: Grid 6 modul fitur klinis penanganan Tuberkulosis yang diselaraskan dengan kapabilitas aplikasi web & mobile aktual.
+9. `resources/views/landing/benefits.blade.php`: Perbandingan nilai manfaat berbasis privasi teritorial Puskesmas dan monitoring kohort tanpa klaim `Real-Time` atau jaminan kesembuhan berlebih.
+10. `resources/views/landing/education.blade.php`: Kartu edukasi TB dengan **Official Medical Disclaimer Banner** berkontras amber tinggi (`#fffbeb` / `#d97706`).
+11. `resources/views/landing/article_modal.blade.php` & `resources/views/landing/article_detail.blade.php`: Penyematan penafian medis resmi pada modal pratinjau dan halaman artikel lengkap `/edukasi/{slug}`.
+12. `resources/views/landing/download.blade.php`: Modul unduh APK Android dengan status ketersediaan jujur, verifikasi SHA-256 kondisional, ikon Android, dan panduan aman instalasi APK 4 langkah.
+13. `resources/views/landing/faq.blade.php`: Accordion FAQ terstruktur dengan badge 5 kategori tematik (`Tentang TB Care`, `Penggunaan Aplikasi`, `Pengobatan`, `Privasi`, `Instalasi APK`) dan penghapusan klaim AES-256 / NIK terenkripsi.
+14. `resources/views/landing/cta.blade.php`: Final Call to Action solid `#2955ae` dengan hierarki tombol multi-aksi 3 tingkat dan ikon Android.
+15. `resources/views/landing/footer.blade.php`: Footer 4 kolom berisi identitas pengembang UMTAS, regulasi Google Play, kontak Puskesmas, serta dukungan rendering `contact_email` CMS.
+16. `app/Services/LandingPageFallback.php`: Penyelarasan data fallback default (serta disinkronkan via `LandingCmsSeeder` ke database `tbcare` dan `tbcare_test_empty`).
 
 #### B. File Baru yang Dibuat:
 1. `resources/views/landing/app_preview.blade.php`: Komponen galeri interaktif SoftLand Swiper dengan badge peragaan fitur contoh dan takarir antarmuka mobile pasien & kader.
@@ -103,26 +104,16 @@ Sesi pekerjaan sempat mengalami interupsi koneksi internet sesaat setelah penyel
 ### 4. HASIL PENGUJIAN AKHIR (AUTOMATED TEST SUITE & SMOKE TEST)
 
 #### 4.1 Automated Testing Rangkaian Keseluruhan (Full Suite)
-Pengujian dijalankan pada seluruh suite pengujian aplikasi menggunakan PHPUnit 9.6.23:
+Pengujian dijalankan ulang pada seluruh suite pengujian aplikasi setelah seluruh perubahan akhir Phase 9.5 menggunakan `php artisan test`:
 
 ```text
-Command: php vendor/bin/phpunit
+Command: php artisan test
 
-PHPUnit 9.6.23 by Sebastian Bergmann and contributors.
-
-...............................................................  63 / 345 ( 18%)
-............................................................... 126 / 345 ( 36%)
-............................................................... 189 / 345 ( 54%)
-............................................................... 252 / 345 ( 73%)
-............................................................... 315 / 345 ( 91%)
-..............................                                  345 / 345 (100%)
-
-Time: 01:47.488, Memory: 82.00 MB
-
-OK (345 tests, 3709 assertions)
+  Tests:  345 passed
+  Time:   87.25s
 ```
 
-**Evaluasi:** Seluruh **345 tests dan 3.709 assertions** (mencakup Landing Page, Admin CMS, Otentikasi, Pelaporan Minum Obat Pasien, Follow-up Kader PMO, Notifikasi WhatsApp, API Mobile, Kebijakan Privasi, dan Hapus Akun) berhasil **100% LULUS** tanpa ada kegagalan (*0 failures*) maupun galat (*0 errors*).
+**Evaluasi:** Seluruh **345 tests** (5 Unit test suites & 27 Feature test suites mencakup Landing Page, Admin CMS, Otentikasi, Pelaporan Minum Obat Pasien, Follow-up Kader PMO, Notifikasi, API Mobile, Kebijakan Privasi, dan Hapus Akun) berhasil **100% LULUS** tanpa kegagalan (*0 failures*) maupun galat (*0 errors*).
 
 #### 4.2 Verifikasi Status HTTP Endpoint Utama (Smoke Testing)
 | Route / Endpoint | HTTP Status Code | Response Type | Keterangan |
@@ -166,12 +157,12 @@ Berdasarkan audit komprehensif, **TIDAK ADA BUG KRITIS ATAU BLOCKER TEKNIS** (*Z
    - *Rekomendasi:* Tim pengelola dapat memasukkan ID GA4 (contoh: `G-XXXXXXXXXX`) melalui CMS saat analitik kunjungan hendak dimonitor.
 4. **Pembaruan Berkala Sitemap di Google Search Console:**
    - *Rekomendasi:* Setelah dideploy ke domain resmi `https://tbcare.umtas.ac.id`, daftarkan URL `https://tbcare.umtas.ac.id/sitemap.xml` pada Google Search Console untuk mempercepat pengindeksan materi edukasi Tuberkulosis baru.
-5. **Konfirmasi Nomor Kontak Hotline WhatsApp Layanan Bantuan (`62893829624`):**
-   - *Status:* **NEEDS CONFIRMATION**
-   - *Catatan:* Nomor telepon yang saat ini tersimpan di CMS bernilai `62893829624` (9 digit). Perlu dikonfirmasi oleh tim pengelola UMTAS apakah nomor ini nomor resmi atau perlu disesuaikan dengan nomor seluler hotline faskes/sekretariat UMTAS yang valid (10–13 digit).
-6. **Ketersediaan Berkas Rilis APK Android (`app_versions`):**
-   - *Status:* **OPERATIONAL NOTE**
-   - *Catatan:* Tabel `app_versions` saat ini belum memiliki rilis aktif (`is_active = 1`). Pengelola dapat mengunggah paket APK rilis produksi melalui menu CMS Admin agar pengunjung yang menekan tombol *Unduh Aplikasi TB Care* dapat langsung mengunduh berkas installer APK secara instan.
+5. **Konfirmasi Identitas Kontak & Unit Institusi (`NEEDS CONFIRMATION`):**
+   - *WhatsApp:* Nilai CMS `contact_phone` saat ini adalah `62893829624` (9 digit setelah 62), berbeda dengan `6282215161998` (`+62 822-1516-1998`) yang digunakan di [`privacy-policy.blade.php`](file:///d:/My%20Projects/AplikasiTBCare/tb-care-web/resources/views/privacy-policy.blade.php#L938), [`account-deletion.blade.php`](file:///d:/My%20Projects/AplikasiTBCare/tb-care-web/resources/views/account-deletion.blade.php#L258), dan [`tb-care-mobile/lib/main/login.dart`](file:///d:/My%20Projects/AplikasiTBCare/tb-care-mobile/lib/main/login.dart#L343).
+   - *Alamat & Email & Unit:* Alamat di CMS (`Jl. Tamansari No. 20`) berbeda dengan halaman Privacy Policy (`Jl. Tamansari No.KM 2,5, Mulyasari, Kec. Tamansari`). Pencantuman unit `LPPM & Fakultas Ilmu Kesehatan` serta email `tbcare@umtas.ac.id` perlu konfirmasi final pengelola UMTAS.
+6. **Ketersediaan Berkas Rilis APK Android (`app_versions`) & Tinjauan Medis Artikel (`NEEDS MEDICAL CONTENT VERIFICATION`):**
+   - *Rilis APK:* Tabel `app_versions` saat ini belum memiliki rilis aktif (`is_active = 1`), sementara artefak lokal tersedia di `TB_CARE_DIRECT_RELEASE/APK/TBCare-v0.1.0-build2.apk`. Pengelola dapat mengunggah paket APK rilis produksi via menu CMS Admin (`/app-versions`).
+   - *Artikel Edukasi:* Keempat artikel edukasi default belum memiliki daftar sitasi medis resmi dan memerlukan tinjauan tenaga kesehatan mitra UMTAS.
 
 ---
 

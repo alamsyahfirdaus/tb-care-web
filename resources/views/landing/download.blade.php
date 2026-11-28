@@ -2,10 +2,6 @@
 <section id="download" class="landing-section" aria-labelledby="downloadTitle">
     <div class="landing-container">
         <div class="section-header" data-aos="fade-up">
-            <div class="section-badge">
-                <i class="fab fa-android" aria-hidden="true"></i>
-                <span>Aplikasi Mobile TB Care</span>
-            </div>
             <h2 id="downloadTitle" class="section-title">
                 {{ $settings['download_headline'] ?? 'Akses TB Care Melalui Aplikasi Android' }}
             </h2>
@@ -28,55 +24,59 @@
                             </div>
                         </div>
 
-                        @if(!empty($latestRelease))
+                        @if(!empty($latestRelease) && $latestRelease->isAvailable())
                             <!-- Metadata Rilis Versi Aktif -->
                             <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
                                 <span style="background-color: var(--status-success-bg); color: var(--status-success); padding: 0.25rem 0.65rem; border-radius: var(--radius-sm); font-size: 0.75rem; font-weight: 700;">
-                                    <i class="fas fa-tag mr-1" style="margin-right: 0.25rem;"></i> Versi {{ $latestRelease->version_name }} (Build {{ $latestRelease->version_code }})
+                                    <i class="fas fa-tag mr-1" style="margin-right: 0.25rem;" aria-hidden="true"></i> Versi {{ $latestRelease->version_name }} (Build {{ $latestRelease->version_code }})
                                 </span>
                                 @if($latestRelease->formatted_file_size !== '-')
                                     <span style="background-color: var(--primary-light); color: var(--primary); padding: 0.25rem 0.65rem; border-radius: var(--radius-sm); font-size: 0.75rem; font-weight: 700;">
-                                        <i class="fas fa-file-archive mr-1" style="margin-right: 0.25rem;"></i> {{ $latestRelease->formatted_file_size }}
+                                        <i class="fas fa-file-archive mr-1" style="margin-right: 0.25rem;" aria-hidden="true"></i> {{ $latestRelease->formatted_file_size }}
                                     </span>
                                 @endif
                                 <span style="background-color: var(--bg-section-alt); border: 1px solid var(--border-color); color: var(--text-secondary); padding: 0.25rem 0.65rem; border-radius: var(--radius-sm); font-size: 0.75rem;">
-                                    <i class="fas fa-mobile-alt mr-1" style="margin-right: 0.25rem;"></i> {{ $latestRelease->min_android_version ?? 'Android 7.0+' }}
+                                    <i class="fas fa-mobile-alt mr-1" style="margin-right: 0.25rem;" aria-hidden="true"></i> {{ $latestRelease->min_android_version ?? 'Android 7.0+' }}
                                 </span>
                                 <span style="background-color: var(--bg-section-alt); border: 1px solid var(--border-color); color: var(--text-secondary); padding: 0.25rem 0.65rem; border-radius: var(--radius-sm); font-size: 0.75rem;">
-                                    <i class="fas fa-calendar-alt mr-1" style="margin-right: 0.25rem;"></i> {{ $latestRelease->formatted_release_date }}
+                                    <i class="fas fa-calendar-alt mr-1" style="margin-right: 0.25rem;" aria-hidden="true"></i> {{ $latestRelease->formatted_release_date }}
                                 </span>
                             </div>
 
                             @if(!empty($latestRelease->release_notes))
                                 <div style="background-color: var(--bg-section-alt); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 0.75rem 1rem; font-size: 0.8125rem; color: var(--text-secondary); margin-bottom: 1rem;">
-                                    <strong><i class="fas fa-bullhorn mr-1 text-primary" style="color: var(--primary); margin-right: 0.25rem;"></i> Catatan Rilis:</strong>
+                                    <strong><i class="fas fa-bullhorn mr-1 text-primary" style="color: var(--primary); margin-right: 0.25rem;" aria-hidden="true"></i> Catatan Rilis:</strong>
                                     <div style="margin-top: 0.25rem;">{!! nl2br(e($latestRelease->release_notes)) !!}</div>
                                 </div>
                             @endif
+
+                            @if(!empty($latestRelease->sha256_checksum))
+                                <p style="font-size: 0.8125rem; color: var(--text-secondary); margin-bottom: 0;">
+                                    <i class="fas fa-shield-alt mr-1" style="color: var(--status-success); margin-right: 0.25rem;" aria-hidden="true"></i> Integritas berkas rilis dapat diverifikasi dengan nilai checksum SHA-256 resmi berikut:
+                                    <span class="d-block text-xs font-mono text-muted mt-1" style="font-size: 0.6875rem; font-family: monospace; word-break: break-all; color: var(--text-secondary); display: block; margin-top: 0.25rem;">
+                                        SHA-256: {{ $latestRelease->sha256_checksum }}
+                                    </span>
+                                </p>
+                            @endif
                         @else
-                            <div style="background-color: var(--bg-section-alt); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 0.75rem 1rem; font-size: 0.8125rem; color: var(--text-secondary); margin-bottom: 1rem;">
-                                <i class="fas fa-info-circle mr-1 text-primary" style="color: var(--primary); margin-right: 0.25rem;"></i>
-                                Paket rilis APK terbaru dikelola langsung oleh Administrator melalui sistem TB Care Web.
+                            <div style="background-color: var(--status-warning-bg); border: 1px solid #FDE68A; border-radius: var(--radius-sm); padding: 0.85rem 1rem; font-size: 0.8125rem; color: #78350F; margin-bottom: 0.5rem;">
+                                <i class="fas fa-info-circle mr-1" style="color: var(--status-warning); margin-right: 0.25rem;" aria-hidden="true"></i>
+                                Berkas APK rilis aktif belum dipublikasikan di portal saat ini. Apabila Anda membutuhkan aplikasi segera, silakan hubungi petugas Puskesmas pembina atau Administrator TB Care.
                             </div>
                         @endif
-
-                        <p style="font-size: 0.8125rem; color: var(--text-secondary); margin-bottom: 0;">
-                            <i class="fas fa-shield-alt mr-1" style="color: var(--status-success); margin-right: 0.25rem;"></i> Integritas berkas diverifikasi melalui sistem hash SHA-256 resmi UMTAS.
-                            @if(!empty($latestRelease->sha256_checksum))
-                                <span class="d-block text-xs font-mono text-muted mt-1" style="font-size: 0.6875rem; font-family: monospace; word-break: break-all; color: var(--text-muted); display: block; margin-top: 0.25rem;">
-                                    SHA-256: {{ $latestRelease->sha256_checksum }}
-                                </span>
-                            @endif
-                        </p>
                     </div>
 
                     <div class="col-lg-5" style="flex: 1 1 240px; padding: 0.5rem; text-align: center;">
-                        <a href="{{ route('landing.download_android') }}" class="btn-landing btn-landing-primary w-100 py-3 shadow-sm" style="width: 100%; padding: 0.875rem 1.25rem; font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem;" data-analytics="android-download" data-analytics-name="Download APK Section" @if(!empty($latestRelease)) data-analytics-version="{{ $latestRelease->version_name }}" @endif>
-                            <i class="fab fa-google-play fa-lg" aria-hidden="true"></i>
+                        <a href="{{ route('landing.download_android') }}" class="btn-landing btn-landing-primary w-100 py-3 shadow-sm" style="width: 100%; padding: 0.875rem 1.25rem; font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem;" data-analytics="android-download" data-analytics-name="Download APK Section" @if(!empty($latestRelease) && $latestRelease->isAvailable()) data-analytics-version="{{ $latestRelease->version_name }}" @endif>
+                            <i class="fab fa-android fa-lg" aria-hidden="true"></i>
                             <span>{{ $settings['download_cta_label'] ?? 'Unduh Aplikasi TB Care' }}</span>
                         </a>
-                        <small style="color: var(--text-muted); display: block; font-size: 0.75rem; margin-top: 0.5rem;">
-                            Format paket instalasi Android (.APK) resmi untuk pasien dan kader kesehatan.
+                        <small style="color: var(--text-secondary); display: block; font-size: 0.75rem; margin-top: 0.5rem;">
+                            @if(!empty($latestRelease) && $latestRelease->isAvailable())
+                                Format paket instalasi Android (.APK) resmi untuk pasien dan kader kesehatan.
+                            @else
+                                Distribusi langsung berkas Android (.APK) &mdash; klik untuk memeriksa ketersediaan rilis terbaru.
+                            @endif
                         </small>
                     </div>
                 </div>
@@ -105,6 +105,10 @@
                             <p style="font-size: 0.75rem; color: var(--text-secondary); margin: 0.25rem 0 0 0;">Tekan <strong>Instal</strong> dan buka aplikasi TB Care untuk masuk menggunakan akun Anda.</p>
                         </div>
                     </div>
+                    <p style="font-size: 0.75rem; color: var(--text-secondary); margin: 0.75rem 0 0 0;">
+                        <i class="fas fa-lock" style="color: var(--primary); margin-right: 0.25rem;" aria-hidden="true"></i>
+                        Catatan keamanan: Gunakan hanya berkas <code>.apk</code> dari portal resmi ini. Anda tidak perlu menonaktifkan Google Play Protect; setelah pemasangan selesai, Anda dapat menutup kembali izin instalasi pada peramban.
+                    </p>
                 </div>
             </div>
         </div>
