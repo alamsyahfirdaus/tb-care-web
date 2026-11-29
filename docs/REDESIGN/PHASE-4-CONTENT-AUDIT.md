@@ -41,7 +41,7 @@ Tujuan utama audit konten adalah:
 
 | Seksi | Headline Saat Ini | Evaluasi Copywriting | Karakter Bahasa |
 |---|---|---|---|
-| **Navbar** | `TB Care` &bull; `UMTAS Digital Health` | Ringkas, formal, menunjukkan aplikasi di bawah naungan universitas. | Formal & Identitas Jelas |
+| **Navbar** | `TB Care` &bull; `Universitas Muhammadiyah Tasikmalaya` | Ringkas, formal, menunjukkan aplikasi di bawah naungan universitas. | Formal & Identitas Jelas |
 | **Hero** | *Pendamping Pengobatan Tuberkulosis, Lebih Terarah dan Terpantau.* | Tegas, realistis, berfokus pada pendampingan (bukan klaim penyembuhan otomatis). | Positif & Bertanggung Jawab |
 | **About** | *Mengenal TB Care* | Mengajak masyarakat dan pasien mengenal esensi platform secara terbuka. | Komunikatif & Empatis |
 | **How It Works** | *Bagaimana TB Care Membantu?* | Pertanyaan langsung yang dijawab melalui 4 tahapan praktis yang tidak membingungkan. | Solutif & Terarah |

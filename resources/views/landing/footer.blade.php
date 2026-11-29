@@ -15,10 +15,10 @@
                 <p class="footer-brand-desc">
                     {{ $settings['short_description'] ?? 'Sistem informasi dan pendampingan pengobatan Tuberkulosis terintegrasi. Inovasi teknologi kesehatan persembahan Universitas Muhammadiyah Tasikmalaya (UMTAS) untuk mendukung percepatan eliminasi TB.' }}
                 </p>
-                <div class="footer-contact-item">
+                {{-- <div class="footer-contact-item">
                     <i class="fas fa-university footer-contact-icon" aria-hidden="true"></i>
                     <span>LPPM &amp; Fakultas Ilmu Kesehatan, UMTAS</span>
-                </div>
+                </div> --}}
             </div>
 
             <!-- Tautan Navigasi Cepat -->

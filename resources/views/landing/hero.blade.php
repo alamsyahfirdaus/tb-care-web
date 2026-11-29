@@ -10,8 +10,6 @@
         <div class="hero-grid">
             <!-- Left Hero Content -->
             <div class="hero-content" data-aos="fade-up" data-aos-delay="100">
-                <p class="hero-eyebrow">{{ $settings['hero_badge'] ?? 'Inisiatif Kesehatan Digital — UMTAS Tasikmalaya' }}</p>
-
                 <h1 id="heroHeadline" class="hero-title">
                     {{ $settings['hero_title'] ?? 'Pendamping Pengobatan Tuberkulosis, Lebih Terarah dan Terpantau.' }}
                 </h1>

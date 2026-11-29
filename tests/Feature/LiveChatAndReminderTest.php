@@ -223,16 +223,32 @@ class LiveChatAndReminderTest extends TestCase
 
         // 2. Send image message
         $imageFile = UploadedFile::fake()->image('sputum_result.jpg', 600, 600);
-        $imageRes = $this->actingAs($patientUser, 'sanctum')
-            ->post("/api/conversations/{$conversation->id}/messages", [
-                'message' => 'Foto hasil lab',
-                'image'   => $imageFile,
-            ]);
+        $uploadedChatImagePath = null;
 
-        $imageRes->assertStatus(201)
-            ->assertJsonPath('data.message_type', 'image');
+        try {
+            $imageRes = $this->actingAs($patientUser, 'sanctum')
+                ->post("/api/conversations/{$conversation->id}/messages", [
+                    'message' => 'Foto hasil lab',
+                    'image'   => $imageFile,
+                ]);
 
-        $this->assertNotNull($imageRes->json('data.attachment_url'));
+            $attachmentUrl = $imageRes->json('data.attachment_url');
+            if ($attachmentUrl) {
+                $fileName = basename((string) parse_url($attachmentUrl, PHP_URL_PATH));
+                if ($fileName) {
+                    $uploadedChatImagePath = public_path('images/' . $fileName);
+                }
+            }
+
+            $imageRes->assertStatus(201)
+                ->assertJsonPath('data.message_type', 'image');
+
+            $this->assertNotNull($attachmentUrl);
+        } finally {
+            if ($uploadedChatImagePath && file_exists($uploadedChatImagePath)) {
+                @unlink($uploadedChatImagePath);
+            }
+        }
     }
 
     /**

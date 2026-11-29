@@ -11,12 +11,13 @@ class EducationNotificationTest extends TestCase
 {
     private function createOfficerUser(): User
     {
-        $rand = rand(10000, 99999);
+        $suffix = bin2hex(random_bytes(4));
+        $digits = (string) mt_rand(10000000, 99999999);
         return User::create([
-            'name'         => 'Petugas ' . $rand,
-            'username'     => 'officer_' . $rand,
-            'email'        => 'officer_' . $rand . '@tbcare.id',
-            'phone'        => '0813' . $rand . rand(100, 999),
+            'name'         => 'Petugas ' . $suffix,
+            'username'     => 'officer_' . $suffix,
+            'email'        => 'officer_' . $suffix . '@tbcare.id',
+            'phone'        => '0813' . $digits,
             'password'     => bcrypt('password123'),
             'user_type_id' => 3, // Petugas PJTB
             'is_active'    => true,
@@ -25,15 +26,16 @@ class EducationNotificationTest extends TestCase
 
     private function createPatientWithFcm(): User
     {
-        $rand = rand(10000, 99999);
+        $suffix = bin2hex(random_bytes(4));
+        $digits = (string) mt_rand(10000000, 99999999);
         return User::create([
-            'name'         => 'Pasien FCM ' . $rand,
-            'username'     => 'pasien_' . $rand,
-            'email'        => 'pasien_' . $rand . '@tbcare.id',
-            'phone'        => '0812' . $rand . rand(100, 999),
+            'name'         => 'Pasien FCM ' . $suffix,
+            'username'     => 'pasien_' . $suffix,
+            'email'        => 'pasien_' . $suffix . '@tbcare.id',
+            'phone'        => '0812' . $digits,
             'password'     => bcrypt('password123'),
             'user_type_id' => 2, // Pasien
-            'fcm_token'    => 'fcm_test_token_' . $rand,
+            'fcm_token'    => 'fcm_test_token_' . $suffix,
             'is_active'    => true,
         ]);
     }

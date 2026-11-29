@@ -30,7 +30,7 @@
                         <div class="col-md-6 form-group">
                             <label class="font-weight-bold">Tagline Singkat</label>
                             <input type="text" name="tagline" class="form-control @error('tagline') is-invalid @enderror"
-                                   value="{{ old('tagline', $settings['tagline'] ?? 'UMTAS Digital Health') }}">
+                                   value="{{ old('tagline', $settings['tagline'] ?? 'Universitas Muhammadiyah Tasikmalaya') }}">
                             <small class="text-muted">Sub-teks kecil yang mendampingi logo brand.</small>
                         </div>
                     </div>

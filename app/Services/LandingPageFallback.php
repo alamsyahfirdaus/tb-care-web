@@ -12,7 +12,7 @@ class LandingPageFallback
         return [
             // General & Branding
             'app_name'           => 'TB Care',
-            'tagline'            => 'UMTAS Digital Health',
+            'tagline'            => 'Universitas Muhammadiyah Tasikmalaya',
             'short_description'  => 'Sistem informasi dan pendampingan pengobatan Tuberkulosis terintegrasi persembahan Universitas Muhammadiyah Tasikmalaya.',
             'logo_url'           => null,
             'favicon_url'        => null,

@@ -214,7 +214,7 @@ Setiap tombol dirancang untuk memiliki target sentuh minimal **44px $\times$ 44p
 ```
 +----------------------------------------------------------------------------------+
 | [Logo TB Care]  TB Care                        Beranda  Tentang  Fitur  ... [Masuk]|
-|                 UMTAS Digital Health                                             |
+|                 Universitas Muhammadiyah Tasikmalaya                                             |
 +----------------------------------------------------------------------------------+
 ```
 
@@ -222,7 +222,7 @@ Setiap tombol dirancang untuk memiliki target sentuh minimal **44px $\times$ 44p
 - **Tinggi Tetap:** `76px` pada desktop, `64px` pada mobile.
 - **Status Awal (Top):** Background putih bersih `#ffffff` atau transparan dengan border bawah tipis `1px solid rgba(226, 232, 240, 0.8)`.
 - **Status Scroll (`.scrolled`):** Background putih pekat `#ffffff` dengan bayangan sangat lembut `box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05)`.
-- **Logo TB Care:** Tinggi gambar `42px` di desktop (`36px` di mobile), disertai teks nama aplikasi `TB Care` (weight 700) dan teks afiliasi `UMTAS Digital Health` (weight 500, warna slate-500).
+- **Logo TB Care:** Tinggi gambar `42px` di desktop (`36px` di mobile), disertai teks nama aplikasi `TB Care` (weight 700) dan teks afiliasi `Universitas Muhammadiyah Tasikmalaya` (weight 500, warna slate-500).
 - **Tautan Menu Desktop:** Teks `0.9375rem` (15px), warna `#334155`, hover `#2955ae`, dan garis indikator aktif di bawah teks.
 - **Navigasi Mobile:** Tombol toggle hamburger minimalis, saat dibuka menampilkan panel navigasi yang bersih dengan link berjarak lega ($\ge 48\text{px}$) sehingga mudah ditekan tanpa salah sentuh.
 

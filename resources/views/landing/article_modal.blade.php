@@ -4,7 +4,7 @@
         <!-- Modal Header -->
         <div class="article-modal-header">
             <div>
-                <span class="badge badge-primary px-2 py-1 text-xs mb-1" id="modalArticleCategory">Edukasi TB</span>
+                <span class="edu-tag" id="modalArticleCategory">Edukasi TB</span>
                 <h3 class="article-modal-title" id="modalArticleTitle">Judul Materi Edukasi</h3>
             </div>
             <button type="button" class="btn-close-modal" data-close-modal aria-label="Tutup jendela artikel">

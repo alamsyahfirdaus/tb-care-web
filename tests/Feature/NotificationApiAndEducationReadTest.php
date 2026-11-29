@@ -353,22 +353,33 @@ class NotificationApiAndEducationReadTest extends TestCase
 
         // Pasien upload bukti minum obat hari ini
         $testImage = UploadedFile::fake()->image('bukti_obat.jpg', 600, 600);
+        $uploadedPhotoPath = null;
 
-        $resSubmit = $this->actingAs($patientUser, 'sanctum')->postJson('/api/treatments/proof', [
-            'patient_treatment_id' => $treatment->id,
-            'photo'                => $testImage,
-            'notes'                => 'Minum obat tepat waktu pagi ini.',
-        ]);
-        $resSubmit->assertStatus(201);
+        try {
+            $resSubmit = $this->actingAs($patientUser, 'sanctum')->postJson('/api/treatments/proof', [
+                'patient_treatment_id' => $treatment->id,
+                'photo'                => $testImage,
+                'notes'                => 'Minum obat tepat waktu pagi ini.',
+            ]);
+            $photoName = $resSubmit->json('data.photo');
+            if (is_string($photoName) && $photoName !== '') {
+                $uploadedPhotoPath = public_path('images/' . basename($photoName));
+            }
+            $resSubmit->assertStatus(201);
 
-        // Kader binaan menerima notifikasi konfirmasi minum obat
-        $kaderNotifs = $kader->fresh()->notifications;
-        $medNotif = $kaderNotifs->first(function ($n) {
-            return ($n->data['type'] ?? '') === 'medication_logged';
-        });
+            // Kader binaan menerima notifikasi konfirmasi minum obat
+            $kaderNotifs = $kader->fresh()->notifications;
+            $medNotif = $kaderNotifs->first(function ($n) {
+                return ($n->data['type'] ?? '') === 'medication_logged';
+            });
 
-        $this->assertNotNull($medNotif);
-        $this->assertEquals($patient->id, $medNotif->data['patient_id']);
-        $this->assertStringContainsString('telah mencatat minum obat', $medNotif->data['message']);
+            $this->assertNotNull($medNotif);
+            $this->assertEquals($patient->id, $medNotif->data['patient_id']);
+            $this->assertStringContainsString('telah mencatat minum obat', $medNotif->data['message']);
+        } finally {
+            if ($uploadedPhotoPath && file_exists($uploadedPhotoPath)) {
+                @unlink($uploadedPhotoPath);
+            }
+        }
     }
 }

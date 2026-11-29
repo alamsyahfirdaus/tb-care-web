@@ -26,6 +26,29 @@ class MedicationFeaturesIntegrationTest extends TestCase
 {
     use DatabaseTransactions;
 
+    /** @var array<int, string> */
+    protected array $uploadedTestImages = [];
+
+    protected function tearDown(): void
+    {
+        foreach ($this->uploadedTestImages as $path) {
+            if (is_string($path) && file_exists($path)) {
+                @unlink($path);
+            }
+        }
+        $this->uploadedTestImages = [];
+
+        parent::tearDown();
+    }
+
+    protected function trackUploadedPhoto($response): void
+    {
+        $photo = $response->json('data.photo');
+        if (is_string($photo) && $photo !== '') {
+            $this->uploadedTestImages[] = public_path('images/' . basename($photo));
+        }
+    }
+
     protected function setupFullTestEnvironment(int $daysSub = 10)
     {
         // 1. Master Data
@@ -170,6 +193,7 @@ class MedicationFeaturesIntegrationTest extends TestCase
                 'photo'                => $photo,
                 'notes'                => 'Obat diminum setelah sarapan bubur ayam, tanpa ada efek mual.',
             ]);
+        $this->trackUploadedPhoto($response);
 
         $response->assertStatus(201);
         $response->assertJsonPath('data.notes', 'Obat diminum setelah sarapan bubur ayam, tanpa ada efek mual.');
@@ -212,6 +236,7 @@ class MedicationFeaturesIntegrationTest extends TestCase
                 'patient_treatment_id' => $env['treatment']->id,
                 'photo'                => $photo,
             ]);
+        $this->trackUploadedPhoto($response);
 
         $response->assertStatus(201);
         $this->assertDatabaseHas('medication_records', [
@@ -285,6 +310,7 @@ class MedicationFeaturesIntegrationTest extends TestCase
                 'photo'                => $photo1,
                 'notes'                => 'Catatan pertama pagi hari',
             ]);
+        $this->trackUploadedPhoto($response1);
         $response1->assertStatus(201);
 
         // Catatan kedua pada hari yang sama harus ditolak
@@ -387,6 +413,7 @@ class MedicationFeaturesIntegrationTest extends TestCase
                 'photo'                => $photo,
                 'notes'                => 'Minum obat setelah makan malam',
             ]);
+        $this->trackUploadedPhoto($response);
 
         $response->assertStatus(201);
 

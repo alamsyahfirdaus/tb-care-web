@@ -29,7 +29,7 @@ class LandingPageUiTest extends TestCase
 
         // Section 1: Navbar
         $response->assertSee('TB Care');
-        $response->assertSee('UMTAS Digital Health');
+        $response->assertSee('Universitas Muhammadiyah Tasikmalaya');
         $response->assertSee('Masuk ke TB Care');
 
         // Section 2: Hero

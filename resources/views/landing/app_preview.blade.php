@@ -2,20 +2,16 @@
 <section id="preview" class="landing-section app-gallery-section" aria-labelledby="previewTitle">
     <div class="landing-container">
         <div class="section-header" data-aos="fade-up">
-            <div class="section-badge">
-                <i class="fas fa-mobile-alt" aria-hidden="true"></i>
-                <span>Tampilan Aplikasi</span>
-            </div>
             <h2 id="previewTitle" class="section-title">
                 Antarmuka Sederhana, Mudah Digunakan Pasien & Kader
             </h2>
             <p class="section-subtitle">
                 Dirancang khusus dengan prinsip kesederhanaan navigasi dan kontras tinggi untuk memudahkan pasien segala usia dalam mencatat asupan obat harian.
             </p>
-            <div class="mt-2 text-center" style="margin-top: 0.5rem;">
-                <span class="badge" style="background-color: var(--status-warning-bg); border: 1px solid #FDE68A; color: #92400E; font-size: 0.75rem; font-weight: 600; padding: 0.35rem 0.85rem; border-radius: var(--radius-full); display: inline-flex; align-items: center;">
+            <div class="mt-2 text-center" style="margin-top: 0.75rem;">
+                <p class="mockup-demo-banner" style="display: inline-flex; align-items: center; padding: 0.35rem 0.85rem; margin: 0;">
                     <i class="fas fa-info-circle mr-1" style="color: var(--status-warning); margin-right: 0.35rem;" aria-hidden="true"></i> Ilustrasi desain antarmuka menggunakan data contoh (bukan data pasien nyata)
-                </span>
+                </p>
             </div>
         </div>
 

@@ -82,7 +82,7 @@
         .article-page-header {
             padding-top: calc(var(--navbar-height) + 3rem);
             padding-bottom: 2.5rem;
-            background-color: var(--bg-section);
+            background-color: var(--bg-section-alt);
             border-bottom: 1px solid var(--border-color);
         }
         .article-content-wrapper {
@@ -95,7 +95,7 @@
         .article-content-wrapper h4 {
             font-size: 1.25rem;
             font-weight: 700;
-            color: var(--text-main);
+            color: var(--text-heading);
             margin: 2rem 0 0.75rem 0;
         }
         .article-content-wrapper p {
@@ -127,7 +127,7 @@
                 <a href="{{ route('portal') }}#edukasi" class="article-back-link">
                     <i class="fas fa-arrow-left"></i> Kembali ke Beranda TB Care
                 </a>
-                <span class="badge badge-primary px-3 py-1 text-xs mb-2">{{ $article->category }}</span>
+                <span class="edu-tag" style="display: block;">{{ $article->category }}</span>
                 <h1 class="section-title" style="font-size: 2.5rem; margin-bottom: 1rem;">
                     {{ $article->title }}
                 </h1>
@@ -143,7 +143,7 @@
     <main class="landing-container">
         <article class="article-content-wrapper">
             @if(!empty($article->excerpt))
-                <div class="p-4 mb-4 rounded" style="background-color: var(--primary-light); border-left: 4px solid var(--primary); font-weight: 500; color: var(--primary-dark);">
+                <div class="p-4 mb-4 rounded" style="padding: 1rem 1.25rem; margin-bottom: 1.5rem; border-radius: var(--radius-sm); background-color: var(--primary-light); border-left: 4px solid var(--primary); font-weight: 500; color: var(--primary-dark);">
                     {{ $article->excerpt }}
                 </div>
             @endif
@@ -166,14 +166,14 @@
                 <strong>Penafian Medis:</strong> Materi edukasi ini disediakan sebagai informasi kesehatan umum dan tidak menggantikan konsultasi langsung, pemeriksaan dahak/klinis, maupun penetapan pengobatan oleh dokter di Puskesmas atau rumah sakit. Jangan menghentikan atau mengubah obat tanpa arahan dokter.
             </div>
 
-            <hr class="my-5" style="border-top: 1px solid var(--border-color);">
+            <hr class="my-5" style="border: 0; border-top: 1px solid var(--border-color); margin: 2.5rem 0;">
 
-            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
                 <a href="{{ route('portal') }}#edukasi" class="btn-landing btn-landing-outline">
-                    <i class="fas fa-arrow-left"></i> Lihat Artikel Lainnya
+                    <i class="fas fa-arrow-left" aria-hidden="true"></i> Lihat Artikel Lainnya
                 </a>
                 <a href="{{ route('portal') }}" class="btn-landing btn-landing-primary">
-                    <i class="fas fa-home"></i> Beranda TB Care
+                    <i class="fas fa-home" aria-hidden="true"></i> Beranda TB Care
                 </a>
             </div>
         </article>

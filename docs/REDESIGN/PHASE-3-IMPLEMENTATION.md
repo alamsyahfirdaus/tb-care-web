@@ -54,7 +54,7 @@ Menggabungkan fungsionalitas interaktif:
 
 ### 2.4 Modul View Komponen (`resources/views/landing/` & `portal.blade.php`)
 1. **Navbar (`navbar.blade.php`):**
-   - Header sticky SoftLand dengan logo resmi TB Care, subtitle `UMTAS Digital Health`.
+   - Header sticky SoftLand dengan logo resmi TB Care, subtitle `Universitas Muhammadiyah Tasikmalaya`.
    - Perulangan dinamis dari `$navItems`.
    - Tombol aksi kondisional: `@auth` $\rightarrow$ "Buka Dashboard" (`route('dashboard')`), `@else` $\rightarrow$ "Masuk ke TB Care" (`route('login')`).
 2. **Hero Section (`hero.blade.php`):**

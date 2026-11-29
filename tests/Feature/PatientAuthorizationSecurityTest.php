@@ -260,21 +260,32 @@ class PatientAuthorizationSecurityTest extends TestCase
     {
         $env = $this->setupPatientEnvironment();
         $photo = UploadedFile::fake()->image('bukti_obat.jpg');
+        $uploadedPhotoPath = null;
 
-        $response = $this->actingAs($env['patientUser'], 'sanctum')
-            ->postJson('/api/treatments/proof', [
+        try {
+            $response = $this->actingAs($env['patientUser'], 'sanctum')
+                ->postJson('/api/treatments/proof', [
+                    'patient_treatment_id' => $env['treatment']->id,
+                    'photo'                => $photo,
+                    'notes'                => 'Diminum pukul 08:00 tepat',
+                ]);
+            $photoName = $response->json('data.photo');
+            if (is_string($photoName) && $photoName !== '') {
+                $uploadedPhotoPath = public_path('images/' . basename($photoName));
+            }
+
+            $response->assertStatus(201);
+            $this->assertDatabaseHas('medication_records', [
                 'patient_treatment_id' => $env['treatment']->id,
-                'photo'                => $photo,
-                'notes'                => 'Diminum pukul 08:00 tepat',
+                'is_verified'          => 0,
+                'status'               => 'Diminum',
+                'confirmation_source'  => 'patient',
             ]);
-
-        $response->assertStatus(201);
-        $this->assertDatabaseHas('medication_records', [
-            'patient_treatment_id' => $env['treatment']->id,
-            'is_verified'          => 0,
-            'status'               => 'Diminum',
-            'confirmation_source'  => 'patient',
-        ]);
+        } finally {
+            if ($uploadedPhotoPath && file_exists($uploadedPhotoPath)) {
+                @unlink($uploadedPhotoPath);
+            }
+        }
     }
 
     public function test_patient_can_view_screening_history()

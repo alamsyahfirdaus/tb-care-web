@@ -10,7 +10,7 @@
                  height="42">
             <div class="brand-info">
                 <span class="brand-name">{{ $settings['app_name'] ?? 'TB Care' }}</span>
-                <span class="brand-sub">{{ $settings['tagline'] ?? 'UMTAS Digital Health' }}</span>
+                <span class="brand-sub">{{ $settings['tagline'] ?? 'Universitas Muhammadiyah Tasikmalaya' }}</span>
             </div>
         </a>
 
@@ -34,19 +34,6 @@
                 @endforelse
             </ul>
         </nav>
-
-        <!-- Navbar Actions (Login / Dashboard CTA) -->
-        <div class="navbar-actions">
-            @auth
-                <a href="{{ route('dashboard') }}" class="btn-landing btn-landing-primary">
-                    <span>Buka Dashboard</span>
-                </a>
-            @else
-                <a href="{{ route('login') }}" class="btn-landing btn-landing-primary">
-                    <span>Masuk ke TB Care</span>
-                </a>
-            @endauth
-        </div>
 
         <!-- Accessible Mobile Toggle Button -->
         <button type="button" class="mobile-toggle mobile-nav-toggle" id="mobileToggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navbarLinks">

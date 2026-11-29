@@ -26,26 +26,20 @@
 
                         @if(!empty($latestRelease) && $latestRelease->isAvailable())
                             <!-- Metadata Rilis Versi Aktif -->
-                            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
-                                <span style="background-color: var(--status-success-bg); color: var(--status-success); padding: 0.25rem 0.65rem; border-radius: var(--radius-sm); font-size: 0.75rem; font-weight: 700;">
-                                    <i class="fas fa-tag mr-1" style="margin-right: 0.25rem;" aria-hidden="true"></i> Versi {{ $latestRelease->version_name }} (Build {{ $latestRelease->version_code }})
+                            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-bottom: 1rem; font-size: 0.8125rem; color: var(--text-secondary);">
+                                <span style="color: var(--status-success); font-weight: 700;">
+                                    Versi {{ $latestRelease->version_name }} (Build {{ $latestRelease->version_code }})
                                 </span>
                                 @if($latestRelease->formatted_file_size !== '-')
-                                    <span style="background-color: var(--primary-light); color: var(--primary); padding: 0.25rem 0.65rem; border-radius: var(--radius-sm); font-size: 0.75rem; font-weight: 700;">
-                                        <i class="fas fa-file-archive mr-1" style="margin-right: 0.25rem;" aria-hidden="true"></i> {{ $latestRelease->formatted_file_size }}
-                                    </span>
+                                    <span>&bull; {{ $latestRelease->formatted_file_size }}</span>
                                 @endif
-                                <span style="background-color: var(--bg-section-alt); border: 1px solid var(--border-color); color: var(--text-secondary); padding: 0.25rem 0.65rem; border-radius: var(--radius-sm); font-size: 0.75rem;">
-                                    <i class="fas fa-mobile-alt mr-1" style="margin-right: 0.25rem;" aria-hidden="true"></i> {{ $latestRelease->min_android_version ?? 'Android 7.0+' }}
-                                </span>
-                                <span style="background-color: var(--bg-section-alt); border: 1px solid var(--border-color); color: var(--text-secondary); padding: 0.25rem 0.65rem; border-radius: var(--radius-sm); font-size: 0.75rem;">
-                                    <i class="fas fa-calendar-alt mr-1" style="margin-right: 0.25rem;" aria-hidden="true"></i> {{ $latestRelease->formatted_release_date }}
-                                </span>
+                                <span>&bull; {{ $latestRelease->min_android_version ?? 'Android 7.0+' }}</span>
+                                <span>&bull; {{ $latestRelease->formatted_release_date }}</span>
                             </div>
 
                             @if(!empty($latestRelease->release_notes))
                                 <div style="background-color: var(--bg-section-alt); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 0.75rem 1rem; font-size: 0.8125rem; color: var(--text-secondary); margin-bottom: 1rem;">
-                                    <strong><i class="fas fa-bullhorn mr-1 text-primary" style="color: var(--primary); margin-right: 0.25rem;" aria-hidden="true"></i> Catatan Rilis:</strong>
+                                    <strong>Catatan Rilis:</strong>
                                     <div style="margin-top: 0.25rem;">{!! nl2br(e($latestRelease->release_notes)) !!}</div>
                                 </div>
                             @endif
@@ -87,20 +81,20 @@
                         <i class="fas fa-shield-virus text-primary" style="color: var(--primary);" aria-hidden="true"></i>
                         <span>Panduan Pemasangan Berkas APK Resmi TB Care</span>
                     </div>
-                    <div class="install-steps-row" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem;">
-                        <div style="background-color: var(--bg-section-alt); padding: 0.75rem 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+                    <div class="install-steps-row" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem;">
+                        <div class="install-step-item">
                             <span style="font-weight: 700; color: var(--primary); font-size: 0.8125rem;">Langkah 1:</span>
                             <p style="font-size: 0.75rem; color: var(--text-secondary); margin: 0.25rem 0 0 0;">Unduh berkas APK resmi melalui tombol <strong>Unduh Aplikasi TB Care</strong> di atas.</p>
                         </div>
-                        <div style="background-color: var(--bg-section-alt); padding: 0.75rem 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+                        <div class="install-step-item">
                             <span style="font-weight: 700; color: var(--primary); font-size: 0.8125rem;">Langkah 2:</span>
                             <p style="font-size: 0.75rem; color: var(--text-secondary); margin: 0.25rem 0 0 0;">Buka file yang telah selesai diunduh dari bilah notifikasi atau folder <em>Download</em>.</p>
                         </div>
-                        <div style="background-color: var(--bg-section-alt); padding: 0.75rem 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+                        <div class="install-step-item">
                             <span style="font-weight: 700; color: var(--primary); font-size: 0.8125rem;">Langkah 3:</span>
                             <p style="font-size: 0.75rem; color: var(--text-secondary); margin: 0.25rem 0 0 0;">Jika diminta izin, aktifkan izin instalasi untuk peramban (browser) yang Anda gunakan saat ini.</p>
                         </div>
-                        <div style="background-color: var(--bg-section-alt); padding: 0.75rem 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+                        <div class="install-step-item">
                             <span style="font-weight: 700; color: var(--primary); font-size: 0.8125rem;">Langkah 4:</span>
                             <p style="font-size: 0.75rem; color: var(--text-secondary); margin: 0.25rem 0 0 0;">Tekan <strong>Instal</strong> dan buka aplikasi TB Care untuk masuk menggunakan akun Anda.</p>
                         </div>
