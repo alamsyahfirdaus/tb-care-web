@@ -101,7 +101,7 @@
                             <div class="form-group col-md-4">
                                 <label for="screening_result">Hasil Skrining Kontak <span class="text-danger">*</span></label>
                                 <select name="screening_result" id="screening_result" class="form-control select2" required>
-                                    @foreach(['Sehat / Tidak Bergejala', 'Gejala TB / Terduga', 'Dirujuk ke Puskesmas', 'Mulai TPT (Pencegahan)', 'Positif TB'] as $res)
+                                    @foreach(['Belum Skrining', 'Terduga TB', 'Bukan Terduga TB', 'Sehat / Tidak Bergejala', 'Gejala TB / Terduga', 'Dirujuk ke Puskesmas', 'Mulai TPT (Pencegahan)', 'Positif TB'] as $res)
                                         <option value="{{ $res }}" {{ old('screening_result', $contact->screening_result) == $res ? 'selected' : '' }}>{{ $res }}</option>
                                     @endforeach
                                 </select>

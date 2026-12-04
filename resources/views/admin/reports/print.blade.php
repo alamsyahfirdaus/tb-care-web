@@ -78,8 +78,18 @@
         <div style="font-size: 13px;">
             Periode: <strong>{{ \Carbon\Carbon::parse($startDate)->translatedFormat('d F Y') }}</strong> s.d <strong>{{ \Carbon\Carbon::parse($endDate)->translatedFormat('d F Y') }}</strong>
             @if($pkmSelected) &bull; Wilayah Faskes: <strong>{{ $pkmSelected->name }}</strong> @endif
+            @if($screeningResult) &bull; Hasil Skrining: <strong>{{ $screeningResult === 'legacy' ? 'REKAM LAMA (LEGACY)' : strtoupper($screeningResult) }}</strong> @endif
             @if($riskLevel) &bull; Kategori Risiko: <strong>{{ strtoupper($riskLevel) }}</strong> @endif
+            @if($statusFilter) &bull; Status: <strong>{{ strtoupper($statusFilter) }}</strong> @endif
         </div>
+        @if($type == 'screening' && !empty($screeningSummary))
+            <div style="font-size: 12px; margin-top: 6px;">
+                Total: <strong>{{ $screeningSummary['total'] }}</strong> &bull;
+                Terduga TB: <strong>{{ $screeningSummary['terduga_tb'] }}</strong> &bull;
+                Bukan Terduga TB: <strong>{{ $screeningSummary['bukan_terduga_tb'] }}</strong> &bull;
+                Legacy: <strong>{{ $screeningSummary['legacy'] }}</strong>
+            </div>
+        @endif
     </div>
 
     <!-- Tabel Konten -->
@@ -89,30 +99,41 @@
                 <tr>
                     <th style="width: 30px;">No</th>
                     <th>Kode Skrining</th>
-                    <th>Nama Peserta</th>
+                    <th>Subjek Kontak &amp; Hubungan</th>
+                    <th>Pasien Indeks</th>
                     <th>JK / Usia</th>
                     <th>Puskesmas / Wilayah</th>
-                    <th>Skor</th>
+                    <th>Hasil Skrining</th>
                     <th>Kategori Risiko</th>
+                    <th>RF / Gejala</th>
                     <th>Status</th>
                     <th>Tanggal</th>
                 </tr>
             </thead>
             <tbody>
                 @forelse($items as $idx => $item)
+                @php
+                    $subjectAge = $item->displaySubjectAge();
+                    $isLegacy = $item->isLegacyRecord();
+                    $symptomCountDisplay = $isLegacy
+                        ? $item->symptoms_count
+                        : (($item->has_main_symptom ? 1 : 0) + ($item->additional_symptoms_count ?? 0));
+                @endphp
                 <tr>
                     <td class="text-center">{{ $idx + 1 }}</td>
                     <td class="text-center">{{ $item->code }}</td>
-                    <td>{{ $item->person_name ?? optional($item->user)->name ?? 'Peserta' }}</td>
-                    <td class="text-center">{{ in_array($item->gender, ['L', 'male']) ? 'L' : 'P' }} / {{ $item->age }} Th</td>
+                    <td>{{ $item->person_name ?? optional($item->user)->name ?? 'Peserta' }} @if($item->closeContact) ({{ $item->closeContact->relationship }}) @endif</td>
+                    <td>{{ $item->patient ? (optional($item->patient->user)->name ?? $item->patient->name ?? '-') : '-' }}</td>
+                    <td class="text-center">{{ in_array($item->gender, ['L', 'male']) ? 'L' : 'P' }} / {{ !is_null($subjectAge) ? ($subjectAge . ' Th') : '-' }}</td>
                     <td>{{ $item->puskesmas->name ?? '-' }} ({{ $item->subdistrict->name ?? '-' }})</td>
-                    <td class="text-center">{{ $item->total_score }}</td>
+                    <td class="text-center font-weight-bold">{{ $item->effectiveResultLabel() ?? 'Legacy' }}</td>
                     <td class="text-center font-weight-bold">{{ strtoupper($item->risk_level) }}</td>
+                    <td class="text-center">{{ $isLegacy ? ('Skor: ' . $item->total_score) : ('RF:' . ($item->risk_factors_count ?? 0) . ' / G:' . $symptomCountDisplay) }}</td>
                     <td class="text-center">{{ strtoupper($item->status) }}</td>
                     <td class="text-center">{{ $item->screened_at ? \Carbon\Carbon::parse($item->screened_at)->format('d/m/Y') : ($item->created_at ? \Carbon\Carbon::parse($item->created_at)->format('d/m/Y') : '-') }}</td>
                 </tr>
                 @empty
-                <tr><td colspan="9" class="text-center py-3">Tidak ada data skrining tercatat pada periode ini.</td></tr>
+                <tr><td colspan="11" class="text-center py-3">Tidak ada data skrining tercatat pada periode ini.</td></tr>
                 @endforelse
             </tbody>
         </table>
@@ -159,6 +180,8 @@
                     <th>Kabupaten/Kota</th>
                     <th>Total Pasien</th>
                     <th>Total Skrining</th>
+                    <th>Terduga TB</th>
+                    <th>Bukan Terduga TB</th>
                     <th>Risiko Tinggi</th>
                     <th>Risiko Sedang</th>
                     <th>Risiko Rendah</th>
@@ -173,12 +196,14 @@
                     <td>{{ $pkm->subdistrict->district->name ?? '-' }}</td>
                     <td class="text-center">{{ $pkm->patients_count }}</td>
                     <td class="text-center">{{ $pkm->screenings_count }}</td>
+                    <td class="text-center font-weight-bold">{{ $pkm->terduga_tb_count }}</td>
+                    <td class="text-center font-weight-bold">{{ $pkm->bukan_terduga_tb_count }}</td>
                     <td class="text-center font-weight-bold">{{ $pkm->high_risk_count }}</td>
                     <td class="text-center font-weight-bold">{{ $pkm->medium_risk_count }}</td>
                     <td class="text-center font-weight-bold">{{ $pkm->low_risk_count }}</td>
                 </tr>
                 @empty
-                <tr><td colspan="9" class="text-center py-3">Tidak ada data wilayah faskes tercatat.</td></tr>
+                <tr><td colspan="11" class="text-center py-3">Tidak ada data wilayah faskes tercatat.</td></tr>
                 @endforelse
             </tbody>
         </table>

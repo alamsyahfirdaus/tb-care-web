@@ -13,22 +13,6 @@
         <div class="faq-wrapper" data-aos="fade-up" data-aos-delay="100">
             <div class="faq-accordion" role="region" aria-label="Daftar Pertanyaan Umum">
                 @forelse($faqs ?? [] as $idx => $faq)
-                    @php
-                        $qLower = strtolower($faq->question ?? '');
-                        if (str_contains($qLower, 'apa itu aplikasi') || str_contains($qLower, 'siapa saja')) {
-                            $faqCategory = 'Tentang TB Care';
-                        } elseif (str_contains($qLower, 'akun') || str_contains($qLower, 'sandi') || str_contains($qLower, 'kendala') || str_contains($qLower, 'mulai menggunakan')) {
-                            $faqCategory = 'Penggunaan Aplikasi';
-                        } elseif (str_contains($qLower, 'pengobatan') || str_contains($qLower, '6 bulan') || str_contains($qLower, 'dokter')) {
-                            $faqCategory = 'Pengobatan';
-                        } elseif (str_contains($qLower, 'privasi') || str_contains($qLower, 'rekam medis') || str_contains($qLower, 'data')) {
-                            $faqCategory = 'Privasi';
-                        } elseif (str_contains($qLower, 'memasang') || str_contains($qLower, 'apk') || str_contains($qLower, 'internet')) {
-                            $faqCategory = 'Instalasi APK';
-                        } else {
-                            $faqCategory = 'Informasi Umum';
-                        }
-                    @endphp
                     <div class="faq-item {{ $loop->first ? 'active faq-active' : '' }}">
                         <h3 class="faq-question-heading">
                             <button type="button" class="faq-question-btn" aria-expanded="{{ $loop->first ? 'true' : 'false' }}" aria-controls="faqAns{{ $idx }}">

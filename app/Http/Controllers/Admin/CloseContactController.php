@@ -17,9 +17,9 @@ class CloseContactController extends Controller
         $filterType = $request->query('filter'); // 'keluarga', 'screening'
         $relationshipFilter = $request->query('relationship');
         $resultFilter = $request->query('result');
-        $keyword = $request->query('q');
+        $keyword = mb_substr(trim((string) $request->query('q', '')), 0, 100);
 
-        $query = CloseContact::accessibleBy(auth()->user())->with(['patient.user', 'patient.puskesmas']);
+        $query = CloseContact::accessibleBy(auth()->user())->with(['patient.user', 'patient.puskesmas', 'latestScreening']);
 
         if ($filterType == 'keluarga') {
             $query->where('relationship', 'Keluarga Serumah');
@@ -37,14 +37,15 @@ class CloseContactController extends Controller
             $query->where('screening_result', $resultFilter);
         }
 
-        if ($keyword) {
-            $query->where(function($q) use ($keyword) {
-                $q->where('contact_code', 'like', "%{$keyword}%")
-                  ->orWhere('name', 'like', "%{$keyword}%")
-                  ->orWhere('nik', 'like', "%{$keyword}%")
-                  ->orWhere('phone', 'like', "%{$keyword}%")
-                  ->orWhereHas('patient.user', function ($sub) use ($keyword) {
-                      $sub->where('name', 'like', "%{$keyword}%");
+        if ($keyword !== '') {
+            $escapedKeyword = addcslashes($keyword, '\\%_');
+            $query->where(function ($q) use ($escapedKeyword) {
+                $q->where('contact_code', 'like', "%{$escapedKeyword}%")
+                  ->orWhere('name', 'like', "%{$escapedKeyword}%")
+                  ->orWhere('nik', 'like', "%{$escapedKeyword}%")
+                  ->orWhere('phone', 'like', "%{$escapedKeyword}%")
+                  ->orWhereHas('patient.user', function ($sub) use ($escapedKeyword) {
+                      $sub->where('name', 'like', "%{$escapedKeyword}%");
                   });
             });
         }

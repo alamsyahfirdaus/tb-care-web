@@ -29,9 +29,16 @@ class DashboardController extends Controller
             : User::whereHas('patient', fn($q) => $q->accessibleBy($user))->count();
         $totalPasien = Patient::accessibleBy($user)->count();
         $totalSkrining = Screening::accessibleBy($user)->count();
-        $risikoRendah = Screening::accessibleBy($user)->where('risk_level', 'Risiko Rendah')->count();
-        $risikoSedang = Screening::accessibleBy($user)->where('risk_level', 'Risiko Sedang')->count();
-        $risikoTinggi = Screening::accessibleBy($user)->where('risk_level', 'Risiko Tinggi')->count();
+        $risikoRendah = Screening::accessibleBy($user)->whereIn('risk_level', ['Risiko Rendah', 'rendah'])->count();
+        $risikoSedang = Screening::accessibleBy($user)->whereIn('risk_level', ['Risiko Sedang', 'sedang'])->count();
+        $risikoTinggi = Screening::accessibleBy($user)->whereIn('risk_level', ['Risiko Tinggi', 'tinggi'])->count();
+        $terdugaTbCount = Screening::accessibleBy($user)->where('screening_result', 'Terduga TB')->count();
+        $bukanTerdugaTbCount = Screening::accessibleBy($user)->where('screening_result', 'Bukan Terduga TB')->count();
+        $legacyScreeningCount = Screening::accessibleBy($user)->whereNull('screening_result')->count();
+        $dalamPemantauanCount = Screening::accessibleBy($user)->where('status', 'Dalam Pemantauan')->count();
+        $selesaiScreeningCount = Screening::accessibleBy($user)->where('status', 'Selesai')->count();
+        $ageUnder15Count = Screening::accessibleBy($user)->whereRaw('COALESCE(age_at_screening, age) < 15')->count();
+        $ageFifteenPlusCount = Screening::accessibleBy($user)->whereRaw('COALESCE(age_at_screening, age) >= 15')->count();
         $totalPuskesmas = Puskesmas::accessibleBy($user)->count();
         $totalEdukasi = EducationalMaterial::count();
 
@@ -58,13 +65,11 @@ class DashboardController extends Controller
         $trendTotals   = [];
         $trendHighRisk = [];
 
-        // Agregasi skrining 6 bulan terakhir
+        // Agregasi skrining 6 bulan terakhir (tanpa double counting & hemat kolom)
         $sixMonthsAgo = Carbon::now()->subMonths(5)->startOfMonth();
         $monthlyTrendData = Screening::accessibleBy($user)
-            ->where(function ($q) use ($sixMonthsAgo) {
-                $q->where('screened_at', '>=', $sixMonthsAgo)
-                  ->orWhere('created_at', '>=', $sixMonthsAgo);
-            })
+            ->select(['id', 'risk_level', 'screening_result', 'screened_at', 'created_at'])
+            ->whereRaw('COALESCE(screened_at, created_at) >= ?', [$sixMonthsAgo])
             ->get();
 
         for ($i = 5; $i >= 0; $i--) {
@@ -113,7 +118,8 @@ class DashboardController extends Controller
         ];
 
         // 6. Recent Screenings & Activities
-        $latestScreenings = Screening::accessibleBy($user)->with(['puskesmas', 'subdistrict'])
+        $latestScreenings = Screening::accessibleBy($user)
+            ->with(['puskesmas', 'subdistrict', 'closeContact', 'patient.user'])
             ->orderByDesc('id')
             ->limit(5)
             ->get();
@@ -135,6 +141,13 @@ class DashboardController extends Controller
             'risikoRendah',
             'risikoSedang',
             'risikoTinggi',
+            'terdugaTbCount',
+            'bukanTerdugaTbCount',
+            'legacyScreeningCount',
+            'dalamPemantauanCount',
+            'selesaiScreeningCount',
+            'ageUnder15Count',
+            'ageFifteenPlusCount',
             'totalPuskesmas',
             'totalEdukasi',
             'pasienAktif',

@@ -13,7 +13,7 @@
         <div class="steps-grid" data-aos="fade-up" data-aos-delay="100">
             @forelse($steps ?? [] as $step)
                 <div class="step-card">
-                    <div class="step-num">0{{ $step->step_number }}</div>
+                    <div class="step-num">{{ str_pad((string) $step->step_number, 2, '0', STR_PAD_LEFT) }}</div>
                     <h3 class="step-title">{{ $step->title }}</h3>
                     <p class="step-desc">
                         {{ $step->description }}

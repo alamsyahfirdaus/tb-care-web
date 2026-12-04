@@ -84,26 +84,22 @@ Route::get('/subdistricts/{id}/villages', [SubdistrictController::class, 'getVil
 Route::get('/villages/search', [RegionController::class, 'searchVillages']);
 Route::get('/villages', [RegionController::class, 'villages']);
 
-// Skrining
-Route::prefix('screening')->group(function () {
-    // Ambil daftar kategori usia (misalnya: <15 tahun, ≥15 tahun)
-    Route::get('/categories', [ScreeningController::class, 'getAgeCategories']);
-    // Ambil daftar pertanyaan berdasarkan kategori usia
-    Route::post('/questions', [ScreeningController::class, 'getQuestions']);
-    // Kirim jawaban untuk proses skrining
-    Route::post('/submit', [ScreeningController::class, 'submitAnswers']);
-    // Riwayat skrining mandiri / kontak serumah untuk pengguna
-    Route::get('/history', [ScreeningController::class, 'history']);
-    // Detail data skrining
-    Route::get('/{id}', [ScreeningController::class, 'show']);
-});
-
 // Pemeriksaan & Unduhan Versi Aplikasi Mobile (Publik)
 Route::get('/mobile/app-version', [AppVersionApiController::class, 'checkVersion']);
 Route::get('/mobile/app-version/download/{id?}', [AppVersionApiController::class, 'downloadApk']);
 
 // Route yang membutuhkan autentikasi (sanctum & akun aktif)
 Route::middleware(['auth:sanctum', 'active'])->group(function () {
+
+    // Skrining TB (Terproteksi auth:sanctum + akun aktif)
+    Route::prefix('screening')->group(function () {
+        Route::get('/categories', [ScreeningController::class, 'getAgeCategories']);
+        Route::match(['get', 'post'], '/questions', [ScreeningController::class, 'getQuestions']);
+        Route::middleware('throttle:30,1')->post('/submit', [ScreeningController::class, 'submitAnswers']);
+        Route::get('/history', [ScreeningController::class, 'history']);
+        Route::get('/detail/{id}', [ScreeningController::class, 'show'])->whereNumber('id');
+        Route::get('/{id}', [ScreeningController::class, 'show'])->whereNumber('id');
+    });
 
     // CEK TOKEN / AUTO LOGIN
     Route::get('/me', [AuthController::class, 'me']);

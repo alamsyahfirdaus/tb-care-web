@@ -13,7 +13,9 @@ class ScreeningAnswer extends Model
     protected $guarded = [];
 
     protected $casts = [
-        'is_critical' => 'boolean',
+        'is_critical'   => 'boolean',
+        'score'         => 'integer',
+        'duration_days' => 'integer',
     ];
 
     public function screening()

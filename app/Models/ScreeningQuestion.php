@@ -15,6 +15,17 @@ class ScreeningQuestion extends Model
     public $timestamps = false;
     protected $guarded = [];
 
+    protected $casts = [
+        'is_critical' => 'boolean',
+        'is_required' => 'boolean',
+        'is_active'   => 'boolean',
+    ];
+
+    public function scopeActive($query)
+    {
+        return $query->where('is_active', true);
+    }
+
     public function category()
     {
         return $this->belongsTo(ScreeningCategory::class, 'screening_category_id');

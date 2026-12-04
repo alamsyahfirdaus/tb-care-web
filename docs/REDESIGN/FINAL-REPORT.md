@@ -1,15 +1,15 @@
 # LAPORAN AKHIR PENGEMBANGAN (FINAL REPORT)
 # REDESIGN LANDING PAGE TB CARE MENGGUNAKAN TEMPLATE SOFTLAND
-## METODE: PHASE-BASED DEVELOPMENT (PHASE 0 — PHASE 11)
+## METODE: PHASE-BASED DEVELOPMENT (PHASE 0 — PHASE 14)
 
-**Tanggal Pembaruan:** 28 November 2026
-**Status Proyek:** **READY FOR GIT COMMIT — HUMAN CONFIRMATION REQUIRED** *(All code, visual, functional, cleanup & PHPUnit tests verified)*
+**Tanggal Pembaruan:** 29 November 2026
+**Status Proyek:** **PHASE 14 COMPLETED — READY FOR USER FINAL REVIEW (LANDING PAGE VERIFIED — SECURITY CLEANUP PENDING)**
 **Role:** Senior Full-Stack Developer, Senior UI/UX Reviewer, Frontend Engineer, Software QA & Release Preparation Engineer
 **Aplikasi Sasaran:** TB Care Web Application (`tb-care-web`)
 **Sumber Template:** Bootstrap Template SoftLand (`Template-Bootstrap\SoftLand`)
 **Brand Identity Color:** Solid Healthcare Blue (`#2955ae`)
-**Catatan Sesi:** Phase 9.5 Content/UX Refinement, Phase 9.5 Visual Simplification, Phase 10 SoftLand Template Alignment, dan Phase 11 Final Content, Institutional & Release Readiness Audit telah selesai diverifikasi
-**Git Status:** Branch `main` (`HEAD` `8b960f7`), perubahan kode & dokumentasi Phase 9.5–11 tersimpan pada working copy lokal, **0 untracked files di `public/images/`**, **NO COMMIT / NO PUSH / NO DEPLOY**
+**Catatan Sesi:** Phase 0–11 masuk commit `b17bf1c`; Phase 12 recovery, Phase 13 (13.0–13.10) completeness/security/readiness audit, serta Phase 14 final closure review, verifikasi regresi penuh, & handover keputusan akhir telah selesai dijalankan
+**Git Status:** Branch `main` (`HEAD` `b17bf1c`, selaras `origin/main`), perbaikan ringan Blade + dokumentasi Phase 12–14 tersimpan pada working copy lokal, **0 untracked files di `public/images/`**, **NO COMMIT / NO PUSH / NO DEPLOY**
 
 ---
 
@@ -60,7 +60,10 @@ Sesi pekerjaan sempat mengalami interupsi koneksi internet sesaat setelah penyel
 | **Phase 9.5 (Visual)** | Visual Simplification & Human-Designed Refinement | Penghapusan seluruh decorative section badges/pills, reduksi ikon dekoratif (`97` ke `41` ikon fungsional di DOM `/`), penghapusan card icon wrappers, gradient audit (`0` gradient), penyederhanaan nomor alur, perbaikan modal & list alignment CSS. | **COMPLETED** | [PHASE-9.5-VISUAL-SIMPLIFICATION.md](file:///d:/My%20Projects/AplikasiTBCare/tb-care-web/docs/REDESIGN/PHASE-9.5-VISUAL-SIMPLIFICATION.md) |
 | **Phase 10 (Cleanup)** | Final Cleanup, Content Validation & Release Preparation | Audit git, pembersihan `14` artefak gambar uji untracked, pencegahan artefak upload pada `4` file PHPUnit test, audit keamanan & release files, validasi konten/APK. | **COMPLETED** | [PHASE-10-FINAL-CLEANUP-RELEASE-READINESS.md](file:///d:/My%20Projects/AplikasiTBCare/tb-care-web/docs/REDESIGN/PHASE-10-FINAL-CLEANUP-RELEASE-READINESS.md) |
 | **Phase 10 (SoftLand)** | SoftLand Template Alignment & Red Box Removal | Perbandingan langsung vs SoftLand (`index.html`/`main.css`), penghapusan `.navbar-actions` (Red Box #1) dan `.hero-eyebrow` (Red Box #2), penyelarasan card datar `.step-card`, perataan metrik About & panduan APK, pelepasan box wrapper gallery, QA Chrome CDP 5 viewport (`0px` overflow), full PHPUnit `345 tests / 3,797 assertions`. | **COMPLETED** | [PHASE-10-SOFTLAND-REFINEMENT.md](file:///d:/My%20Projects/AplikasiTBCare/tb-care-web/docs/REDESIGN/PHASE-10-SOFTLAND-REFINEMENT.md), [PHASE-10-VISUAL-QA.md](file:///d:/My%20Projects/AplikasiTBCare/tb-care-web/docs/REDESIGN/PHASE-10-VISUAL-QA.md) |
-| **Phase 11** | Final Content, Institutional & Release Readiness Audit | Audit informasi institusi UMTAS (termasuk `landing_settings` live DB), audit konten kesehatan 4 artikel (`PENDING MEDICAL REVIEW`), audit kesiapan APK (`app_versions=0`), verifikasi kepatuhan SoftLand, penghapusan `backdrop-filter` di modal & perbaikan CSS token di `article_detail.blade.php`, perbaikan collision test `EducationNotificationTest.php`, WCAG contrast audit, Chrome CDP, & PHPUnit `345 tests / 3,813 assertions`. | **READY FOR GIT COMMIT — HUMAN CONFIRMATION REQUIRED** | [PHASE-11-FINAL-READINESS-AUDIT.md](file:///d:/My%20Projects/AplikasiTBCare/tb-care-web/docs/REDESIGN/PHASE-11-FINAL-READINESS-AUDIT.md) |
+| **Phase 11** | Final Content, Institutional & Release Readiness Audit | Audit informasi institusi UMTAS (termasuk `landing_settings` live DB), audit konten kesehatan 4 artikel (`PENDING MEDICAL REVIEW`), audit kesiapan APK (`app_versions=0`), verifikasi kepatuhan SoftLand, penghapusan `backdrop-filter` di modal & perbaikan CSS token di `article_detail.blade.php`, perbaikan collision test `EducationNotificationTest.php`, WCAG contrast audit, Chrome CDP, & PHPUnit `345 tests / 3,813 assertions`. | **COMPLETED** | [PHASE-11-FINAL-READINESS-AUDIT.md](file:///d:/My%20Projects/AplikasiTBCare/tb-care-web/docs/REDESIGN/PHASE-11-FINAL-READINESS-AUDIT.md) |
+| **Phase 12** | Recovery, Final Verification & Controlled Git Preparation | Pemulihan server MySQL (`3306`) & PHP (`8000`) pasca restart, verifikasi commit `b17bf1c` (`main`), audit keamanan & legacy files (termasuk `database/backups/...`), HTTP smoke tests (`16` route/aset), Chrome CDP 5 viewport (`0px` overflow), `php artisan test --without-tty` (`345 passed`, `127.01s`), & `phpunit` (`345 tests / 3,829 assertions`). | **COMPLETED** | [PHASE-12-RECOVERY-FINAL-VERIFICATION.md](file:///d:/My%20Projects/AplikasiTBCare/tb-care-web/docs/REDESIGN/PHASE-12-RECOVERY-FINAL-VERIFICATION.md) |
+| **Phase 13** | Landing Page Completeness, Security Audit & Production Readiness | Audit source code lengkap 12 section + modal/detail/legal, penghapusan dead `@php` di `faq.blade.php` & perbaikan `str_pad` langkah `how_it_works.blade.php`, matriks approval institusi (`PENDING MANUAL USER UPDATE`), audit kesiapan medis (`PENDING MEDICAL REVIEW`), audit SQL publik `/assets/tbcare.sql` (`HTTP 200`, cleanup pending approval), checklist 19-poin production & APK, Chrome CDP, `php artisan test` (`345 passed`, `140.09s`), & `phpunit` (`345 tests / 3,845 assertions`). | **COMPLETED** | [PHASE-13-4-LANDING-PAGE-COMPLETENESS.md](file:///d:/My%20Projects/AplikasiTBCare/tb-care-web/docs/REDESIGN/PHASE-13-4-LANDING-PAGE-COMPLETENESS.md), [PHASE-13-FINAL-VERIFICATION.md](file:///d:/My%20Projects/AplikasiTBCare/tb-care-web/docs/REDESIGN/PHASE-13-FINAL-VERIFICATION.md) |
+| **Phase 14** | Final Closure, Security Decision & Project Handover | Final code review (`CODE REVIEW: PASS`), audit keamanan & kesiapan produksi *read-only*, re-verifikasi HTTP (`12` rute/aset), Chrome CDP 5 viewport (`0px` overflow, `0` error), regresi penuh `php artisan test --without-tty` (`345 passed`, `108.85s`), `phpunit` (`345 tests / 3,861 assertions`, `01:38.553`), `UNTRACKED_IMAGES=0`, serta dokumentasi handover akhir. | **COMPLETED — READY FOR USER FINAL REVIEW** | [PHASE-14-FINAL-CLOSURE.md](file:///d:/My%20Projects/AplikasiTBCare/tb-care-web/docs/REDESIGN/PHASE-14-FINAL-CLOSURE.md) |
 
 ---
 
@@ -73,13 +76,13 @@ Sesi pekerjaan sempat mengalami interupsi koneksi internet sesaat setelah penyel
 4. `resources/views/landing/navbar.blade.php`: Header sticky bersih bergaya SoftLand dengan logo resmi dan navigasi dinamis, **tanpa** blok `.navbar-actions` (Red Box #1 dihapus).
 5. `resources/views/landing/hero.blade.php`: Hero bersih langsung menuju `<h1>` (**tanpa** `.hero-eyebrow` Red Box #2), hierarki CTA 3 tingkat (`Unduh Aplikasi TB Care`, `Masuk ke TB Care` / `Buka Dashboard`, `Pelajari TB Care`), banner `.mockup-demo-banner`, dan `<ul>` trust points tanpa ikon dekoratif.
 6. `resources/views/landing/about.blade.php`: Narasi komprehensif inovasi UMTAS, stat grid terkalibrasi (`Min. 6 Bulan`, `Terproteksi`), penegasan peran tripartit tanpa `.section-badge` maupun check/banner icon wrapper.
-7. `resources/views/landing/how_it_works.blade.php`: Alur pendampingan 4 langkah dengan penegasan wewenang klinis dan nomor langkah tipografis `.step-num` tanpa circle badge.
+7. `resources/views/landing/how_it_works.blade.php`: Alur pendampingan 4 langkah dengan penegasan wewenang klinis dan nomor langkah tipografis `.step-num` tanpa circle badge (`str_pad` 2-digit pada Phase 13.4).
 8. `resources/views/landing/features.blade.php`: Grid 6 modul fitur klinis bersih tanpa `.section-badge` maupun `.feature-icon-wrapper`.
 9. `resources/views/landing/benefits.blade.php`: Perbandingan nilai manfaat tanpa `.section-badge`, ikon peran, maupun checkmark dekoratif (menggunakan label uppercase dan left-border tipis).
 10. `resources/views/landing/education.blade.php`: Kartu edukasi editorial murni tanpa `.section-badge` maupun `.edu-card-top` ikon, dilengkapi **Official Medical Disclaimer Banner** berkontras amber tinggi (`#fffbeb` / `#d97706`).
 11. `resources/views/landing/article_modal.blade.php` & `resources/views/landing/article_detail.blade.php`: Penafian medis resmi serta penggunaan label teks editorial `.edu-tag` (menggantikan `.badge.badge-primary` yang sebelumnya tidak tampak di modal) dan perapian spacing konten/footer.
 12. `resources/views/landing/download.blade.php`: Modul unduh APK Android tanpa `.section-badge` dan tanpa mini-ikon metadata rilis dekoratif, dengan status ketersediaan jujur, verifikasi SHA-256 kondisional, serta panduan 4 langkah `.install-step-item` sejajar 1 baris rapi di desktop tanpa nested border kotak.
-13. `resources/views/landing/faq.blade.php`: Accordion FAQ bersih tanpa `.section-badge` maupun `.faq-category-badge`, hanya mempertahankan ikon chevron fungsional.
+13. `resources/views/landing/faq.blade.php`: Accordion FAQ bersih tanpa `.section-badge`, tanpa `.faq-category-badge`, dan bebas dead PHP loop `$faqCategory` (dibersihkan pada Phase 13.4), hanya mempertahankan ikon chevron fungsional.
 14. `resources/views/landing/cta.blade.php`: Final Call to Action solid `#2955ae` dengan hierarki tombol 3 tingkat dan ikon fungsional Android/WhatsApp.
 15. `resources/views/landing/footer.blade.php`: Footer 4 kolom berisi identitas pengembang UMTAS, regulasi Google Play (link kolom "Akses & Privasi" bebas ikon dekoratif), dan kontak resmi rata kiri presisi.
 16. `resources/views/landing/app_preview.blade.php`: Galeri Swiper antarmuka bebas `.section-badge` dengan banner keterangan data contoh (`.mockup-demo-banner`).
@@ -108,8 +111,18 @@ Sesi pekerjaan sempat mengalami interupsi koneksi internet sesaat setelah penyel
 19. `docs/REDESIGN/PHASE-10-SOFTLAND-REFINEMENT.md`: Catatan implementasi penghapusan Red Box dan penyelarasan visual/CSS SoftLand.
 20. `docs/REDESIGN/PHASE-10-VISUAL-QA.md`: Laporan verifikasi Chrome CDP 5 viewport, fungsional interaktif, endpoint publik, & PHPUnit Phase 10.
 21. `docs/REDESIGN/PHASE-11-FINAL-READINESS-AUDIT.md`: Laporan audit final institusi, konten medis, kesiapan APK, kepatuhan SoftLand, WCAG contrast, kebersihan repo, Git readiness, & full PHPUnit Phase 11.
-22. `docs/REDESIGN/FINAL-REPORT.md`: Dokumen final komprehensif master proyek redesign.
-23. `docs/REDESIGN/screenshots/*`: Arsip bukti screenshot pengujian Phase 8.
+22. `docs/REDESIGN/PHASE-12-RECOVERY-FINAL-VERIFICATION.md`: Laporan recovery, audit commit `b17bf1c`, audit keamanan & legacy artifact read-only, verifikasi ulang QA/PHPUnit/smoke test, dan persiapan Git Phase 12.
+23. `docs/REDESIGN/PHASE-13-0-CURRENT-STATE-AUDIT.md`: Audit kondisi repository, branch, remote, service, & `.env` lokal Phase 13.0.
+24. `docs/REDESIGN/PHASE-13-1-HUMAN-APPROVAL-MATRIX.md`: Matriks item persetujuan institusi (WhatsApp, alamat, email, tagline DB, unit, Google Play).
+25. `docs/REDESIGN/PHASE-13-2-HEALTH-CONTENT-REVIEW-READINESS.md`: Kesiapan review klinis 4 artikel TB (`PENDING MEDICAL REVIEW`) & acuan resmi Kemenkes/WHO.
+26. `docs/REDESIGN/PHASE-13-3-LEGACY-SECURITY-AUDIT.md`: Audit keamanan read-only file legacy & cleanup plan menunggu persetujuan.
+27. `docs/REDESIGN/PHASE-13-4-LANDING-PAGE-COMPLETENESS.md`: Matriks kelengkapan 12 section + sub-komponen & SoftLand compliance.
+28. `docs/REDESIGN/PHASE-13-5-SECURITY-CLEANUP.md`: Scope pembersihan prioritas file SQL publik `/assets/tbcare.sql` (`PENDING APPROVAL`).
+29. `docs/REDESIGN/PHASE-13-6-PRODUCTION-PREPARATION.md`: Checklist kesiapan 19-poin production environment & Android release readiness.
+30. `docs/REDESIGN/PHASE-13-FINAL-VERIFICATION.md`: Matriks kelengkapan final, PHPUnit, HTTP smoke, & Chrome CDP Phase 13.
+31. `docs/REDESIGN/PHASE-14-FINAL-CLOSURE.md`: Laporan penutupan final, keputusan keamanan *read-only*, evaluasi rilis, dan serah terima proyek Phase 14.
+32. `docs/REDESIGN/FINAL-REPORT.md`: Dokumen final komprehensif master proyek redesign.
+33. `docs/REDESIGN/screenshots/*`: Arsip bukti screenshot pengujian Phase 8.
 
 ---
 
@@ -152,6 +165,24 @@ Untracked public/images check after run: 0
 - Seluruh 13 aset lokal (`landing.css`, `landing.js`, `tbcare.png`, bootstrap, aos, swiper, glightbox, fontawesome) berstatus HTTP 200 OK (0 file 404).
 - Headless Chrome DOM rendering memastikan pustaka animasi AOS (`aos-init aos-animate`) dan slider Swiper (`swiper-initialized swiper-horizontal`) berjalan mulus tanpa runtime exception pada konsol browser.
 
+#### 4.4 Verifikasi Recovery & Kesiapan Git Final (Phase 12 — Pasca Commit `b17bf1c`)
+- **Pemulihan Server & State:** MySQL Laragon (port `3306`) dan PHP Laravel server (`127.0.0.1:8000`) dijalankan ulang; seluruh `26` file Phase 9.5–11 sudah tersimpan aman dalam commit `b17bf1c` (`main` == `origin/main`).
+- **PHPUnit Verification Ulang:** `php artisan test --without-tty` → **`345 passed`** (`127.01s`), serta `php .\vendor\bin\phpunit` → **`OK (345 tests, 3829 assertions)`** (`01:50.105`, `0` failures, `0` errors, `UNTRACKED_IMAGES=0`).
+- **Chrome CDP & HTTP Smoke Test Ulang:** Seluruh 5 viewport (`1920x1080`, `1366x768`, `768x1024`, `390x844`, `360x740`) mencatat **`0px` horizontal overflow**, **`0` broken images**, `swiperReady: true`, **`0` errors**, serta **`16` route & aset HTTP publik** merespons normal (`200 OK` dan `302 -> /` untuk `/unduh-android`).
+- **Security & Legacy Audit:** `.env`, `storage/app/firebase/service-account.json`, dan `.vscode/sftp.json` ter-ignore di Git (`0` kebocoran kredensial di diff); `database/backups/consultations_and_replies_backup_20261102_093513.json` (commit `a284703`) dicatat bersama `public/assets/tbcare.sql`, `"olidate TB Care Web updates"`, `lsp-e97812357cf8eb6d.php`, dan `519` file legacy `public/images/*` untuk ditinjau pada tugas cleanup terpisah.
+
+#### 4.5 Verifikasi Implementasi Landing Page, Security & Production Readiness (Phase 13)
+- **Landing Page Completeness & Fixes:** Seluruh `12` section utama + `3` sub-komponen legal/artikel lolos verifikasi implementasi dan SoftLand compliance (`PASS — NO REDESIGN REQUIRED`); pembersihan dead PHP `$faqCategory` di `faq.blade.php` dan `str_pad` 2-digit pada `how_it_works.blade.php` telah diterapkan.
+- **CMS Live Tables:** `landing_settings=38`, `landing_nav_items=7`, `landing_steps=4`, `landing_features=6`, `landing_benefits=9`, `landing_articles=4`, `landing_faqs=8`, `app_versions=0`.
+- **Full Automated Test Suite (Pasca Blade Cleanups Phase 13.4):** `php artisan test --without-tty` → **`345 passed`** (`140.09s`); `php .\vendor\bin\phpunit` → **`OK (345 tests, 3845 assertions)`** (`01:55.843`, `0` failures, `0` errors, `UNTRACKED_IMAGES=0`).
+- **Chrome CDP & HTTP Verification:** 5 viewport (`1920x1080`, `1366x768`, `768x1024`, `390x844`, `360x740`) seluruhnya **`0px` overflow**, **`0` broken images**, **`swiperReady: true`**, **`0` errors**. Seluruh endpoint publik merespons `200 OK` (`/unduh-android` → `302 -> /`), sedangkan `/assets/tbcare.sql` masih merespons **`200 OK`** hingga cleanup disetujui pengguna.
+
+#### 4.6 Verifikasi Penutupan Akhir (Phase 14)
+- **Final Code Review:** `CODE REVIEW: PASS — NO ADDITIONAL CODE CHANGE REQUIRED` (`git diff --check` bersih, `0` penanda debug/TODO tersisa pada landing view & aset).
+- **Full Automated Test Suite (Phase 14):** `php artisan test --without-tty` → **`345 passed`** (`108.85s`); `php .\vendor\bin\phpunit` (`PHPUnit 9.6.23`) → **`OK (345 tests, 3861 assertions)`** (`01:38.553`, `86.00 MB`, `0` failures, `0` errors, `UNTRACKED_IMAGES=0`).
+- **HTTP Smoke & Chrome CDP QA (Phase 14):** 12 endpoint HTTP publik lulus (`/` `200`, `/privacy-policy` `200`, `/account-deletion` `200`, `/login` `200`, `/sitemap.xml` `200`, `/robots.txt` `200`, `/unduh-android` `302 -> /`, 4 `/edukasi/*` `200`, serta `/assets/tbcare.sql` `200` terkonfirmasi masih terbuka menunggu approval); seluruh 5 viewport Chrome CDP menunjukkan **`0px` overflow**, **`0` broken images (`2/2`)**, **`swiperReady: true`**, **`computedGradientsCount: 0`**, **`residualDecorativeElementsCount: 0`**, `mobileNav` toggle + `8` FAQ + `#articleModal` berfungsi normal, dan **`0` errors**.
+- **Security & Production Gate:** Audit *read-only* menegaskan **`SECURITY REVIEW COMPLETED — HIGH-PRIORITY REMEDIATION PENDING USER APPROVAL`** (`public/assets/tbcare.sql` dan 3 file legacy + `public/images/` dummy belum dihapus tanpa izin eksplisit) dan **`PRODUCTION: NOT YET READY FOR DEPLOYMENT`** (`.env` lokal, SMTP kosong, `app_versions=0`, data institusi `PENDING MANUAL USER UPDATE`, konten medis `PENDING EXTERNAL HEALTHCARE PROFESSIONAL REVIEW`).
+
 ---
 
 ### 5. HASIL BUILD & OPTIMASI FRAMEWORK LARAVEL
@@ -193,8 +224,16 @@ Berdasarkan audit komprehensif, **TIDAK ADA BUG KRITIS ATAU BLOCKER TEKNIS** (*Z
 
 ### 7. KESIMPULAN & STATUS PERSETUJUAN AKHIR
 
-Redesign landing page TB Care menggunakan template SoftLand dan penyempurnaan Phase 9.5 hingga Phase 11 Final Content, Institutional & Release Readiness Audit telah rampung dengan memenuhi seluruh pedoman estetika, fungsionalitas, aksesibilitas, SEO, kebersihan working tree (`0` untracked test artifact di `public/images/`), stabilitas backend (`345 tests, 3,813 assertions`), serta kredibilitas konten dan etika klinis.
+Redesign landing page TB Care menggunakan template SoftLand dan seluruh verifikasi hingga Phase 14 Final Closure telah rampung dengan memenuhi pedoman estetika SoftLand (`0` gradien, `0` ornamen dekoratif sisa, warna `#2955ae`), fungsionalitas lengkap (`12` section utama + modal/detail artikel + legal Google Play), aksesibilitas, SEO, kebersihan working tree (`0` untracked test artifact di `public/images/`), dan stabilitas backend (`345 passed` / `3,861 assertions`).
 
-**Sesuai instruksi pengguna, tindakan deployment ke server production, pembuatan git commit baru, maupun eksekusi git push TIDAK DILAKUKAN. Seluruh perubahan tersimpan rapi pada working copy lokal branch `main`.**
+**Sesuai aturan kerja proyek, tindakan git commit baru, git push, penghapusan berkas legacy, maupun deployment ke server production TIDAK DILAKUKAN. Seluruh butir administratif institusi tetap berstatus `PENDING MANUAL USER UPDATE`, validasi artikel klinis tetap `PENDING EXTERNAL HEALTHCARE PROFESSIONAL REVIEW`, dan pembersihan berkas berisiko (`/assets/tbcare.sql`, JSON backup, legacy files) menunggu persetujuan eksplisit pengguna.**
 
-Status Akhir: **READY FOR GIT COMMIT — HUMAN CONFIRMATION REQUIRED** *(Siap ditinjau untuk konfirmasi kontak/unit/artikel/APK dan persetujuan Git Commit)*
+```text
+FINAL PROJECT STATUS: PHASE 14 COMPLETED — READY FOR USER FINAL REVIEW
+LANDING PAGE REDESIGN: COMPLETED & VERIFIED (SOFTLAND COMPLIANT)
+SECURITY STATUS: SECURITY REVIEW COMPLETED — HIGH-PRIORITY REMEDIATION PENDING USER APPROVAL
+TESTING STATUS: PASSED (345 passed / 3,861 assertions, 5 viewports 0px overflow)
+PRODUCTION READINESS: NOT YET READY FOR DEPLOYMENT
+PENDING USER ACTIONS: Cleanup approval (tbcare.sql & legacy files), manual institutional info update, medical review sign-off, production .env/SSL/APK setup
+FINAL RECOMMENDATION: Approve targeted security cleanup & complete manual administrative/production checklist before staging/production deploy
+```

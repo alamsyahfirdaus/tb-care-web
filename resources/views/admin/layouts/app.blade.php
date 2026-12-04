@@ -175,6 +175,30 @@
             padding: 0.35em 0.65em;
         }
 
+        .badge-tb-terduga {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            font-weight: 700;
+            padding: 0.35em 0.65em;
+        }
+
+        .badge-tb-bukan-terduga {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            font-weight: 600;
+            padding: 0.35em 0.65em;
+        }
+
+        .badge-tb-legacy {
+            background-color: #e2e3e5;
+            color: #383d41;
+            border: 1px solid #d6d8db;
+            font-weight: 600;
+            padding: 0.35em 0.65em;
+        }
+
         .small-box {
             border-radius: 0.5rem;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
@@ -480,9 +504,23 @@
                             <ul class="nav nav-treeview">
                                 <li class="nav-item">
                                     <a href="{{ route('screenings.index') }}"
-                                        class="nav-link {{ request()->routeIs('screenings.index') && !request('risk') ? 'active' : '' }}">
+                                        class="nav-link {{ request()->routeIs('screenings.index') && !request('risk') && !request('result') && !request('status') ? 'active' : '' }}">
                                         <i class="far fa-circle nav-icon"></i>
                                         <p>Semua Skrining</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="{{ route('screenings.index', ['result' => 'Terduga TB']) }}"
+                                        class="nav-link {{ request('result') === 'Terduga TB' ? 'active' : '' }}">
+                                        <i class="far fa-circle nav-icon text-danger"></i>
+                                        <p>Terduga TB</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="{{ route('screenings.index', ['result' => 'Bukan Terduga TB']) }}"
+                                        class="nav-link {{ request('result') === 'Bukan Terduga TB' ? 'active' : '' }}">
+                                        <i class="far fa-circle nav-icon text-success"></i>
+                                        <p>Bukan Terduga TB</p>
                                     </a>
                                 </li>
                                 <li class="nav-item">

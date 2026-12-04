@@ -100,13 +100,13 @@ class PatientController extends Controller
             },
             'medicationSchedule',
             'screenings' => function($q) {
-                $q->orderByDesc('id');
+                $q->with(['closeContact', 'reviewer'])->orderByDesc('id');
             },
             'examinations' => function($q) {
                 $q->orderByDesc('examination_date');
             },
             'closeContacts' => function($q) {
-                $q->orderByDesc('id');
+                $q->with('latestScreening')->orderByDesc('id');
             }
         ])->findOrFail($id);
 

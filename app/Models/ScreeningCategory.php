@@ -13,4 +13,20 @@ class ScreeningCategory extends Model
     protected $primaryKey = 'id';
     public $timestamps = false;
     protected $guarded = [];
+
+    protected $casts = [
+        'min_age'   => 'integer',
+        'max_age'   => 'integer',
+        'is_active' => 'boolean',
+    ];
+
+    public function questions()
+    {
+        return $this->hasMany(ScreeningQuestion::class, 'screening_category_id');
+    }
+
+    public function scopeActive($query)
+    {
+        return $query->where('is_active', true);
+    }
 }

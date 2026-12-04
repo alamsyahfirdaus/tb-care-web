@@ -53,6 +53,9 @@
                 <div class="col-md-3 my-1">
                     <select name="result" class="form-control form-control-sm select2">
                         <option value="">-- Hasil Skrining: Semua --</option>
+                        <option value="Terduga TB" {{ $resultFilter == 'Terduga TB' ? 'selected' : '' }}>Terduga TB</option>
+                        <option value="Bukan Terduga TB" {{ $resultFilter == 'Bukan Terduga TB' ? 'selected' : '' }}>Bukan Terduga TB</option>
+                        <option value="Belum Skrining" {{ $resultFilter == 'Belum Skrining' ? 'selected' : '' }}>Belum Skrining</option>
                         <option value="Sehat / Tidak Bergejala" {{ $resultFilter == 'Sehat / Tidak Bergejala' ? 'selected' : '' }}>Sehat / Tidak Bergejala</option>
                         <option value="Gejala TB / Terduga" {{ $resultFilter == 'Gejala TB / Terduga' ? 'selected' : '' }}>Gejala TB / Terduga</option>
                         <option value="Mulai TPT (Pencegahan)" {{ $resultFilter == 'Mulai TPT (Pencegahan)' ? 'selected' : '' }}>Mulai TPT (Pencegahan)</option>
@@ -115,12 +118,21 @@
                                     @endif
                                 </td>
                                 <td>
-                                    @if(stripos($c->screening_result, 'Gejala') !== false || stripos($c->screening_result, 'Positif') !== false)
+                                    @if($c->isTerdugaResult())
                                         <span class="badge badge-danger font-weight-bold"><i class="fas fa-exclamation-triangle mr-1"></i> {{ $c->screening_result }}</span>
                                     @elseif(stripos($c->screening_result, 'TPT') !== false)
                                         <span class="badge badge-info font-weight-bold"><i class="fas fa-shield-virus mr-1"></i> {{ $c->screening_result }}</span>
-                                    @else
+                                    @elseif($c->isBukanTerdugaResult())
                                         <span class="badge badge-success font-weight-bold"><i class="fas fa-check-circle mr-1"></i> {{ $c->screening_result }}</span>
+                                    @else
+                                        <span class="badge badge-secondary font-weight-bold">{{ $c->screening_result ?: 'Belum Skrining' }}</span>
+                                    @endif
+                                    @if($c->latestScreening)
+                                        <div class="mt-1">
+                                            <a href="{{ route('screenings.show', $c->latestScreening->encrypted_id) }}" class="text-xs text-primary font-weight-bold">
+                                                Lihat {{ $c->latestScreening->code }}
+                                            </a>
+                                        </div>
                                     @endif
                                 </td>
                                 <td>
@@ -132,7 +144,9 @@
                                             <i class="fas fa-edit"></i>
                                         </a>
                                         <button type="button" class="btn btn-danger btn-xs" title="Hapus Kontak" 
-                                                onclick="confirmDelete('{{ route('contacts.destroy', $c->encrypted_id) }}', '{{ addslashes($c->name) }}')">
+                                                data-delete-url="{{ route('contacts.destroy', $c->encrypted_id) }}"
+                                                        data-delete-label="{{ $c->name }}"
+                                                        onclick="confirmDelete(this.dataset.deleteUrl, this.dataset.deleteLabel)">
                                             <i class="fas fa-trash"></i>
                                         </button>
                                     </div>

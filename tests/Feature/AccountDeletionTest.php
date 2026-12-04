@@ -112,4 +112,34 @@ class AccountDeletionTest extends TestCase
         $response->assertSee('Penghapusan Akun');
         $response->assertSee('account-deletion');
     }
+
+    /**
+     * Test non-patient institutional roles (Officer/Admin) cannot self-delete via DELETE /api/account.
+     */
+    public function test_api_delete_account_forbids_officer_and_admin_self_deletion()
+    {
+        $officerUser = User::create([
+            'name'         => 'Petugas Test',
+            'username'     => 'petugas_del_' . uniqid(),
+            'email'        => 'petugas_del_' . uniqid() . '@example.com',
+            'phone'        => '0813' . rand(10000000, 99999999),
+            'password'     => Hash::make('password123'),
+            'user_type_id' => 3,
+            'is_active'    => true,
+        ]);
+
+        Sanctum::actingAs($officerUser, ['*']);
+
+        try {
+            $response = $this->deleteJson('/api/account');
+            $response->assertStatus(403);
+            $this->assertDatabaseHas('users', ['id' => $officerUser->id]);
+        } finally {
+            \DB::table('personal_access_tokens')
+                ->where('tokenable_type', User::class)
+                ->where('tokenable_id', $officerUser->id)
+                ->delete();
+            User::where('id', $officerUser->id)->delete();
+        }
+    }
 }

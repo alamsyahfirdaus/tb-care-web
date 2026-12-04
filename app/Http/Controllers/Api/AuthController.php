@@ -805,6 +805,15 @@ class AuthController extends Controller
             ], 401);
         }
 
+        // Batasi penghapusan akun mandiri di aplikasi mobile hanya untuk Pasien (user_type_id == 2).
+        // Akun Admin/Petugas/Kader bersifat institusional dan dikelola administrator faskes/Dinkes.
+        if ((int) $user->user_type_id !== 2) {
+            return response()->json([
+                'status'  => 'error',
+                'message' => 'Penghapusan akun mandiri hanya tersedia untuk akun Pasien. Silakan hubungi administrator faskes Anda.',
+            ], 403);
+        }
+
         DB::transaction(function () use ($user) {
             $patient = $user->patient;
             if ($patient) {

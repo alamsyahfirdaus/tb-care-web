@@ -12,7 +12,7 @@
                 <i class="fas fa-exclamation-triangle fa-2x mr-3"></i>
                 <div>
                     <h5 class="alert-heading mb-1 font-weight-bold">Perhatian: Terdapat {{ $perluTindakLanjut }} Kasus Skrining Perlu Tindak Lanjut!</h5>
-                    <span>Responden teridentifikasi memiliki gejala klinis TB batuk >= 2 minggu atau batuk darah yang membutuhkan pemeriksaan dahak TCM di Puskesmas.</span>
+                    <span>Terdapat kasus skrining kontak serumah (Terduga TB / prioritas) yang membutuhkan verifikasi dan rujukan pemeriksaan klinis di Puskesmas.</span>
                 </div>
                 <div class="ml-auto">
                     <a href="{{ route('screenings.action_needed') }}" class="btn btn-sm btn-light font-weight-bold text-danger text-nowrap">
@@ -117,6 +117,45 @@
                     <span class="info-box-text text-muted text-uppercase font-weight-bold" style="font-size: 0.75rem;">Konten Edukasi</span>
                     <span class="info-box-number text-xl font-weight-bold text-dark">{{ number_format($totalEdukasi) }}</span>
                     <a href="{{ route('education.index') }}" class="text-xs text-indigo font-weight-bold">Kelola Materi <i class="fas fa-arrow-circle-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screening Result & Workflow Summary Strip (Backend SSOT) -->
+    <div class="row mb-3">
+        <div class="col-12">
+            <div class="card shadow-sm mb-0">
+                <div class="card-body py-2 px-3 d-flex flex-wrap justify-content-between align-items-center">
+                    <div class="font-weight-bold text-dark text-sm mr-3 my-1">
+                        <i class="fas fa-clipboard-check text-primary mr-1"></i> Klasifikasi Hasil &amp; Status Skrining:
+                    </div>
+                    <div class="d-flex flex-wrap align-items-center">
+                        <a href="{{ route('screenings.index', ['result' => 'Terduga TB']) }}" class="badge badge-tb-terduga mr-2 my-1">
+                            Terduga TB: {{ number_format($terdugaTbCount) }}
+                        </a>
+                        <a href="{{ route('screenings.index', ['result' => 'Bukan Terduga TB']) }}" class="badge badge-tb-bukan-terduga mr-2 my-1">
+                            Bukan Terduga TB: {{ number_format($bukanTerdugaTbCount) }}
+                        </a>
+                        <a href="{{ route('screenings.index', ['result' => 'legacy']) }}" class="badge badge-tb-legacy mr-2 my-1">
+                            Legacy (Lama): {{ number_format($legacyScreeningCount) }}
+                        </a>
+                        <a href="{{ route('screenings.action_needed') }}" class="badge badge-danger px-2 py-1 mr-2 my-1">
+                            Perlu Tindak Lanjut: {{ number_format($perluTindakLanjut) }}
+                        </a>
+                        <a href="{{ route('screenings.index', ['status' => 'Dalam Pemantauan']) }}" class="badge badge-warning text-dark px-2 py-1 mr-2 my-1">
+                            Dalam Pemantauan: {{ number_format($dalamPemantauanCount) }}
+                        </a>
+                        <a href="{{ route('screenings.index', ['status' => 'Selesai']) }}" class="badge badge-success px-2 py-1 mr-2 my-1">
+                            Selesai: {{ number_format($selesaiScreeningCount) }}
+                        </a>
+                        <a href="{{ route('screenings.index', ['age_category' => '<15']) }}" class="badge badge-info px-2 py-1 mr-2 my-1">
+                            Usia &lt; 15 Th: {{ number_format($ageUnder15Count) }}
+                        </a>
+                        <a href="{{ route('screenings.index', ['age_category' => '>=15']) }}" class="badge badge-primary px-2 py-1 my-1">
+                            Usia &ge; 15 Th: {{ number_format($ageFifteenPlusCount) }}
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -289,9 +328,9 @@
                                 <tr>
                                     <th style="width: 40px;" class="text-center">No</th>
                                     <th>Kode</th>
-                                    <th>Nama Pasien</th>
+                                    <th>Subjek Kontak / Responden</th>
                                     <th>Puskesmas / Wilayah</th>
-                                    <th>Kategori Risiko</th>
+                                    <th>Hasil &amp; Risiko</th>
                                     <th>Status</th>
                                     <th>Tanggal</th>
                                     <th style="width: 80px;" class="text-center">Aksi</th>
@@ -308,20 +347,34 @@
                                         </td>
                                         <td>
                                             <span class="font-weight-bold">{{ $scr->person_name }}</span>
-                                            <div class="text-muted text-xs">{{ $scr->age }} Th &bull; {{ $scr->gender == 'L' ? 'Laki-laki' : 'Perempuan' }}</div>
+                                            <div class="text-muted text-xs">
+                                                {{ $scr->displaySubjectAge() ?? '-' }} Th &bull; {{ $scr->gender == 'L' ? 'Laki-laki' : 'Perempuan' }}
+                                                @if($scr->closeContact)
+                                                    &bull; Kontak ({{ $scr->closeContact->relationship }})
+                                                @endif
+                                            </div>
                                         </td>
                                         <td>
                                             <div>{{ optional($scr->puskesmas)->name ?? 'Puskesmas' }}</div>
                                             <div class="text-muted text-xs">Kec. {{ optional($scr->subdistrict)->name ?? '-' }}</div>
                                         </td>
                                         <td>
-                                            @if($scr->risk_level == 'Risiko Tinggi')
-                                                <span class="badge badge-tb-tinggi"><i class="fas fa-radiation mr-1"></i> Risiko Tinggi</span>
-                                            @elseif($scr->risk_level == 'Risiko Sedang')
-                                                <span class="badge badge-tb-sedang"><i class="fas fa-exclamation mr-1"></i> Risiko Sedang</span>
+                                            @if($scr->isTerdugaTb())
+                                                <span class="badge badge-tb-terduga d-inline-block mb-1">Terduga TB</span>
+                                            @elseif($scr->isBukanTerdugaTb())
+                                                <span class="badge badge-tb-bukan-terduga d-inline-block mb-1">Bukan Terduga TB</span>
                                             @else
-                                                <span class="badge badge-tb-rendah"><i class="fas fa-check mr-1"></i> Risiko Rendah</span>
+                                                <span class="badge badge-tb-legacy d-inline-block mb-1">Legacy</span>
                                             @endif
+                                            <div>
+                                                @if($scr->risk_level == 'Risiko Tinggi')
+                                                    <span class="badge badge-tb-tinggi"><i class="fas fa-radiation mr-1"></i> Risiko Tinggi</span>
+                                                @elseif($scr->risk_level == 'Risiko Sedang')
+                                                    <span class="badge badge-tb-sedang"><i class="fas fa-exclamation mr-1"></i> Risiko Sedang</span>
+                                                @else
+                                                    <span class="badge badge-tb-rendah"><i class="fas fa-check mr-1"></i> Risiko Rendah</span>
+                                                @endif
+                                            </div>
                                         </td>
                                         <td>
                                             @if($scr->status == 'Perlu Tindak Lanjut')

@@ -64,12 +64,32 @@
 
             @if($type == 'screening')
             <div class="col-md-3 mb-2">
+                <label class="small text-muted font-weight-bold">Hasil Skrining TB</label>
+                <select name="screening_result" class="form-control">
+                    <option value="">-- Semua Hasil Skrining --</option>
+                    <option value="Terduga TB" {{ ($screeningResult ?? '') === 'Terduga TB' ? 'selected' : '' }}>Terduga TB</option>
+                    <option value="Bukan Terduga TB" {{ ($screeningResult ?? '') === 'Bukan Terduga TB' ? 'selected' : '' }}>Bukan Terduga TB</option>
+                    <option value="legacy" {{ ($screeningResult ?? '') === 'legacy' ? 'selected' : '' }}>Rekam Lama (Legacy)</option>
+                </select>
+            </div>
+
+            <div class="col-md-3 mb-2">
                 <label class="small text-muted font-weight-bold">Tingkat Risiko</label>
                 <select name="risk_level" class="form-control select2">
                     <option value="">-- Semua Kategori Risiko --</option>
-                    <option value="tinggi" {{ $riskLevel == 'tinggi' ? 'selected' : '' }}>Risiko Tinggi</option>
-                    <option value="sedang" {{ $riskLevel == 'sedang' ? 'selected' : '' }}>Risiko Sedang</option>
-                    <option value="rendah" {{ $riskLevel == 'rendah' ? 'selected' : '' }}>Risiko Rendah</option>
+                    <option value="tinggi" {{ $riskLevel == 'tinggi' || $riskLevel == 'Risiko Tinggi' ? 'selected' : '' }}>Risiko Tinggi</option>
+                    <option value="sedang" {{ $riskLevel == 'sedang' || $riskLevel == 'Risiko Sedang' ? 'selected' : '' }}>Risiko Sedang</option>
+                    <option value="rendah" {{ $riskLevel == 'rendah' || $riskLevel == 'Risiko Rendah' ? 'selected' : '' }}>Risiko Rendah</option>
+                </select>
+            </div>
+
+            <div class="col-md-3 mb-2">
+                <label class="small text-muted font-weight-bold">Status Tindak Lanjut</label>
+                <select name="status" class="form-control">
+                    <option value="">-- Semua Status --</option>
+                    <option value="Perlu Tindak Lanjut" {{ ($statusFilter ?? '') === 'Perlu Tindak Lanjut' ? 'selected' : '' }}>Perlu Tindak Lanjut</option>
+                    <option value="Dalam Pemantauan" {{ ($statusFilter ?? '') === 'Dalam Pemantauan' ? 'selected' : '' }}>Dalam Pemantauan</option>
+                    <option value="Selesai" {{ ($statusFilter ?? '') === 'Selesai' ? 'selected' : '' }}>Selesai</option>
                 </select>
             </div>
             @endif
@@ -105,40 +125,85 @@
     
     <div class="card-body">
         @if($type == 'screening')
+            @if(!empty($screeningSummary))
+                <div class="d-flex flex-wrap mb-3">
+                    <span class="badge badge-light border px-2 py-1 mr-2 mb-1">Total: <strong>{{ $screeningSummary['total'] }}</strong></span>
+                    <span class="badge badge-tb-terduga mr-2 mb-1">Terduga TB: {{ $screeningSummary['terduga_tb'] }}</span>
+                    <span class="badge badge-tb-bukan-terduga mr-2 mb-1">Bukan Terduga TB: {{ $screeningSummary['bukan_terduga_tb'] }}</span>
+                    <span class="badge badge-tb-legacy mr-2 mb-1">Legacy: {{ $screeningSummary['legacy'] }}</span>
+                    <span class="badge badge-danger px-2 py-1 mr-2 mb-1">Perlu Tindak Lanjut: {{ $screeningSummary['action_needed'] }}</span>
+                    <span class="badge badge-warning text-dark px-2 py-1 mr-2 mb-1">Dalam Pemantauan: {{ $screeningSummary['monitoring'] }}</span>
+                    <span class="badge badge-success px-2 py-1 mb-1">Selesai: {{ $screeningSummary['completed'] }}</span>
+                </div>
+            @endif
             <div class="table-responsive">
                 <table id="reportScreeningsTable" class="table table-bordered table-hover data-table align-middle w-100 mb-0">
                     <thead class="bg-light">
                         <tr>
                             <th style="width: 50px;" class="text-center">No</th>
                             <th>Kode Skrining</th>
-                            <th>Nama Peserta</th>
+                            <th>Subjek Kontak &amp; Pasien Indeks</th>
                             <th>JK / Usia</th>
                             <th>Puskesmas / Wilayah</th>
-                            <th class="text-center">Skor</th>
+                            <th>Hasil Skrining</th>
                             <th>Kategori Risiko</th>
+                            <th class="text-center">RF / Gejala</th>
                             <th>Status</th>
                             <th>Tanggal</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach($data as $idx => $row)
+                        @php
+                            $subjectAge = $row->displaySubjectAge();
+                            $isLegacy = $row->isLegacyRecord();
+                            $symptomCountDisplay = $isLegacy
+                                ? $row->symptoms_count
+                                : (($row->has_main_symptom ? 1 : 0) + ($row->additional_symptoms_count ?? 0));
+                        @endphp
                         <tr>
                             <td class="text-center text-muted font-weight-bold">{{ $loop->iteration }}</td>
-                            <td><span class="badge badge-light border text-primary font-weight-bold">{{ $row->code }}</span></td>
-                            <td><strong>{{ $row->person_name ?? $row->name }}</strong><div class="small text-muted">NIK: {{ $row->nik ?? ($row->user->nik ?? '-') }}</div></td>
-                            <td>{{ $row->gender == 'L' || $row->gender == 'male' ? 'L' : 'P' }} / {{ $row->age }} Thn</td>
-                            <td>{{ $row->puskesmas->name ?? '-' }}<div class="small text-muted">{{ $row->subdistrict->name ?? '-' }}</div></td>
-                            <td class="text-center" data-order="{{ $row->total_score }}"><span class="badge badge-light border">{{ $row->total_score }}</span></td>
                             <td>
-                                @if(stripos($row->risk_level, 'tinggi') !== false)
-                                    <span class="badge badge-danger px-2 py-1"><i class="fas fa-exclamation-triangle mr-1"></i>Tinggi</span>
-                                @elseif(stripos($row->risk_level, 'sedang') !== false)
-                                    <span class="badge badge-warning px-2 py-1"><i class="fas fa-exclamation-circle mr-1"></i>Sedang</span>
+                                <a href="{{ route('screenings.show', $row->encrypted_id) }}" class="badge badge-light border text-primary font-weight-bold">{{ $row->code }}</a>
+                            </td>
+                            <td>
+                                <strong>{{ $row->person_name ?? $row->name }}</strong>
+                                @if($row->closeContact)
+                                    <span class="badge badge-info text-xs ml-1">{{ $row->closeContact->relationship }}</span>
+                                @endif
+                                @if($row->patient)
+                                    <div class="small text-muted">Pasien Indeks: {{ optional($row->patient->user)->name ?? $row->patient->name ?? '-' }}</div>
+                                @endif
+                                <div class="small text-muted">NIK: {{ $row->nik ?? ($row->user->nik ?? '-') }}</div>
+                            </td>
+                            <td>{{ $row->gender == 'L' || $row->gender == 'male' ? 'L' : 'P' }} / {{ !is_null($subjectAge) ? ($subjectAge . ' Thn') : '-' }}</td>
+                            <td>{{ $row->puskesmas->name ?? '-' }}<div class="small text-muted">{{ $row->subdistrict->name ?? '-' }}</div></td>
+                            <td>
+                                @if($row->isTerdugaTb())
+                                    <span class="badge badge-tb-terduga">Terduga TB</span>
+                                @elseif($row->isBukanTerdugaTb())
+                                    <span class="badge badge-tb-bukan-terduga">Bukan Terduga TB</span>
                                 @else
-                                    <span class="badge badge-success px-2 py-1"><i class="fas fa-check-circle mr-1"></i>Rendah</span>
+                                    <span class="badge badge-tb-legacy">Legacy</span>
                                 @endif
                             </td>
-                            <td><span class="badge badge-light border">{{ strtoupper($row->status) }}</span></td>
+                            <td>
+                                @if($row->risk_level === 'Risiko Tinggi' || strtolower((string) $row->risk_level) === 'tinggi')
+                                    <span class="badge badge-danger px-2 py-1"><i class="fas fa-exclamation-triangle mr-1"></i>Risiko Tinggi</span>
+                                @elseif($row->risk_level === 'Risiko Sedang' || strtolower((string) $row->risk_level) === 'sedang')
+                                    <span class="badge badge-warning px-2 py-1 text-dark"><i class="fas fa-exclamation-circle mr-1"></i>Risiko Sedang</span>
+                                @else
+                                    <span class="badge badge-success px-2 py-1"><i class="fas fa-check-circle mr-1"></i>Risiko Rendah</span>
+                                @endif
+                            </td>
+                            <td class="text-center">
+                                @if(!$isLegacy)
+                                    <span class="text-xs font-weight-bold">RF: {{ $row->risk_factors_count ?? 0 }} | G: {{ $symptomCountDisplay }}</span>
+                                @else
+                                    <span class="text-xs text-muted">Skor: {{ $row->total_score }}</span>
+                                @endif
+                            </td>
+                            <td><span class="badge badge-light border">{{ $row->status }}</span></td>
                             <td data-order="{{ $row->screened_at ? $row->screened_at->timestamp : ($row->created_at ? $row->created_at->timestamp : 0) }}">
                                 <small class="text-muted">{{ $row->screened_at ? $row->screened_at->format('d/m/Y') : ($row->created_at ? $row->created_at->format('d/m/Y') : '-') }}</small>
                             </td>
@@ -195,6 +260,8 @@
                             <th>Kabupaten / Kota</th>
                             <th class="text-center">Total Pasien</th>
                             <th class="text-center">Total Skrining</th>
+                            <th class="text-center text-danger">Terduga TB</th>
+                            <th class="text-center text-success">Bukan Terduga TB</th>
                             <th class="text-center text-danger">Risiko Tinggi</th>
                             <th class="text-center text-warning">Risiko Sedang</th>
                             <th class="text-center text-success">Risiko Rendah</th>
@@ -209,6 +276,8 @@
                             <td>{{ $pkm->subdistrict->district->name ?? '-' }}</td>
                             <td class="text-center font-weight-bold" data-order="{{ $pkm->patients_count }}">{{ $pkm->patients_count }}</td>
                             <td class="text-center font-weight-bold" data-order="{{ $pkm->screenings_count }}">{{ $pkm->screenings_count }}</td>
+                            <td class="text-center" data-order="{{ $pkm->terduga_tb_count }}"><span class="badge badge-tb-terduga">{{ $pkm->terduga_tb_count }}</span></td>
+                            <td class="text-center" data-order="{{ $pkm->bukan_terduga_tb_count }}"><span class="badge badge-tb-bukan-terduga">{{ $pkm->bukan_terduga_tb_count }}</span></td>
                             <td class="text-center" data-order="{{ $pkm->high_risk_count }}"><span class="badge badge-danger px-2 py-1">{{ $pkm->high_risk_count }}</span></td>
                             <td class="text-center" data-order="{{ $pkm->medium_risk_count }}"><span class="badge badge-warning px-2 py-1">{{ $pkm->medium_risk_count }}</span></td>
                             <td class="text-center" data-order="{{ $pkm->low_risk_count }}"><span class="badge badge-success px-2 py-1">{{ $pkm->low_risk_count }}</span></td>

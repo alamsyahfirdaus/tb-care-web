@@ -94,32 +94,47 @@ class CloseContactController extends Controller
         $latestScreeningData = null;
         if ($latestScreening) {
             $latestScreeningData = [
-                'id'                    => $latestScreening->id,
-                'code'                  => $latestScreening->code,
-                'risk_level'            => $latestScreening->risk_level,
-                'status'                => $latestScreening->status,
-                'total_score'           => $latestScreening->total_score,
-                'symptoms_count'        => $latestScreening->symptoms_count,
-                'has_critical_symptom'  => (bool) $latestScreening->has_critical_symptom,
-                'recommendation'        => $latestScreening->recommendation,
-                'notes'                 => $latestScreening->notes,
-                'screened_at'           => $latestScreening->screened_at ? $latestScreening->screened_at->format('Y-m-d H:i') : null,
-                'screened_at_formatted' => $latestScreening->screened_at ? $latestScreening->screened_at->isoFormat('D MMMM Y') : null,
+                'id'                        => $latestScreening->id,
+                'code'                      => $latestScreening->code,
+                'screening_result'          => $latestScreening->screening_result,
+                'matched_rule'              => $latestScreening->matched_rule,
+                'risk_level'                => $latestScreening->risk_level,
+                'status'                    => $latestScreening->status,
+                'total_score'               => $latestScreening->total_score,
+                'symptoms_count'            => $latestScreening->symptoms_count,
+                'additional_symptoms_count' => $latestScreening->additional_symptoms_count,
+                'risk_factors_count'        => $latestScreening->risk_factors_count,
+                'bmi_value'                 => $latestScreening->bmi_value,
+                'age_at_screening'          => $latestScreening->age_at_screening ?? $latestScreening->age,
+                'age_category'              => $latestScreening->age_category,
+                'has_critical_symptom'      => (bool) $latestScreening->has_critical_symptom,
+                'is_legacy'                 => $latestScreening->isLegacyRecord(),
+                'recommendation'            => $latestScreening->recommendation,
+                'notes'                     => $latestScreening->notes,
+                'screened_at'               => $latestScreening->screened_at ? $latestScreening->screened_at->format('Y-m-d H:i') : null,
+                'screened_at_formatted'     => $latestScreening->screened_at ? $latestScreening->screened_at->locale('id')->isoFormat('D MMMM Y') : null,
             ];
         }
 
         $screenings = $contact->screenings ?? collect([]);
         $screeningsList = $screenings->map(function ($s) {
             return [
-                'id'                    => $s->id,
-                'code'                  => $s->code,
-                'risk_level'            => $s->risk_level,
-                'status'                => $s->status,
-                'total_score'           => $s->total_score,
-                'symptoms_count'        => $s->symptoms_count,
-                'recommendation'        => $s->recommendation,
-                'screened_at'           => $s->screened_at ? $s->screened_at->format('Y-m-d H:i') : null,
-                'screened_at_formatted' => $s->screened_at ? $s->screened_at->isoFormat('D MMMM Y') : null,
+                'id'                        => $s->id,
+                'code'                      => $s->code,
+                'screening_result'          => $s->screening_result,
+                'matched_rule'              => $s->matched_rule,
+                'risk_level'                => $s->risk_level,
+                'status'                    => $s->status,
+                'total_score'               => $s->total_score,
+                'symptoms_count'            => $s->symptoms_count,
+                'additional_symptoms_count' => $s->additional_symptoms_count,
+                'risk_factors_count'        => $s->risk_factors_count,
+                'bmi_value'                 => $s->bmi_value,
+                'age_at_screening'          => $s->age_at_screening ?? $s->age,
+                'is_legacy'                 => $s->isLegacyRecord(),
+                'recommendation'            => $s->recommendation,
+                'screened_at'               => $s->screened_at ? $s->screened_at->format('Y-m-d H:i') : null,
+                'screened_at_formatted'     => $s->screened_at ? $s->screened_at->locale('id')->isoFormat('D MMMM Y') : null,
             ];
         })->values()->all();
 
@@ -254,7 +269,7 @@ class CloseContactController extends Controller
             'gender'           => 'required|in:L,P',
             'date_of_birth'    => 'nullable|date|before_or_equal:today',
             'age'              => 'nullable|integer|min:0|max:120',
-            'nik'              => 'nullable|string|max:30',
+            'nik'              => 'nullable|digits:16',
             'phone'            => 'nullable|string|max:30',
             'address'          => 'nullable|string',
             'screening_date'   => 'nullable|date',
@@ -281,28 +296,32 @@ class CloseContactController extends Controller
             ], 422);
         }
 
-        // Hitung umur secara otomatis jika tanggal lahir diberikan
-        $dob = $request->filled('date_of_birth') ? Carbon::parse($request->date_of_birth) : null;
+        $tz = config('screening.timezone', 'Asia/Jakarta');
+        $dob = $request->filled('date_of_birth') ? Carbon::parse($request->date_of_birth, $tz) : null;
         $age = $dob ? $dob->age : ($request->filled('age') ? (int) $request->age : 0);
+        $isPatientActor = $user && (int) $user->user_type_id === 2;
 
         $maxAttempts = 5;
         $attempt = 0;
         $contact = null;
-        $prefix = 'KONT-' . Carbon::now()->format('Ym') . '-';
+        $prefix = 'KONT-' . Carbon::now($tz)->format('Ym') . '-';
 
         while ($attempt < $maxAttempts) {
             $attempt++;
-            $lastContact = CloseContact::where('contact_code', 'like', $prefix . '%')->orderByDesc('id')->first();
-            $nextSeq = 1;
-            if ($lastContact && preg_match('/KONT-\d+-(\d+)/', $lastContact->contact_code, $matches)) {
-                $nextSeq = intval($matches[1]) + $attempt;
-            } else {
-                $nextSeq = $attempt;
-            }
-            $code = $prefix . str_pad($nextSeq, 4, '0', STR_PAD_LEFT);
-
             try {
-                $contact = DB::transaction(function () use ($request, $patient, $code, $dob, $age) {
+                $contact = DB::transaction(function () use ($request, $patient, $prefix, $attempt, $dob, $age, $isPatientActor) {
+                    $lastContact = CloseContact::where('contact_code', 'like', $prefix . '%')
+                        ->orderByDesc('id')
+                        ->lockForUpdate()
+                        ->first();
+                    $nextSeq = 1;
+                    if ($lastContact && preg_match('/KONT-\d+-(\d+)/', $lastContact->contact_code, $matches)) {
+                        $nextSeq = intval($matches[1]) + $attempt;
+                    } else {
+                        $nextSeq = $attempt;
+                    }
+                    $code = $prefix . str_pad($nextSeq, 4, '0', STR_PAD_LEFT);
+
                     $c = new CloseContact();
                     $c->contact_code     = $code;
                     $c->patient_id       = $patient->id;
@@ -314,9 +333,10 @@ class CloseContactController extends Controller
                     $c->nik              = $request->filled('nik') ? trim($request->nik) : null;
                     $c->phone            = $request->filled('phone') ? trim($request->phone) : null;
                     $c->address          = $request->filled('address') ? trim($request->address) : null;
-                    $c->screening_date   = $request->filled('screening_date') ? $request->screening_date : null;
-                    $c->screening_result = $request->filled('screening_result') ? trim($request->screening_result) : 'Belum Skrining';
-                    $c->tpt_status       = $request->filled('tpt_status') ? trim($request->tpt_status) : 'Tidak Perlu';
+                    // Patients must not forge clinical screening outcomes/TPT statuses on creation
+                    $c->screening_date   = (!$isPatientActor && $request->filled('screening_date')) ? $request->screening_date : null;
+                    $c->screening_result = (!$isPatientActor && $request->filled('screening_result')) ? trim($request->screening_result) : 'Belum Skrining';
+                    $c->tpt_status       = (!$isPatientActor && $request->filled('tpt_status')) ? trim($request->tpt_status) : 'Tidak Perlu';
                     $c->notes            = $request->filled('notes') ? trim($request->notes) : null;
                     $c->save();
 
@@ -382,7 +402,7 @@ class CloseContactController extends Controller
             'gender'           => 'required|in:L,P',
             'date_of_birth'    => 'nullable|date|before_or_equal:today',
             'age'              => 'nullable|integer|min:0|max:120',
-            'nik'              => 'nullable|string|max:30',
+            'nik'              => 'nullable|digits:16',
             'phone'            => 'nullable|string|max:30',
             'address'          => 'nullable|string',
             'screening_date'   => 'nullable|date',
@@ -409,10 +429,14 @@ class CloseContactController extends Controller
             ], 422);
         }
 
-        $dob = $request->filled('date_of_birth') ? Carbon::parse($request->date_of_birth) : ($contact->date_of_birth ? Carbon::parse($contact->date_of_birth) : null);
+        $tz = config('screening.timezone', 'Asia/Jakarta');
+        $dob = $request->filled('date_of_birth')
+            ? Carbon::parse($request->date_of_birth, $tz)
+            : ($contact->date_of_birth ? Carbon::parse($contact->date_of_birth, $tz) : null);
         $age = $dob ? $dob->age : ($request->filled('age') ? (int) $request->age : $contact->age);
+        $isPatientActor = $user && (int) $user->user_type_id === 2;
 
-        DB::transaction(function () use ($request, $contact, $dob, $age) {
+        DB::transaction(function () use ($request, $contact, $dob, $age, $isPatientActor) {
             $contact->name             = trim($request->name);
             $contact->relationship     = trim($request->relationship);
             $contact->gender           = $request->gender;
@@ -421,14 +445,16 @@ class CloseContactController extends Controller
             $contact->nik              = $request->filled('nik') ? trim($request->nik) : null;
             $contact->phone            = $request->filled('phone') ? trim($request->phone) : null;
             $contact->address          = $request->filled('address') ? trim($request->address) : null;
-            if ($request->has('screening_date')) {
-                $contact->screening_date = $request->filled('screening_date') ? $request->screening_date : null;
-            }
-            if ($request->has('screening_result')) {
-                $contact->screening_result = trim($request->screening_result);
-            }
-            if ($request->has('tpt_status')) {
-                $contact->tpt_status = trim($request->tpt_status);
+            if (!$isPatientActor) {
+                if ($request->has('screening_date')) {
+                    $contact->screening_date = $request->filled('screening_date') ? $request->screening_date : null;
+                }
+                if ($request->has('screening_result')) {
+                    $contact->screening_result = trim($request->screening_result);
+                }
+                if ($request->has('tpt_status')) {
+                    $contact->tpt_status = trim($request->tpt_status);
+                }
             }
             if ($request->has('notes')) {
                 $contact->notes = $request->filled('notes') ? trim($request->notes) : null;

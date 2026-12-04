@@ -600,15 +600,16 @@
 
                         <!-- TAB 5: RIWAYAT SKRINING -->
                         <div class="tab-pane fade" id="tab-skrining" role="tabpanel">
-                            <h6 class="font-weight-bold text-dark mb-3"><i class="fas fa-stethoscope mr-1 text-warning"></i> Riwayat Skrining Mandiri & Faskes</h6>
+                            <h6 class="font-weight-bold text-dark mb-3"><i class="fas fa-stethoscope mr-1 text-warning"></i> Riwayat Skrining Anggota Kontak Serumah &amp; Faskes</h6>
                             @if($patient->screenings->count() > 0)
                                 <div class="table-responsive">
                                     <table id="patientScreeningsTable" class="table table-sm table-bordered table-hover data-table">
                                         <thead class="bg-light">
                                             <tr>
                                                 <th>Kode Skrining</th>
+                                                <th>Subjek Kontak Serumah</th>
                                                 <th>Tanggal</th>
-                                                <th>Total Skor</th>
+                                                <th>Hasil Skrining</th>
                                                 <th>Kategori Risiko</th>
                                                 <th>Status</th>
                                                 <th>Rekomendasi Medis</th>
@@ -619,8 +620,24 @@
                                             @foreach($patient->screenings as $scr)
                                                 <tr>
                                                     <td class="font-weight-bold text-primary">{{ $scr->code }}</td>
-                                                    <td data-order="{{ $scr->screened_at ? $scr->screened_at->timestamp : $scr->created_at->timestamp }}">{{ $scr->screened_at ? $scr->screened_at->format('d/m/Y H:i') : $scr->created_at->format('d/m/Y') }}</td>
-                                                    <td class="font-weight-bold">{{ $scr->total_score }}</td>
+                                                    <td>
+                                                        <strong class="text-dark">{{ $scr->person_name }}</strong>
+                                                        @if($scr->closeContact)
+                                                            <div class="text-xs text-muted">Kontak: {{ $scr->closeContact->relationship }} &bull; {{ $scr->displaySubjectAge() ?? '-' }} th</div>
+                                                        @endif
+                                                    </td>
+                                                    <td data-order="{{ $scr->screened_at ? $scr->screened_at->timestamp : $scr->created_at->timestamp }}">
+                                                        {{ $scr->screened_at ? $scr->screened_at->format('d/m/Y H:i') : $scr->created_at->format('d/m/Y') }}
+                                                    </td>
+                                                    <td>
+                                                        @if($scr->isTerdugaTb())
+                                                            <span class="badge badge-tb-terduga">Terduga TB</span>
+                                                        @elseif($scr->isBukanTerdugaTb())
+                                                            <span class="badge badge-tb-bukan-terduga">Bukan Terduga TB</span>
+                                                        @else
+                                                            <span class="badge badge-tb-legacy">Legacy ({{ $scr->total_score }})</span>
+                                                        @endif
+                                                    </td>
                                                     <td>
                                                         @if($scr->risk_level == 'Risiko Tinggi')
                                                             <span class="badge badge-tb-tinggi">Risiko Tinggi</span>
@@ -633,7 +650,7 @@
                                                     <td>
                                                         <span class="badge badge-light border font-weight-bold">{{ $scr->status }}</span>
                                                     </td>
-                                                    <td class="text-xs" style="max-width: 300px;">{{ $scr->recommendation ?? '-' }}</td>
+                                                    <td class="text-xs" style="max-width: 260px;">{{ $scr->recommendation ?? '-' }}</td>
                                                     <td class="text-center">
                                                         <a href="{{ route('screenings.show', $scr->encrypted_id) }}" class="btn btn-xs btn-primary font-weight-bold">
                                                             <i class="fas fa-eye"></i> Detail Skrining
@@ -646,14 +663,14 @@
                                 </div>
                             @else
                                 <div class="text-center py-4 text-muted">
-                                    <i class="fas fa-info-circle mr-1"></i> Belum ada riwayat pengisian kuesioner skrining TB untuk pasien ini.
+                                    <i class="fas fa-info-circle mr-1"></i> Belum ada riwayat pengisian kuesioner skrining TB untuk anggota serumah pasien ini.
                                 </div>
                             @endif
                         </div>
 
                         <!-- TAB 6: KONTAK ERAT -->
                         <div class="tab-pane fade" id="tab-kontak" role="tabpanel">
-                            <h6 class="font-weight-bold text-dark mb-3"><i class="fas fa-people-arrows mr-1 text-teal"></i> Investigasi Kontak Erat & Keluarga Serumah</h6>
+                            <h6 class="font-weight-bold text-dark mb-3"><i class="fas fa-people-arrows mr-1 text-teal"></i> Investigasi Kontak Erat &amp; Keluarga Serumah</h6>
                             @if($patient->closeContacts->count() > 0)
                                 <div class="table-responsive">
                                     <table id="patientContactsTable" class="table table-sm table-bordered table-hover data-table">
@@ -662,10 +679,11 @@
                                                 <th>Kode Kontak</th>
                                                 <th>Nama Kontak</th>
                                                 <th>Hubungan</th>
-                                                <th>JK & Umur</th>
+                                                <th>Tgl Lahir &amp; JK/Umur</th>
                                                 <th>No. HP</th>
-                                                <th>Hasil Skrining Kontak</th>
+                                                <th>Hasil Skrining Terakhir</th>
                                                 <th>Status TPT</th>
+                                                <th class="text-center">Skrining</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -674,17 +692,34 @@
                                                     <td class="font-weight-bold text-primary">{{ $cc->contact_code }}</td>
                                                     <td class="font-weight-bold text-dark">{{ $cc->name }}</td>
                                                     <td><span class="badge badge-light border">{{ $cc->relationship }}</span></td>
-                                                    <td>{{ $cc->gender == 'L' ? 'L' : 'P' }} &bull; {{ $cc->age }} th</td>
+                                                    <td>
+                                                        <div>{{ $cc->gender == 'L' ? 'L' : 'P' }} &bull; {{ $cc->age }} th</div>
+                                                        <small class="text-muted">Lahir: {{ $cc->date_of_birth ? $cc->date_of_birth->format('d/m/Y') : '-' }}</small>
+                                                    </td>
                                                     <td>{{ $cc->phone ?? '-' }}</td>
                                                     <td>
-                                                        @if(stripos($cc->screening_result, 'Gejala') !== false || stripos($cc->screening_result, 'Positif') !== false)
+                                                        @if($cc->isTerdugaResult())
                                                             <span class="badge badge-danger font-weight-bold">{{ $cc->screening_result }}</span>
-                                                        @else
+                                                        @elseif($cc->isBukanTerdugaResult())
                                                             <span class="badge badge-success font-weight-bold">{{ $cc->screening_result }}</span>
+                                                        @else
+                                                            <span class="badge badge-secondary font-weight-bold">{{ $cc->screening_result ?? 'Belum Skrining' }}</span>
+                                                        @endif
+                                                        @if($cc->latestScreening)
+                                                            <div class="text-xs text-muted mt-1">{{ $cc->latestScreening->status }}</div>
                                                         @endif
                                                     </td>
                                                     <td>
                                                         <span class="badge badge-info">{{ $cc->tpt_status }}</span>
+                                                    </td>
+                                                    <td class="text-center">
+                                                        @if($cc->latestScreening)
+                                                            <a href="{{ route('screenings.show', $cc->latestScreening->encrypted_id) }}" class="btn btn-xs btn-outline-primary font-weight-bold">
+                                                                <i class="fas fa-eye"></i> Hasil
+                                                            </a>
+                                                        @else
+                                                            <span class="text-xs text-muted">-</span>
+                                                        @endif
                                                     </td>
                                                 </tr>
                                             @endforeach

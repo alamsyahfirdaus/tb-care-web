@@ -42,6 +42,30 @@ class CloseContact extends Model
         return $this->hasOne(Screening::class, 'close_contact_id')->latestOfMany();
     }
 
+    /**
+     * Exact comparison helpers so "Bukan Terduga TB" never matches "Terduga TB".
+     */
+    public function isTerdugaResult(): bool
+    {
+        $raw = trim((string) $this->screening_result);
+        if (strcasecmp($raw, 'Bukan Terduga TB') === 0) {
+            return false;
+        }
+        if (strcasecmp($raw, 'Terduga TB') === 0) {
+            return true;
+        }
+
+        return stripos($raw, 'Gejala') !== false || stripos($raw, 'Positif') !== false;
+    }
+
+    public function isBukanTerdugaResult(): bool
+    {
+        $raw = trim((string) $this->screening_result);
+
+        return strcasecmp($raw, 'Bukan Terduga TB') === 0
+            || stripos($raw, 'Sehat') !== false;
+    }
+
     public function scopeAccessibleBy($query, User $user)
     {
         if ($user->user_type_id == 1) {
