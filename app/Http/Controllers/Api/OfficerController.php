@@ -59,15 +59,14 @@ class OfficerController extends Controller
     {
         $user = Auth::user();
 
-        if (!in_array($user->user_type_id, [1, 3])) {
+        $officer = $user->officer;
+        $officerTypeId = $officer ? (int)$officer->officer_type_id : null;
+        if (!in_array($user->user_type_id, [1, 3]) || ($officer && (method_exists($officer, 'isKader') ? $officer->isKader() : ($officerTypeId === 4)))) {
             return response()->json([
                 'success' => false,
                 'message' => 'Anda tidak memiliki akses ke dashboard petugas.'
             ], 403);
         }
-
-        $officer = $user->officer;
-        $officerTypeId = $officer ? (int)$officer->officer_type_id : null;
 
         // 1. Total Pasien dalam cakupan kewenangan Petugas
         $totalPatients = Patient::accessibleBy($user)
@@ -298,7 +297,9 @@ class OfficerController extends Controller
     {
         $user = Auth::user();
 
-        if (!in_array($user->user_type_id, [1, 3])) {
+        $officer = $user->officer;
+        $officerTypeId = $officer ? (int)$officer->officer_type_id : null;
+        if (!in_array($user->user_type_id, [1, 3]) || ($officer && (method_exists($officer, 'isKader') ? $officer->isKader() : ($officerTypeId === 4)))) {
             return response()->json([
                 'success' => false,
                 'message' => 'Anda tidak memiliki akses ke data ini.'

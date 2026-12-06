@@ -146,13 +146,16 @@ class PatientPolicy
             if ($officer->officer_type_id == 1) {
                 $dist = \App\Models\District::find($officer->district_id);
                 $provId = $dist ? $dist->province_id : null;
-                if ($puskesmasId && $provId) {
+                if (!$provId) {
+                    return false;
+                }
+                if ($puskesmasId) {
                     $pusk = \App\Models\Puskesmas::with('subdistrict.district')->find($puskesmasId);
                     if (!$pusk || optional(optional($pusk->subdistrict)->district)->province_id != $provId) {
                         return false;
                     }
                 }
-                if ($villageId && $provId) {
+                if ($villageId) {
                     $vil = \App\Models\Village::with('subdistrict.district')->find($villageId);
                     if ($vil && optional(optional($vil->subdistrict)->district)->province_id != $provId) {
                         return false;

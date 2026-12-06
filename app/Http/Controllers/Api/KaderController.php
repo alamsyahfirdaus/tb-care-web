@@ -540,9 +540,12 @@ class KaderController extends Controller
         $title = ($request->type === 'visit')
             ? 'Pengingat Jadwal Kontrol'
             : 'Pengingat Minum Obat';
-        $body = ($request->type === 'visit')
-            ? 'Silakan periksa jadwal kontrol faskes Anda di aplikasi TB Care.'
-            : 'Waktunya meminum obat sesuai anjuran petugas kesehatan.';
+        $customMessage = trim((string) $request->input('message', ''));
+        $body = $customMessage !== ''
+            ? $customMessage
+            : (($request->type === 'visit')
+                ? 'Silakan periksa jadwal kontrol faskes Anda di aplikasi TB Care.'
+                : 'Waktunya meminum obat sesuai anjuran petugas kesehatan.');
 
         $status = 'no_token';
         $errorReason = null;

@@ -60,10 +60,16 @@
                         @endif
                     </div>
 
+                    @php
+                        $sectionDownloadLabel = $settings['download_cta_label'] ?? '';
+                        if ($sectionDownloadLabel === '' || $sectionDownloadLabel === 'Unduh Aplikasi TB Care' || $sectionDownloadLabel === 'Download Aplikasi Android') {
+                            $sectionDownloadLabel = 'Unduh TB Care Android';
+                        }
+                    @endphp
                     <div class="col-lg-5" style="flex: 1 1 240px; padding: 0.5rem; text-align: center;">
                         <a href="{{ route('landing.download_android') }}" class="btn-landing btn-landing-primary w-100 py-3 shadow-sm" style="width: 100%; padding: 0.875rem 1.25rem; font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem;" data-analytics="android-download" data-analytics-name="Download APK Section" @if(!empty($latestRelease) && $latestRelease->isAvailable()) data-analytics-version="{{ $latestRelease->version_name }}" @endif>
                             <i class="fab fa-android fa-lg" aria-hidden="true"></i>
-                            <span>{{ $settings['download_cta_label'] ?? 'Unduh Aplikasi TB Care' }}</span>
+                            <span>{{ $sectionDownloadLabel }}</span>
                         </a>
                         <small style="color: var(--text-secondary); display: block; font-size: 0.75rem; margin-top: 0.5rem;">
                             @if(!empty($latestRelease) && $latestRelease->isAvailable())
@@ -84,7 +90,7 @@
                     <div class="install-steps-row" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem;">
                         <div class="install-step-item">
                             <span style="font-weight: 700; color: var(--primary); font-size: 0.8125rem;">Langkah 1:</span>
-                            <p style="font-size: 0.75rem; color: var(--text-secondary); margin: 0.25rem 0 0 0;">Unduh berkas APK resmi melalui tombol <strong>Unduh Aplikasi TB Care</strong> di atas.</p>
+                            <p style="font-size: 0.75rem; color: var(--text-secondary); margin: 0.25rem 0 0 0;">Unduh berkas APK resmi melalui tombol <strong>{{ $sectionDownloadLabel }}</strong> di atas.</p>
                         </div>
                         <div class="install-step-item">
                             <span style="font-weight: 700; color: var(--primary); font-size: 0.8125rem;">Langkah 2:</span>

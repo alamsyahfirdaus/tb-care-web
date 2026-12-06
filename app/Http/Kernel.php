@@ -40,7 +40,8 @@ class Kernel extends HttpKernel
             \App\Http\Middleware\SecurityHeaders::class,
         ],
         'api' => [
-            \Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful::class,
+            // API menggunakan autentikasi stateless Sanctum Bearer Token untuk APK Android & Flutter Web (/app/)
+            // pada domain yang sama tanpa memicu CSRF 419 atau tabrakan session cookie Admin Web.
             \Illuminate\Routing\Middleware\ThrottleRequests::class . ':api',
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
         ],

@@ -18,22 +18,38 @@
                     {{ $settings['hero_subtitle'] ?? 'TB Care membantu pasien, keluarga, dan petugas kesehatan dalam mendukung proses pengobatan Tuberkulosis melalui informasi, pemantauan, dan pendampingan yang terintegrasi.' }}
                 </p>
 
+                @php
+                    $heroDownloadLabel = $settings['hero_download_cta'] ?? '';
+                    if ($heroDownloadLabel === '' || $heroDownloadLabel === 'Unduh Aplikasi TB Care') {
+                        $heroDownloadLabel = 'Unduh TB Care Android';
+                    }
+
+                    $heroLoginLabel = $settings['hero_primary_cta'] ?? '';
+                    if ($heroLoginLabel === '' || $heroLoginLabel === 'Masuk ke TB Care') {
+                        $heroLoginLabel = 'Login Admin & Petugas';
+                    }
+                @endphp
+
                 <div class="hero-cta-group">
-                    <a href="{{ route('landing.download_android') }}" class="btn-landing btn-landing-primary" data-analytics="android-download" data-analytics-name="Unduh Android Hero" @if(!empty($latestRelease) && $latestRelease->isAvailable()) data-analytics-version="{{ $latestRelease->version_name }}" @endif>
+                    <a href="/app/" class="btn-landing btn-landing-primary" data-analytics="web-app-open" data-analytics-name="Buka TB Care Web Hero">
+                        <i class="fas fa-mobile-alt" aria-hidden="true"></i>
+                        <span>Buka TB Care Web</span>
+                    </a>
+
+                    <a href="{{ route('landing.download_android') }}" class="btn-landing btn-landing-primary" data-analytics="android-download" data-analytics-name="Unduh TB Care Android Hero" @if(!empty($latestRelease) && $latestRelease->isAvailable()) data-analytics-version="{{ $latestRelease->version_name }}" @endif>
                         <i class="fab fa-android" aria-hidden="true"></i>
-                        <span>{{ $settings['hero_download_cta'] ?? 'Unduh Aplikasi TB Care' }}</span>
-                        @if(!empty($latestRelease) && $latestRelease->isAvailable())
-                            <small style="font-size: 0.75rem; font-weight: 600; opacity: 0.9;">v{{ $latestRelease->version_name }}</small>
-                        @endif
+                        <span>{{ $heroDownloadLabel }}</span>
                     </a>
 
                     @auth
                         <a href="{{ route('dashboard') }}" class="btn-landing btn-landing-outline" data-analytics="primary-cta" data-analytics-name="Buka Dashboard">
+                            <i class="fas fa-tachometer-alt" aria-hidden="true"></i>
                             <span>Buka Dashboard</span>
                         </a>
                     @else
-                        <a href="{{ $settings['hero_primary_url'] ?? route('login') }}" class="btn-landing btn-landing-outline" data-analytics="primary-cta" data-analytics-name="{{ $settings['hero_primary_cta'] ?? 'Masuk ke TB Care' }}">
-                            <span>{{ $settings['hero_primary_cta'] ?? 'Masuk ke TB Care' }}</span>
+                        <a href="{{ $settings['hero_primary_url'] ?? route('login') }}" class="btn-landing btn-landing-outline" data-analytics="primary-cta" data-analytics-name="{{ $heroLoginLabel }}">
+                            <i class="fas fa-sign-in-alt" aria-hidden="true"></i>
+                            <span>{{ $heroLoginLabel }}</span>
                         </a>
                     @endauth
 

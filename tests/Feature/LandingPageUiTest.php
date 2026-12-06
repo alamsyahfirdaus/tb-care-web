@@ -30,7 +30,7 @@ class LandingPageUiTest extends TestCase
         // Section 1: Navbar
         $response->assertSee('TB Care');
         $response->assertSee('Universitas Muhammadiyah Tasikmalaya');
-        $response->assertSee('Masuk ke TB Care');
+        $response->assertSee('Login Admin &amp; Petugas', false);
 
         // Section 2: Hero
         $response->assertSee('Pendamping Pengobatan Tuberkulosis, Lebih Terarah dan Terpantau.');
@@ -110,5 +110,39 @@ class LandingPageUiTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee(route('dashboard'));
         $response->assertSee('Buka Dashboard');
+    }
+
+    /**
+     * Test tombol akses Flutter Web/PWA (/app/) tersedia di Hero dan CTA bawah dengan label CTA final Phase 14.
+     */
+    public function test_landing_page_exposes_pwa_web_app_cta_in_hero_and_final_cta()
+    {
+        $response = $this->get('/');
+
+        $response->assertStatus(200);
+
+        $html = $response->getContent();
+        $this->assertEquals(
+            2,
+            substr_count($html, 'href="/app/"'),
+            'Landing page must expose exactly two /app/ CTAs (Hero and Final CTA).'
+        );
+        $this->assertEquals(
+            2,
+            substr_count($html, '<span>Buka TB Care Web</span>'),
+            'Landing page must expose Buka TB Care Web label in Hero and Final CTA.'
+        );
+        $response->assertSee('Unduh TB Care Android');
+        $response->assertSee('Login Admin &amp; Petugas', false);
+        $response->assertSee('Pelajari TB Care');
+        $response->assertSee('id="scroll-top"', false);
+        $response->assertSee('fas fa-arrow-up', false);
+        $response->assertSee('btn-landing-outline-inverse', false);
+        $response->assertSee('btn-landing-ghost-inverse', false);
+
+        $css = file_get_contents(public_path('assets/dist/css/landing.css'));
+        $this->assertStringContainsString('btn-landing-outline-inverse', $css);
+        $this->assertStringContainsString('border: 1px solid #FFFFFF;', $css);
+        $this->assertStringContainsString('btn-landing-ghost-inverse', $css);
     }
 }

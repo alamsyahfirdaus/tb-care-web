@@ -626,4 +626,35 @@ class RbacDataScopeTest extends TestCase
         $resAdminReport = $this->actingAs($this->adminUser)->get('/reports?type=user');
         $resAdminReport->assertStatus(200);
     }
+
+    public function test_dinkes_provinsi_without_district_cannot_assign_arbitrary_territory()
+    {
+        $unscopedProvUser = User::create([
+            'name'         => 'Dinkes Prov No District',
+            'username'     => 'provnodist_' . uniqid(),
+            'email'        => 'provnodist_' . uniqid() . '@test.com',
+            'password'     => bcrypt('password123'),
+            'user_type_id' => 3,
+            'is_active'    => 1,
+            'gender'       => 'L',
+        ]);
+
+        Officer::create([
+            'user_id'         => $unscopedProvUser->id,
+            'officer_type_id' => 1,
+            'district_id'     => null,
+            'puskesmas_id'    => null,
+        ]);
+
+        $policy = new \App\Policies\PatientPolicy();
+        $this->assertFalse(
+            $policy->canAssignTerritory(
+                $unscopedProvUser,
+                $this->villageB->id,
+                '01',
+                '01',
+                $this->puskesmasB->id
+            )
+        );
+    }
 }

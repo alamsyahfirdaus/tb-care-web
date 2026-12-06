@@ -202,4 +202,38 @@ class OfficerDashboardApiTest extends TestCase
         $this->assertEquals('district', $data['regional_statistics']['level']);
         $this->assertEquals('Jumlah Pasien Berdasarkan Wilayah', $data['regional_statistics']['title']);
     }
+
+    public function test_kader_cannot_access_officer_dashboard_or_region_patients()
+    {
+        $province = Province::firstOrCreate(['id' => 32], ['name' => 'Jawa Barat']);
+        $district = District::firstOrCreate(['id' => 3278], ['name' => 'Kota Tasikmalaya', 'province_id' => $province->id]);
+        $subdistrict = Subdistrict::firstOrCreate(['id' => 327801], ['name' => 'Tamansari', 'district_id' => $district->id]);
+        $puskesmas = Puskesmas::create([
+            'name'           => 'Puskesmas Kader Block ' . uniqid(),
+            'code'           => 'PK' . rand(1000, 9999),
+            'address'        => 'Jl. Kader',
+            'subdistrict_id' => $subdistrict->id,
+        ]);
+
+        $kaderUser = User::create([
+            'name'         => 'Kader Guard Test',
+            'username'     => 'kaderguard_' . uniqid(),
+            'email'        => 'kaderguard_' . uniqid() . '@example.com',
+            'password'     => bcrypt('secret'),
+            'user_type_id' => 3,
+            'is_active'    => true,
+        ]);
+
+        Officer::create([
+            'user_id'         => $kaderUser->id,
+            'officer_type_id' => 4,
+            'puskesmas_id'    => $puskesmas->id,
+            'district_id'     => $district->id,
+        ]);
+
+        Sanctum::actingAs($kaderUser);
+
+        $this->getJson('/api/officer/dashboard')->assertStatus(403);
+        $this->getJson('/api/officer/dashboard/region-patients?level=village&id=1')->assertStatus(403);
+    }
 }

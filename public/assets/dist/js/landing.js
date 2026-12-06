@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Toggle scroll top button
     if (scrollTopBtn) {
-      if (scrollY > 200) {
+      if (scrollY > 300) {
         scrollTopBtn.classList.add('active');
       } else {
         scrollTopBtn.classList.remove('active');

@@ -46,7 +46,7 @@
     <link rel="stylesheet" href="{{ asset('assets/plugins/fontawesome/css/all.min.css') }}">
 
     <!-- Stylesheet Utama Landing Page (SoftLand Adapted with Phase 2 Design System) -->
-    <link rel="stylesheet" href="{{ asset('assets/dist/css/landing.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/dist/css/landing.css') }}?v={{ @filemtime(public_path('assets/dist/css/landing.css')) ?: '16' }}">
 
     <!-- Schema.org Structured Data (JSON-LD) -->
     <script type="application/ld+json">
@@ -187,10 +187,10 @@
     <!-- ARTICLE READER MODAL -->
     @include('landing.article_modal')
 
-    <!-- Scroll Top Button (SoftLand Component) -->
-    <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center" aria-label="Kembali ke atas">
-        <i class="bi bi-arrow-up-short"></i>
-    </a>
+    <!-- Scroll Top Button -->
+    <button type="button" id="scroll-top" class="scroll-top" aria-label="Kembali ke atas" title="Kembali ke atas">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </button>
 
     <!-- Dynamic Articles Data for Modal -->
     <script id="landingArticlesJson" type="application/json">
@@ -204,7 +204,7 @@
     <script src="{{ asset('assets/softland/vendor/glightbox/js/glightbox.min.js') }}"></script>
 
     <!-- Vanilla JS Interaktif & Analytics Dispatcher -->
-    <script src="{{ asset('assets/dist/js/landing.js') }}"></script>
+    <script src="{{ asset('assets/dist/js/landing.js') }}?v={{ @filemtime(public_path('assets/dist/js/landing.js')) ?: '16' }}"></script>
 </body>
 
 </html>

@@ -122,11 +122,12 @@ class KaderReminderFlowTest extends TestCase
         $this->assertEquals('medication', $data['type']);
         $this->assertNotEmpty($data['delivery_status']);
 
-        // Pastikan PatientReminder tercatat
+        // Pastikan PatientReminder tercatat dengan pesan kustom yang dikirim
         $this->assertDatabaseHas('patient_reminders', [
             'sender_id'  => $kaderUser->id,
             'patient_id' => $patient->id,
             'type'       => 'medication',
+            'message'    => 'Pengingat jadwal minum obat TB hari ini pukul 07:00 WIB.',
         ]);
 
         // Pastikan In-App Notification untuk pasien tercipta

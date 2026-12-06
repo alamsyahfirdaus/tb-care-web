@@ -73,6 +73,36 @@ Route::post('/account-deletion', [HomeController::class, 'submitAccountDeletionR
 Route::get('/sitemap.xml', [HomeController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', [HomeController::class, 'robots'])->name('robots');
 
+// Integrasi Same-Domain Flutter Web / PWA pada /app/
+// Web server produksi (Apache/Nginx) melayani aset fisik di public/app/ secara langsung;
+// route ini menjamin fallback deep-link (/app/login, /app/dashboard) dan normalisasi /app -> /app/
+// tanpa memengaruhi route Laravel maupun menyisipkan session cookie atau Permissions-Policy kamera.
+Route::get('/app/{any?}', function (?string $any = null) {
+    $appIndex = public_path('app/index.html');
+    if (!file_exists($appIndex)) {
+        abort(404);
+    }
+
+    if ($any !== null && preg_match('/\.[a-zA-Z0-9]{1,10}$/', $any)) {
+        abort(404);
+    }
+
+    return response()->file($appIndex, [
+        'Content-Type' => 'text/html; charset=UTF-8',
+        'Cache-Control' => 'no-store, no-cache, must-revalidate, max-age=0',
+        'X-Frame-Options' => 'SAMEORIGIN',
+        'X-Content-Type-Options' => 'nosniff',
+        'Referrer-Policy' => 'strict-origin-when-cross-origin',
+    ]);
+})->where('any', '.*')->withoutMiddleware([
+    \App\Http\Middleware\EncryptCookies::class,
+    \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
+    \Illuminate\Session\Middleware\StartSession::class,
+    \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+    \App\Http\Middleware\VerifyCsrfToken::class,
+    \App\Http\Middleware\SecurityHeaders::class,
+])->name('pwa.app');
+
 /*
 |--------------------------------------------------------------------------
 | 2. Route Autentikasi

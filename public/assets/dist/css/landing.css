@@ -211,6 +211,12 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: var(--shadow-xs);
 }
 
+.btn-landing i {
+  display: inline-block;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
 .btn-landing:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
@@ -274,6 +280,67 @@ h1, h2, h3, h4, h5, h6 {
   background-color: var(--primary-light);
   color: var(--primary) !important;
   border-color: var(--primary-border);
+}
+
+.final-cta-section .final-cta-actions a.btn-landing-outline-inverse,
+.btn-landing.btn-landing-outline-inverse {
+  background-color: transparent;
+  color: #FFFFFF;
+  border: 1px solid #FFFFFF;
+}
+
+.final-cta-section .final-cta-actions a.btn-landing-outline-inverse i,
+.btn-landing.btn-landing-outline-inverse i,
+.final-cta-section .final-cta-actions a.btn-landing-ghost-inverse i,
+.btn-landing.btn-landing-ghost-inverse i {
+  color: inherit;
+}
+
+.final-cta-section .final-cta-actions a.btn-landing-outline-inverse:hover,
+.btn-landing.btn-landing-outline-inverse:hover {
+  background-color: #FFFFFF;
+  color: var(--primary);
+  border-color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.final-cta-section .final-cta-actions a.btn-landing-outline-inverse:active,
+.btn-landing.btn-landing-outline-inverse:active {
+  background-color: var(--bg-section-alt);
+  color: var(--primary-dark);
+  border-color: var(--bg-section-alt);
+  transform: translateY(0);
+}
+
+.final-cta-section .final-cta-actions a.btn-landing-ghost-inverse,
+.btn-landing.btn-landing-ghost-inverse {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  font-weight: 500;
+}
+
+.final-cta-section .final-cta-actions a.btn-landing-ghost-inverse:hover,
+.btn-landing.btn-landing-ghost-inverse:hover {
+  background-color: #FFFFFF;
+  color: var(--primary);
+  border-color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.final-cta-section .final-cta-actions a.btn-landing-ghost-inverse:active,
+.btn-landing.btn-landing-ghost-inverse:active {
+  background-color: var(--bg-section-alt);
+  color: var(--primary-dark);
+  border-color: var(--bg-section-alt);
+  transform: translateY(0);
+}
+
+.final-cta-section .btn-landing:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 3px;
 }
 
 /* ==========================================================================
@@ -1290,32 +1357,47 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* ==========================================================================
-   17. SCROLL TOP BUTTON (SoftLand Component)
+   17. SCROLL TOP BUTTON
    ========================================================================== */
 .scroll-top {
   position: fixed;
   visibility: hidden;
   opacity: 0;
-  right: 1.5rem;
-  bottom: 1.5rem;
-  z-index: 996;
+  right: max(1.25rem, env(safe-area-inset-right, 0px));
+  bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+  z-index: 1020;
   background-color: var(--primary);
-  width: 42px;
-  height: 42px;
+  width: 46px;
+  height: 46px;
+  border: none;
   border-radius: var(--radius-md);
-  transition: all 0.3s;
-  color: #FFFFFF;
+  transition: all 0.25s ease-in-out;
+  color: #FFFFFF !important;
   box-shadow: var(--shadow-md);
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.25rem;
+  font-size: 1.125rem;
+  cursor: pointer;
+}
+
+.scroll-top i {
+  display: inline-block;
+  color: #FFFFFF !important;
+  font-size: 1.125rem;
+  line-height: 1;
+  opacity: 1;
 }
 
 .scroll-top:hover {
   background-color: var(--primary-dark);
-  color: #FFFFFF;
+  color: #FFFFFF !important;
   transform: translateY(-2px);
+}
+
+.scroll-top:focus-visible {
+  outline: 2px solid var(--primary-dark);
+  outline-offset: 3px;
 }
 
 .scroll-top.active {
@@ -1449,6 +1531,7 @@ h1, h2, h3, h4, h5, h6 {
 
   .hero-cta-group .btn-landing {
     width: 100%;
+    white-space: normal;
   }
 
   .hero-trust-list {
@@ -1483,6 +1566,7 @@ h1, h2, h3, h4, h5, h6 {
 
   .final-cta-actions .btn-landing {
     width: 100%;
+    white-space: normal;
   }
 
   .install-steps-row {
